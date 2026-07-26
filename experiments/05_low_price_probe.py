@@ -19,12 +19,12 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))
 
 import json
 
-import paths
 import numpy as np
 
 import environments as ES
-import first_best as FB
 import evaluator as H
+import first_best as FB
+import paths
 import synthesis as S
 
 

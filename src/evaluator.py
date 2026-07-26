@@ -19,7 +19,6 @@ four_arm.stationary_and_values と**同一の構造**を属性ベクトル化し
 from itertools import combinations
 
 import numpy as np
-from scipy.stats import binom
 
 import seal
 import synthesis as S
@@ -110,7 +109,8 @@ def _der_eval(N, degr_i, py_i, rec_dist, cminus, pz, pi_price=None):
                 ER[(z, rec, 1, a)] = float(dm @ np.array(
                     [base(a, 1, z, float(c)) - S.charge(float(c), N) for c in C]))
 
-    idx = lambda x, z: 2 * x + z
+    def idx(x, z):
+        return 2 * x + z
 
     def _wt(z, y, rec):
         """P(y) * P(rec | z, y)"""

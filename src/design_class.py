@@ -39,13 +39,13 @@ test は触らない。validation 環境のみ。
 import json
 from itertools import permutations
 
-import paths
 import numpy as np
 from scipy.stats import binom
 
 import environments as ES
-import first_best as FB
 import evaluator as H
+import first_best as FB
+import paths
 import seal
 import synthesis as S
 

@@ -1,6 +1,7 @@
 # Evaluation-Guided Design of Coordination Mechanisms for DERs
 
-[![tests](https://github.com/USER/REPO/actions/workflows/ci.yml/badge.svg)](https://github.com/USER/REPO/actions/workflows/ci.yml)
+<!-- Add the CI badge once the repository URL is fixed:
+     [![tests](https://github.com/OWNER/REPO/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/ci.yml) -->
 
 Code and frozen preregistration for the paper *Evaluation-Guided Design of Coordination
 Mechanisms for Distributed Energy Resources*.
@@ -27,7 +28,7 @@ implementations to machine precision.
 ## Quick start
 
     python -m venv .venv
-    .venv/bin/pip install -e ".[learning,figures,dev]"
+    .venv/bin/pip install -r requirements.txt
     .venv/bin/pytest -q                                  # exact evaluator + seal
     .venv/bin/python experiments/01_four_arm_sweep.py
 
@@ -47,7 +48,7 @@ well. The seal is released exactly once, in `experiments/09_test_evaluation.py`.
 
 ## Provenance of the core evaluator
 
-`src/synthesis.py`, `src/structured.py`, `src/four_arm.py` and `src/c2_experiment.py` are the
+`src/synthesis.py`, `src/structured.py` and `src/four_arm.py` are the
 original evaluator assets and are **byte-identical to the versions used for the reported
 results**. Everything else in `src/` was written for this study.
 

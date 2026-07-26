@@ -13,5 +13,3 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 
-# Author-retained research notes (never part of this release)
-notes/

@@ -3,11 +3,12 @@
 ## Install
 
     python -m venv .venv
-    .venv/bin/pip install -e ".[learning,figures,dev]"
+    .venv/bin/pip install -r requirements.txt
 
 Verified with Python 3.12, numpy 2.5.1, scipy 1.18.0, torch 2.13.0.
 
-Without installation, the scripts also run directly: each one puts `src/` on the path.
+This repository is a research artifact, not a library: the scripts put `src/` on the
+path themselves, so there is nothing to install beyond the dependencies.
 
 ## Tests
 

@@ -9,10 +9,9 @@
 exact 側は乱数を使わない（指示書 §5-6: シード不要）。
 test 環境には一切触れない。
 """
-import numpy as np
-import synthesis as S
-import structured as ST
 import four_arm as F
+import structured as ST
+import synthesis as S
 
 TOL_T1, TOL_T2, TOL_T3 = 5e-5, 1e-10, 1e-12
 results = []

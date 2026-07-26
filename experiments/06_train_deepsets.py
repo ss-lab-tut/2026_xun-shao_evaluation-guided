@@ -12,8 +12,7 @@ import torch
 import deepsets as D
 import environments as ES
 import paths
-from design_class import welfare_from_pi
-from training import GUARD_TOL, SEED, STEPS, BATCH, LR, T0, T1, evaluate, train
+from training import BATCH, GUARD_TOL, LR, SEED, STEPS, T0, T1, evaluate, train
 
 
 def main():
@@ -64,8 +63,10 @@ def main():
         print("    → 4 次元縮約の反例。以降に進まず報告する。")
         return
 
-    print(f"\n  安全弁: 全 16 件（2 変種 x 8 環境）で W <= U を確認 "
-          f"（最大超過 {max(max(r['W']-ref['W_u'] for r, ref in zip(res[v], ref4a2)) for v in res):.2e}）")
+    worst = max(max(r["W"] - ref["W_u"] for r, ref in zip(res[v], ref4a2))
+                for v in res)
+    print(f"\n  guard: W <= U held for all 16 cases (2 variants x 8 envs); "
+          f"largest excess {worst:.2e}")
 
     print("\n  p*（認証指標）と δ_p 判定")
     print(f"  {'環境':<18}{'手設計p*':>9}{'cap':>8}{'generic':>9}{'判定':>6}"
@@ -92,7 +93,7 @@ def main():
           f"最大 {np.max(dif):+.4f}%  最小 {np.min(dif):+.4f}%")
     print(f"  generic   vs 手設計代表  : 平均 {np.mean(ghd):+.4f}%  最大 {np.max(ghd):+.4f}%")
     print(f"  diagnosis vs 手設計代表  : 平均 {np.mean(dhd):+.4f}%  最大 {np.max(dhd):+.4f}%")
-    print(f"\n  δ_W=3% 判定（spec §3 勝利条件 #1）:")
+    print("\n  δ_W=3% 判定（spec §3 勝利条件 #1）:")
     print(f"    diagnosis が手設計代表を 3% 超: "
           f"{sum(1 for x in dhd if x >= 3)}/{len(dhd)} 環境")
     print(f"    diagnosis が generic を 3% 超  : "

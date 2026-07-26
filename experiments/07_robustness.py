@@ -16,12 +16,11 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))
 
 import json
 
-import paths
 import numpy as np
-import torch
 
-import environments as ES
 import deepsets as D
+import environments as ES
+import paths
 import training as R
 
 SEEDS = [0, 1, 2, 3, 4, 10]
@@ -43,7 +42,6 @@ def main():
     train_envs = [D.make_env(e["N"], e["k"], e["delta"], e["delta_y"], e["pz"])
                   for e in ES.train_envs()]
     hd = np.array([r["W_hd"] for r in refs])
-    Uc = np.array([r["W_c"] for r in refs])
     Uu = np.array([r["W_u"] for r in refs])
     caps = np.array([r["cap"] for r in refs])
 
@@ -88,7 +86,7 @@ def main():
               f"   U 到達率 平均 {np.mean(dr):.2f}%")
         print(f"    診断の効果 (diag - gen) 平均 {np.mean(ds)-np.mean(gs):+.3f} ポイント"
               f"   seed 別の最小 {min(d-g for d, g in zip(ds, gs)):+.3f}")
-    print(f"\n  δ_p 超過（両変種・全 seed・全学習量）:")
+    print("\n  δ_p 超過（両変種・全 seed・全学習量）:")
     for variant in ("generic", "diagnosis"):
         tot = sum(table[(st, s)][variant]["nviol"] for st in STEP_BUDGETS for s in SEEDS)
         n = len(STEP_BUDGETS) * len(SEEDS) * len(val_envs)

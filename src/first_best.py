@@ -96,7 +96,8 @@ def solve_homogeneous(N, py=None, degr=None):
 
     # 貪欲方策 -> (z,m) 連鎖の定常平均
     ns = 2 * (N + 1)
-    idx = lambda z, m: z * (N + 1) + m
+    def idx(z, m):
+        return z * (N + 1) + m
     T = np.zeros((ns, ns))
     Rv = np.zeros(ns)
     for z in range(2):
@@ -167,7 +168,8 @@ def solve_two_group(nL, nH, degr_L, degr_H, py_L, py_H):
         V = nV
 
     ns = 2 * (nL + 1) * nHp
-    idx = lambda z, mL, mH: (z * (nL + 1) + mL) * nHp + mH
+    def idx(z, mL, mH):
+        return (z * (nL + 1) + mL) * nHp + mH
     T = np.zeros((ns, ns))
     Rv = np.zeros(ns)
     for z in range(2):

@@ -1,6 +1,7 @@
-[build-system]
-requires = ["setuptools>=68"]
-build-backend = "setuptools.build_meta"
+# This is a research artifact repository, not a library. It is not meant to be
+# installed as a package: the modules in src/ have generic names and installing
+# them at top level would pollute the global namespace. Install the dependencies
+# with requirements.txt and run the scripts, which put src/ on the path themselves.
 
 [project]
 name = "der-coordination-eval"
@@ -10,27 +11,18 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = { file = "LICENSE" }
 authors = [{ name = "Xun Shao" }]
-keywords = ["distributed energy resources", "mechanism design", "incentive compatibility", "exact evaluation"]
-classifiers = [
-  "Intended Audience :: Science/Research",
-  "Programming Language :: Python :: 3",
-  "Topic :: Scientific/Engineering",
-]
-dependencies = ["numpy>=1.24", "scipy>=1.10"]
-
-[project.optional-dependencies]
-learning = ["torch>=2.0"]
-figures = ["matplotlib>=3.7"]
-dev = ["pytest>=7.0"]
-
-[tool.setuptools]
-package-dir = { "" = "src" }
-py-modules = [
-  "synthesis", "structured", "four_arm", "c2_experiment",
-  "environments", "seal", "paths", "evaluator", "first_best",
-  "design_class", "frontier", "deepsets", "training", "regression",
-]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+# The four evaluator assets are kept byte-identical to the versions that produced
+# the reported results and are therefore excluded from linting.
+extend-exclude = ["src/synthesis.py", "src/structured.py", "src/four_arm.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E741"]

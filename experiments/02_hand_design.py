@@ -20,12 +20,12 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))
 
 import json
 
-import paths
 import numpy as np
 
 import environments as ES
-import first_best as FB
 import evaluator as H
+import first_best as FB
+import paths
 import synthesis as S
 
 BETA_GRID = [0.0, 1.0, 2.0, 5.0, 10.0, 20.0, 30.0, 50.0, 75.0,
@@ -152,10 +152,10 @@ def main():
         rho_score[rho] = mean_perDER(vals)
     rho_star = max(rho_score, key=rho_score.get)
 
-    print(f"\n  凍結パラメータ（validation のみで決定）")
+    print("\n  凍結パラメータ（validation のみで決定）")
     print(f"    属性加重  β* = {beta_star}   (validation 平均 W/N = {beta_score[beta_star]:.6f})")
     print(f"    群別濃度  ρ* = {rho_star}   (validation 平均 W/N = {rho_score[rho_star]:.6f})")
-    print(f"    ρ* の意味: k_L = clip(round(ρ*·k), max(0,k-n_H), min(k,n_L))")
+    print("    ρ* の意味: k_L = clip(round(ρ*·k), max(0,k-n_H), min(k,n_L))")
 
     print(f"\n  {'環境':<22} {'UNI':>8} {'ATTR(β*)':>9} {'GRP(ρ*)':>9} "
           f"{'代表':>8} {'p*代表':>8} {'FB':>8} {'FB比':>7} {'勝者':>6}")
@@ -183,13 +183,15 @@ def main():
         kL = kL_from_rho(rho_star, e["k"], e["N"] // 2, e["N"] - e["N"] // 2)
         loss_a.append((best_a - r["ATTR"][beta_star]["W"]) / best_a)
         loss_g.append((best_g - r["GRP"][kL]["W"]) / best_g)
-    print(f"\n  凍結による損失（per-env 全列挙オラクル比、相対）")
+    print("\n  凍結による損失（per-env 全列挙オラクル比、相対）")
     print(f"    属性加重: 平均 {np.mean(loss_a)*100:.4f}%  最大 {np.max(loss_a)*100:.4f}%")
     print(f"    群別濃度: 平均 {np.mean(loss_g)*100:.4f}%  最大 {np.max(loss_g)*100:.4f}%")
 
     n_attr = sum(1 for r in rep_rows if r["win"] == "ATTR")
-    print(f"\n  手設計代表 = 両方式の validation 最良（環境ごとに強い方を採用）")
-    print(f"    ATTR 勝ち {n_attr}/{len(rep_rows)} 環境, GRP 勝ち {len(rep_rows)-n_attr}/{len(rep_rows)}")
+    print("\n  手設計代表 = 両方式の validation 最良（環境ごとに強い方を採用）")
+    n_grp = len(rep_rows) - n_attr
+    print(f"    ATTR wins {n_attr}/{len(rep_rows)}, "
+          f"GRP wins {n_grp}/{len(rep_rows)}")
     print(f"    validation 平均 W/N   = {np.mean([r['W']/r['env']['N'] for r in rep_rows]):.6f}")
     print(f"    validation 平均 p*    = {np.mean([r['p'] for r in rep_rows]):.6f}")
     print(f"    UNI 比の平均改善      = "

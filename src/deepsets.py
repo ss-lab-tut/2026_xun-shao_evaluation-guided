@@ -3,7 +3,8 @@
 構成:
   1. torch_group_eval : 微分可能な厳密評価器（numpy 版と一致することを検証）
   2. DeepSets         : 置換同変 h_i=φ(x_i^pub), g=ρ(Σh_j), s_i=ψ(h_i,g)
-                        generic と diagnosis-informed は **層数・hidden・パラメータ数が完全に同一**で、
+                        generic and diagnosis-informed share depth, width and
+                        parameter count exactly;
                         異なるのは (i) 入力属性の選択, (ii) ρ に渡す集約スカラー のみ
   3. policy_pi        : 学習済み方策から型別選択確率 π_{g,y} を厳密に取り出す
                         （型実現数を全列挙、leave-one-out。評価時は hard top-k）
@@ -53,33 +54,17 @@ def torch_group_eval(N, k, degr_g, py_g, pi0, pi1, pz=None):
     pz = S.PZ if pz is None else pz
     ER = _er_table(N, k, degr_g)
     pzt = torch.as_tensor(pz)
-    idx = lambda x, z: 2 * x + z
+    def idx(x, z):
+        return 2 * x + z
 
     def w(z, y, rec):
         py = py_g if y == 1 else 1 - py_g
         p = (pi0 if y == 0 else pi1) if z == 1 else torch.zeros((), dtype=torch.float64)
         return py * (p if rec == SELL else 1 - p)
 
-    rows, bs = [], []
-    for x in range(2):
-        for z in range(2):
-            coef = [torch.zeros((), dtype=torch.float64) for _ in range(4)]
-            coef[idx(x, z)] = coef[idx(x, z)] + 1.0
-            bb = torch.zeros((), dtype=torch.float64)
-            for y in (0, 1):
-                for rec in (HOLD, SELL):
-                    ww = w(z, y, rec)
-                    bb = bb + ww * ER[(z, rec, x, rec)]
-                    x2 = S.next_x(rec, x, y)
-                    for z2 in range(2):
-                        j = idx(x2, z2)
-                        coef[j] = coef[j] - ww * S.GAMMA_D * pzt[z, z2]
-            rows.append(torch.stack(coef))
-            bs.append(bb)
-    A = torch.stack(rows)
-    b = torch.stack(bs)
-    Vf = torch.linalg.solve(A, b).reshape(2, 2)
-
+    # Only the stationary distribution is needed here: this routine returns
+    # expected welfare, and the compliant value function enters only p*, which
+    # is computed exactly in numpy by design_class.welfare_from_pi.
     # 定常 (x,z)
     prows = []
     for x in range(2):
@@ -281,7 +266,6 @@ def make_env(N, k, delta, delta_y, pz=None):
 # 検証: torch 評価器 vs numpy 評価器
 # ============================================================
 if __name__ == "__main__":
-    import evaluator as H
     import environments as ES
     print("torch 評価器 vs numpy 厳密評価器の一致検証")
     worst = 0.0

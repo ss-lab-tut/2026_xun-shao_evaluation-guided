@@ -16,15 +16,14 @@ import json
 import time
 import traceback
 
-import paths
 import numpy as np
 import torch
 
-import environments as ES
-import first_best as FB
-import evaluator as H
 import deepsets as D4B
-import synthesis as S
+import environments as ES
+import evaluator as H
+import first_best as FB
+import paths
 from design_class import welfare_from_pi
 from frontier import group_table, solve_with_cap
 
@@ -120,7 +119,7 @@ def main():
               f"{r['p_dl']:>8.4f}{r['W_c']:>10.4f}{r['W_u']:>10.4f}{fb:>10} | "
               f"{r['t_hd']:>6.2f}s{r['t_dl']:>6.2f}s{r['t_ceil']:>7.1f}s{tfb:>9}")
 
-    print(f"\n  認証領域内での相対位置（手設計代表を基準）")
+    print("\n  認証領域内での相対位置（手設計代表を基準）")
     for r in rows:
         print(f"    N={r['N']:>3}: DL {(r['W_dl']/r['W_hd']-1)*100:+.3f}%  "
               f"U_c {(r['W_c']/r['W_hd']-1)*100:+.3f}%  U {(r['W_u']/r['W_hd']-1)*100:+.3f}%"

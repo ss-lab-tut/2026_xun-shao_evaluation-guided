@@ -1,4 +1,4 @@
-"""Training of the two Deep Sets variants — generic / diagnosis-informed Deep Sets の学習と validation 評価
+"""Training of the two Deep Sets variants (generic and diagnosis-informed).
 
 spec 準拠:
   - 訓練は train 環境のみ、モデル選択は validation のみ。test 非開封
@@ -11,14 +11,11 @@ spec 準拠:
 安全弁: step4a の 4 次元縮約が正しければ、いかなる方策の W も無制約上限 U を
 超えられない。超えたら縮約のバグなので直ちに停止して報告する。
 """
-import json
 import time
 
-import paths
 import numpy as np
 import torch
 
-import environments as ES
 import deepsets as D
 from design_class import welfare_from_pi
 

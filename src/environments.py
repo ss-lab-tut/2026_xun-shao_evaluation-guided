@@ -102,7 +102,7 @@ def describe():
           f"Δ={TRAIN['delta']} δy={TRAIN['delta_y']}")
     print(f"  validation : {len(va):3d} 環境  N={sorted({e['N'] for e in va})} "
           f"Δ={VALIDATION['delta']} δy={VALIDATION['delta_y']}")
-    print(f"  test       : 封緘中（step5 で開封）")
+    print("  test       : 封緘中（step5 で開封）")
 
 
 if __name__ == "__main__":

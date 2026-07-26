@@ -15,10 +15,8 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))
 import json
 import time
 
-import paths
-import numpy as np
-
 import four_arm as F
+import paths
 
 EXPECTED = {
     8:  dict(FIX=4.173, IND=4.525, UNI=4.593, ROT=4.532),
@@ -50,7 +48,7 @@ def main():
             print(f"{k:>3} | " + " | ".join(
                 f"{rows[n][k]['W']:>8.4f}{rows[n][k]['p']:>9.4f}" for n, _ in ARMS))
 
-        print(f"\n-- 族内最良 (W最大) と §2 確定値の突合 --")
+        print("\n-- 族内最良 (W最大) と §2 確定値の突合 --")
         for name, _ in ARMS:
             kbest = max(rows[name], key=lambda k: rows[name][k]["W"])
             Wb, pb = rows[name][kbest]["W"], rows[name][kbest]["p"]

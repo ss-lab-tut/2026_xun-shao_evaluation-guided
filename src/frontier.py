@@ -22,14 +22,14 @@ test は触らない。validation 環境のみ。
 """
 import json
 
-import paths
 import numpy as np
 
 import environments as ES
-import first_best as FB
 import evaluator as H
+import first_best as FB
+import paths
 import synthesis as S
-from design_class import group_eval, welfare_from_pi, best_priority
+from design_class import group_eval, welfare_from_pi
 
 N_T, N_S = 241, 241
 
@@ -79,7 +79,7 @@ def main():
     envs = ES.validation_envs()
     print("=" * 100)
     print("step4a-2 — 認証制約つき厳密上限 U_c と (W, p*) フロンティア（validation のみ）")
-    print(f"  δ_W = 3%,  δ_p = 相対2% かつ 絶対0.005（厳しい方を適用）")
+    print("  δ_W = 3%,  δ_p = 相対2% かつ 絶対0.005（厳しい方を適用）")
     print("=" * 100)
 
     out = []
@@ -146,17 +146,19 @@ def main():
     print("=" * 100)
     gu = [(r["W_u"] / r["W_hd"] - 1) * 100 for r in out]
     gc = [(r["W_c"] / r["W_hd"] - 1) * 100 for r in out]
-    print(f"  無制約上限 U   vs 手設計代表: 平均 {np.mean(gu):+.4f}%  最大 {np.max(gu):+.4f}%  "
-          f"→ δ_W=3% 超は {sum(1 for g in gu if g >= 3)}/{len(gu)} 環境")
+    n_over = sum(1 for g in gu if g >= 3)
+    print(f"  U   vs hand design: mean {np.mean(gu):+.4f}%  max {np.max(gu):+.4f}%  "
+          f"-> above delta_W=3% in {n_over}/{len(gu)} environments")
     print(f"    ただし U の p* は δ_p を全環境で超過（絶対 "
           f"{min(r['p_u']-r['p_hd'] for r in out):+.5f}〜{max(r['p_u']-r['p_hd'] for r in out):+.5f}、"
           f"閾値 0.005）→ spec §3 勝利条件 #2 を満たさない")
-    print(f"  制約付き上限 U_c vs 手設計代表: 平均 {np.mean(gc):+.4f}%  最大 {np.max(gc):+.4f}%  "
-          f"→ δ_W=3% 超は {sum(1 for g in gc if g >= 3)}/{len(gc)} 環境")
+    n_over_c = sum(1 for g in gc if g >= 3)
+    print(f"  U_c vs hand design: mean {np.mean(gc):+.4f}%  max {np.max(gc):+.4f}%  "
+          f"-> above delta_W=3% in {n_over_c}/{len(gc)} environments")
     if max(gc) < 3.0:
         print(f"\n  ★ δ_p を満たす限り、いかなる公開情報機構も手設計代表を "
               f"δ_W=3% 超えられない（最大 {max(gc):+.4f}%）")
-        print(f"    → spec §3 の honest null（認証指標との交換）が exact evaluator で確定")
+        print("    → spec §3 の honest null（認証指標との交換）が exact evaluator で確定")
     else:
         print(f"\n  ★ δ_p を満たしたまま δ_W=3% 超が可能な環境が "
               f"{sum(1 for g in gc if g >= 3)}/{len(gc)} 件 → step4b で DL を実装する余地あり")

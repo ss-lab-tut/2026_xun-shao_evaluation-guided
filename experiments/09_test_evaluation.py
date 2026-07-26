@@ -17,15 +17,15 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))
 import json
 import time
 
-import paths
 import numpy as np
 import torch
 
-import environments as ES
-import first_best as FB
-import evaluator as H
-import seal
 import deepsets as D4B
+import environments as ES
+import evaluator as H
+import first_best as FB
+import paths
+import seal
 import synthesis as S
 from design_class import best_priority, welfare_from_pi
 from frontier import group_table, solve_with_cap
@@ -151,7 +151,7 @@ def main():
               f"{r['W_rot']:>8.4f}{r['W_hd']:>8.4f}{r['generic']['W']:>9.4f}"
               f"{r['diagnosis']['W']:>10.4f}{r['W_c']:>8.4f}{r['W_u']:>8.4f}{r['fb']:>8.4f}")
 
-    print(f"\n  p*（認証指標。(W,p*) は必ず対で提示）")
+    print("\n  p*（認証指標。(W,p*) は必ず対で提示）")
     print(f"  {'環境':<20}{'手設計p*':>9}{'cap':>8}{'generic':>9}{'':>5}"
           f"{'diagnosis':>10}{'':>5}{'U_c':>8}{'U':>8}")
     for r in out:

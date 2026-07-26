@@ -16,11 +16,11 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))
 
 import json
 
-import paths
 import numpy as np
 
 import environments as ES
 import evaluator as H
+import paths
 import synthesis as S
 
 LBL_X = {0: "空", 1: "充電済"}
@@ -51,7 +51,8 @@ def deviation_table(N, k, degr_i, py_i, pi0, pi1, pz=None):
         py = py_i if y == 1 else 1 - py_i
         return py * (rp[z, y] if rec == H.SELL else 1 - rp[z, y])
 
-    idx = lambda x, z: 2 * x + z
+    def idx(x, z):
+        return 2 * x + z
     A = np.eye(4)
     b = np.zeros(4)
     for x in range(2):
@@ -109,7 +110,6 @@ def main():
         e = r4a["env"]
         N, k, d, dy = e["N"], e["k"], e["delta"], e["delta_y"]
         degr, py, group = ES.attributes(N, d, dy)
-        nL, nH = N // 2, N - N // 2
         pz = S.PZ if e["pz"] is None else e["pz"]
 
         pia = H.pi_attribute_weighted(N, k, degr, beta_star)

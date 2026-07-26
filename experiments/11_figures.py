@@ -14,10 +14,12 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))
 import json
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-import paths
 import numpy as np
+
+import paths
 
 d5 = json.load(open(paths.RESULTS / "09_test_evaluation.json"))
 
