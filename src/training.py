@@ -1,15 +1,20 @@
 """Training of the two Deep Sets variants (generic and diagnosis-informed).
 
-spec 準拠:
-  - 訓練は train 環境のみ、モデル選択は validation のみ。test 非開封
-  - 訓練の教師は厳密 welfare（torch 版 exact evaluator、numpy 版と 8.9e-16 で一致）
-  - 学習は soft top-k、**評価は hard top-k**（型実現数を全列挙するので標本誤差ゼロ）
-  - 学習 seed = 10（spec §4 step4）
-  - 両変種は層数・hidden・パラメータ数が完全に同一（17,217）。異なるのは
-    (i) 入力属性の選択, (ii) ρ に渡す集約スカラー のみ
+Following the frozen specification:
 
-安全弁: step4a の 4 次元縮約が正しければ、いかなる方策の W も無制約上限 U を
-超えられない。超えたら縮約のバグなので直ちに停止して報告する。
+* training uses the training environments only and model selection the validation
+  environments only; the test set stays sealed;
+* the teacher is exact welfare, computed by the differentiable evaluator in ``deepsets``,
+  which agrees with the numpy evaluator to 8.9e-16;
+* training uses a soft top-k, evaluation a hard top-k with the type-count realizations
+  fully enumerated, so the evaluated policies carry no sampling error;
+* the learning seed is 10;
+* the two variants have identical depth, width and parameter count (17,217) and differ only
+  in which public features enter phi and which aggregate scalar enters rho.
+
+Guard: if the four-dimensional reduction holds, no policy can exceed the unconstrained
+class ceiling U. A policy that does would be a counterexample to the reduction, and the
+caller stops and reports rather than continuing.
 """
 import time
 
@@ -33,7 +38,7 @@ def temp_at(step):
 
 
 def evaluate(net, envs, refs):
-    """hard top-k で厳密評価。(W, p*) と参照値との比較を返す。"""
+    """Exact evaluation with a hard top-k, paired with the reference values."""
     rows = []
     for env, ref in zip(envs, refs):
         pi = D.policy_pi(net, env, hard=True)
@@ -79,6 +84,6 @@ def train(variant, train_envs, val_envs, val_refs, verbose=True):
                       f"  val W/N={score:.6f}")
     net.load_state_dict(best[1])
     if verbose:
-        print(f"    [{variant}] 学習 {time.time()-t0:.0f}s, "
-              f"最良 validation W/N = {best[0]:.6f}")
+        print(f"    [{variant}] trained in {time.time()-t0:.0f}s, "
+              f"best validation W/N = {best[0]:.6f}")
     return net, hist

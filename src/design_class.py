@@ -1,40 +1,43 @@
-"""step4a — 診断の定量化（exact evaluator のみ、DL なし）
+"""Quantifying the diagnosis with the exact evaluator alone.
 
-問い: 公開情報（公開属性 + y_i + 共有信号 w）を使ういかなる実装可能機構の
-厳密上限は、UNI／手設計代表を δ_W = 3% 超えられるか。
+The question: can the exact ceiling of *any* implementable mechanism using public
+information -- public attributes, the DER's own generation shock y_i, and the shared signal
+w -- beat UNI or the hand-designed representative by delta_W = 3%?
 
---------------------------------------------------------------------------
-クラスの厳密な縮約（この 3 点が step4a を厳密に解ける理由）
---------------------------------------------------------------------------
-(1) C ≡ k（サイズ k 固定、Var(C)=0）なので、DER i の報酬は自分の (a_i, x_i, z) と
-    決定的な C にしか依存しない。よって W = Σ_i E[private_i] は DER 単位に厳密分解でき、
-    各 DER の寄与は**自分の選択周辺確率だけ**の関数になる。p* も同様
-    （C_{-i}|rec が決定的なので rec から C について学ぶことがない）。
+The class reduces exactly, for three reasons.
 
-(2) 共有信号 w は無効。w は i.i.d. かつ他の全てと独立なので、w 依存の選択確率
-    π(w) は、その平均 π̄ を使う規則と厳密に同一の (W, p*) を与える。
-    → 実際に数値でも確認する（本スクリプトの [w-check]）。
+1. Because C is identically k, DER i's reward depends only on its own (a_i, x_i, z) and a
+   deterministic aggregate. Welfare therefore separates over DERs, and each DER's
+   contribution is a function of its own selection marginal alone. The same holds for p*:
+   the recommendation carries no information about C, so nothing is learned from it.
+2. The shared signal w is inert. It is i.i.d. and independent of everything else, so a
+   w-dependent selection probability gives exactly the same (W, p*) as its mean. This is
+   confirmed numerically below.
+3. y_t is i.i.d. and independent of x_t, which is determined by the history up to t-1, so y
+   cannot identify which DERs are currently charged. It can act only through the
+   preservation of future charging opportunities: making a DER with y = 1 sell destroys a
+   charging opportunity.
 
-(3) y_t は i.i.d. で x_t と独立（x_t は t-1 までの履歴で決まる）。よって y は
-    「今どれが充電済みか」を一切識別しない。y が効きうるのは将来の充電機会の
-    保存を通じてのみ（y=1 の DER を売らせると充電機会を潰す）。
+It follows that for any memoryless, permutation-equivariant, public-information, fixed-size
+mechanism, welfare and p* are determined by the four numbers
 
-以上より、置換同変・記憶なし・公開情報・サイズ k のいかなる機構も、
-その厚生と p* は 4 個の数
-    π_{g,y} = P(rec=SELL | 群 g, 自分の y, z=1)      g∈{L,H}, y∈{0,1}
-だけで決まる。制約は E[C] = k、すなわち
-    n_L[(1-p_L)π_{L0} + p_L π_{L1}] + n_H[(1-p_H)π_{H0} + p_H π_{H1}] = k。
+    pi_{g,y} = P(rec = SELL | group g, own y, z = 1),   g in {L, H}, y in {0, 1},
 
---------------------------------------------------------------------------
-報告する 3 つの量
---------------------------------------------------------------------------
-  U    : 上記 4 次元問題の最適値。**全ての公開情報機構（乱択・集約依存を含む）の
-         厳密な上限**。これを超える実装可能機構は存在しない。
-  L1   : 固定優先順位の masked top-k 規則の最良（4 型の順列 24 通りを全列挙）。
-         Deep Sets + hard top-k が置換同変性から生成できる決定的規則そのもの。
-  現状 : UNI と手設計代表（step3 で凍結、β*=1.0 / ρ*=0.55）。
+subject to E[C] = k, that is
 
-test は触らない。validation 環境のみ。
+    n_L[(1-p_L) pi_L0 + p_L pi_L1] + n_H[(1-p_H) pi_H0 + p_H pi_H1] = k.
+
+Three quantities are reported.
+
+    U        the optimum of that four-dimensional problem: an exact ceiling on every
+             public-information mechanism, including randomized and count-dependent ones.
+             No implementable mechanism exceeds it.
+    L1       the best fixed-priority masked top-k rule, by enumerating all 24 orderings of
+             the four types. This is exactly the deterministic rule that Deep Sets with a
+             hard top-k can produce, given permutation equivariance.
+    current  UNI and the frozen hand-designed representative.
+
+Validation environments only; the test set is not touched.
 """
 import json
 from itertools import permutations
@@ -53,11 +56,14 @@ TYPES = [("L", 0), ("L", 1), ("H", 0), ("H", 1)]
 
 
 # ============================================================
-# 群 1 台あたりの厳密評価（y 条件つき）
+# Exact evaluation of one DER of a group, conditioning on y
 # ============================================================
 def group_eval(N, k, degr_g, py_g, pi0, pi1, pz=None):
-    """群 g の DER 1 台の期待私的報酬と一段逸脱利得。
-       選択確率は z=1 のとき自分の y に応じて (pi0, pi1)、z=0 では 0。"""
+    """Expected private reward and one-shot deviation gain of one DER of group g.
+
+    The selection probability is (pi0, pi1) according to the DER's own y in the high
+    regime, and zero in the low regime.
+    """
     seal.check('step4a.group_eval', N=N, degr=degr_g, py=py_g, pz=pz)
     pz = S.PZ if pz is None else pz
     rec = np.array([[0.0, 0.0], [pi0, pi1]])       # rec[z][y]
@@ -71,7 +77,7 @@ def group_eval(N, k, degr_g, py_g, pi0, pi1, pz=None):
 
 
 def welfare_from_pi(N, k, nL, nH, degr, py, pi, pz=None):
-    """pi = (piL0, piL1, piH0, piH1) から厳密な W と p* を返す。"""
+    """Exact W and p* from pi = (piL0, piL1, piH0, piH1)."""
     evL, pL = group_eval(N, k, degr[0], py[0], pi[0], pi[1], pz)
     evH, pH = group_eval(N, k, degr[-1], py[-1], pi[2], pi[3], pz)
     return nL * evL + nH * evH, max(pL, pH)
@@ -83,14 +89,15 @@ def expected_C(nL, nH, pyL, pyH, pi):
 
 
 # ============================================================
-# U: 4 次元問題の最適値（全公開情報機構の厳密上限）
+# U: the optimum of the four-dimensional problem, an exact ceiling on the class
 # ============================================================
 def ceiling_U(N, k, nL, nH, degr, py, pz=None, n_t=241, n_s=241, refine=3):
-    """群ごとの寄与が分離するので、期待選択台数 t_L を分けて 1 次元 x 1 次元で解く。"""
+    """Since the groups separate, split the expected selection count and solve two
+    one-dimensional problems."""
     pyL, pyH = py[0], py[-1]
 
     def group_best(n_g, py_g, degr_g, t, grid):
-        """n_g[(1-py)π0 + py π1] = t を満たす (π0,π1) 上での最良。"""
+        """Best (pi0, pi1) on the line n_g[(1-py) pi0 + py pi1] = t."""
         best = (-np.inf, None)
         for p0 in grid:
             p1 = (t / n_g - (1 - py_g) * p0) / py_g
@@ -114,7 +121,7 @@ def ceiling_U(N, k, nL, nH, degr, py, pz=None, n_t=241, n_s=241, refine=3):
         if wl + wh > best[0]:
             best = (wl + wh, (al[0], al[1], ah[0], ah[1]), t)
 
-    # 局所細分化
+    # local refinement
     for _ in range(refine):
         t0 = best[2]
         dt = (hi_t - lo_t) / (n_t - 1)
@@ -137,14 +144,14 @@ def ceiling_U(N, k, nL, nH, degr, py, pz=None, n_t=241, n_s=241, refine=3):
 
 
 # ============================================================
-# L1: 固定優先順位 masked top-k の全列挙（24 通り）
+# L1: all 24 fixed-priority masked top-k rules, enumerated
 # ============================================================
 def priority_pi(nL, nH, pyL, pyH, k, order):
-    """優先順位 order（4 型の並び）で k 枠を埋める規則の、型別選択確率 π_{g,y}。
+    """Per-type selection probabilities of the rule that fills k slots by a priority order.
 
-    型の実現数は n_{L1}~Bin(nL,pyL), n_{H1}~Bin(nH,pyH) で決まる。
-    自分が型 τ である条件のもとで、他者の実現を厳密に列挙して
-    π_τ = E[c_τ / n_τ] を計算する。
+    The realized type counts follow n_L1 ~ Bin(nL, pyL) and n_H1 ~ Bin(nH, pyH). Conditional
+    on a DER being of type tau, the realizations of the others are enumerated exactly to
+    give pi_tau = E[c_tau / n_tau].
     """
     pi = {}
     for (g, y) in TYPES:
@@ -153,7 +160,7 @@ def priority_pi(nL, nH, pyL, pyH, k, order):
         n_oth = nH if g == "L" else nL
         py_oth = pyH if g == "L" else pyL
         acc = 0.0
-        # 自群の他者 (n_own-1 台) のうち y=1 の数、他群 (n_oth 台) のうち y=1 の数
+        # number with y = 1 among the other members of the own group, and among the other
         for a in range(n_own):
             pa = binom.pmf(a, n_own - 1, py_own)
             if pa < 1e-18:
@@ -200,20 +207,20 @@ def best_priority(N, k, nL, nH, degr, py, pz=None):
 
 
 # ============================================================
-# [w-check] 共有信号 w が無効であることの数値確認
+# Numerical confirmation that the shared signal is inert
 # ============================================================
 def w_irrelevance_check():
-    """共有信号 w が (W, p*) に影響しないことの数値確認。
+    """Confirm numerically that the shared signal does not affect (W, p*).
 
-    解析的には: w は i.i.d. かつ (x,z,y) と独立なので、rec_i ~ Bern(π(w)) を w について
-    周辺化すると Bern(π̄) と同一の連鎖になる。また C ≡ k なので rec から C について
-    学ぶことがなく、p* も w に依存しない。
+    Analytically: w is i.i.d. and independent of (x, z, y), so marginalizing
+    rec_i ~ Bern(pi(w)) over w gives the chain induced by the mean; and since C is
+    identically k, nothing about C is learned from the recommendation, so p* does not depend
+    on w either.
 
-    数値確認には ROT（arm_D）を使う。ROT は **w を明示的に使うサイズ k 規則** であり、
-    核心3ファイル側（structured.rule(rotate=True) + synthesis.exact_welfare +
-    structured.p_needed_local）が w を陽に扱って評価している。これに対し本モジュールは
-    ROT の**周辺確率だけ**を使って評価する。両者が全 k で一致すれば、w は周辺確率を
-    通じてしか効かないことの直接証拠になる。
+    The numerical check uses ROT, which is a fixed-size rule that *does* use w explicitly
+    and is evaluated by the original evaluator with w handled explicitly. This module
+    evaluates ROT from its marginals alone. Agreement at every k is direct evidence that w
+    acts only through the marginals.
     """
     import four_arm as F
     worst = 0.0
@@ -221,8 +228,8 @@ def w_irrelevance_check():
         degr = np.full(N, S.DEGR)
         py = np.full(N, S.PY)
         for k in range(1, N):
-            Wd, pd = F.arm_D(N, k)                                   # w を陽に扱う核心実装
-            Wm, pm = H.eval_sizek(N, k, H.pi_rotation(N, k), degr, py)   # 周辺確率のみ
+            Wd, pd = F.arm_D(N, k)                                   # w handled explicitly
+            Wm, pm = H.eval_sizek(N, k, H.pi_rotation(N, k), degr, py)   # marginals only
             worst = max(worst, abs(Wd - Wm), abs(pd - pm))
     return worst
 
@@ -232,19 +239,19 @@ def main():
     frozen = json.load(open(paths.ARTIFACTS / "frozen_hand_design.json"))
     beta_star, rho_star = frozen["beta_star"], frozen["rho_star"]
     print("=" * 96)
-    print("step4a — 公開情報クラスの厳密上限（validation のみ、test 封緘）")
-    print(f"  凍結手設計: β*={beta_star}, ρ*={rho_star}")
+    print("Exact ceiling of the public-information class, validation environments")
+    print(f"  frozen hand design: beta*={beta_star}, rho*={rho_star}")
     print("=" * 96)
 
     wchk = w_irrelevance_check()
-    print(f"\n[w-check] 共有信号 w は周辺確率を通じてしか効かない: "
-          f"w を陽に扱う核心実装(arm_D) vs 周辺確率のみの評価、"
-          f"N∈{{8,16}} 全 k で最大差 = {wchk:.2e} "
+    print(f"\n[w-check] the shared signal acts only through the marginals: "
+          f"explicit-w implementation (arm_D) against a marginals-only evaluation, "
+          f"largest difference over all k at N in {{8, 16}} = {wchk:.2e} "
           f"[{'OK' if wchk < 1e-11 else 'FAIL'}]")
-    print("  → 公開情報クラスは (π_L0, π_L1, π_H0, π_H1) の 4 次元に厳密縮約される\n")
+    print("  -> the class reduces exactly to (pi_L0, pi_L1, pi_H0, pi_H1)\n")
 
-    hdr = (f"{'環境':<20}{'UNI':>8}{'手設計':>8}{'L1(top-k)':>10}"
-           f"{'U(上限)':>9}{'FB':>8} | {'U/手設計':>9}{'L1/手設計':>10}{'U/FB':>7}")
+    hdr = (f"{'environment':<20}{'UNI':>8}{'hand':>8}{'L1(top-k)':>10}"
+           f"{'U':>9}{'FB':>8} | {'U/hand':>9}{'L1/hand':>10}{'U/FB':>7}")
     print(hdr)
     out = []
     for e in envs:
@@ -257,7 +264,7 @@ def main():
         uni_pi = np.full(4, k / N)
         W_uni, p_uni = welfare_from_pi(N, k, nL, nH, degr, py, uni_pi, pz)
 
-        # 手設計代表（step3 で凍結）
+        # the frozen hand-designed representative
         pia = H.pi_attribute_weighted(N, k, degr, beta_star)
         Wa, pa = H.eval_sizek(N, k, pia, degr, py, pz)
         kL = int(np.clip(int(round(rho_star * k)), max(0, k - nH), min(k, nL)))
@@ -278,35 +285,38 @@ def main():
               f"{(W_u/W_hd-1)*100:>8.3f}%{(W_l1/W_hd-1)*100:>9.3f}%{W_u/fb*100:>6.1f}%")
 
     print("\n" + "=" * 96)
-    print("判定（δ_W = 3%, δ_p = 相対2% かつ 絶対0.005）")
+    print("Judgment (delta_W = 3%, delta_p = 2% relative and 0.005 absolute)")
     print("=" * 96)
     gains_u = [(r["W_u"] / r["W_hd"] - 1) * 100 for r in out]
     gains_l1 = [(r["W_l1"] / r["W_hd"] - 1) * 100 for r in out]
     gains_uni = [(r["W_u"] / r["W_uni"] - 1) * 100 for r in out]
-    print(f"  U  vs 手設計代表 : 平均 {np.mean(gains_u):+.4f}%  最大 {np.max(gains_u):+.4f}%")
-    print(f"  U  vs UNI        : 平均 {np.mean(gains_uni):+.4f}%  最大 {np.max(gains_uni):+.4f}%")
-    print(f"  L1 vs 手設計代表 : 平均 {np.mean(gains_l1):+.4f}%  最大 {np.max(gains_l1):+.4f}%")
-    print(f"  U の first-best 回収率: 平均 {np.mean([r['W_u']/r['fb'] for r in out])*100:.2f}%")
-    verdict = "余地なし → honest null（exact 側で確定）" if max(gains_u) < 3.0 \
-        else "余地あり → step4b で generic / diagnosis-informed DL を実装"
-    print(f"\n  最大でも {max(gains_u):+.4f}% < δ_W=3%  →  {verdict}"
-          if max(gains_u) < 3.0 else f"\n  最大 {max(gains_u):+.4f}% >= δ_W=3%  →  {verdict}")
+    print(f"  U  vs hand design: mean {np.mean(gains_u):+.4f}%  max {np.max(gains_u):+.4f}%")
+    print(f"  U  vs UNI        : mean {np.mean(gains_uni):+.4f}%  max {np.max(gains_uni):+.4f}%")
+    print(f"  L1 vs hand design: mean {np.mean(gains_l1):+.4f}%  max {np.max(gains_l1):+.4f}%")
+    print(f"  U recovers, of first-best: mean "
+          f"{np.mean([r['W_u']/r['fb'] for r in out])*100:.2f}%")
+    if max(gains_u) < 3.0:
+        print(f"\n  largest {max(gains_u):+.4f}% < delta_W = 3%: no headroom, an honest "
+              f"null settled by the exact evaluator")
+    else:
+        print(f"\n  largest {max(gains_u):+.4f}% >= delta_W = 3%: there is headroom for "
+              f"a learned mediator")
 
-    print("\n  上限 U を達成する π（型別選択確率）と、最良の固定優先順位:")
+    print("\n  The pi attaining U, and the best fixed priority order:")
     for r in out:
         e = r["env"]
         pu = r["pi_u"]
         print(f"    N={e['N']} k={e['k']} Δ={e['delta']:.2f}: "
               f"π_L0={pu[0]:.4f} π_L1={pu[1]:.4f} π_H0={pu[2]:.4f} π_H1={pu[3]:.4f}"
-              f"   | 最良順位 {'>'.join(r['order_l1'])}")
+              f"   | best order {'>'.join(r['order_l1'])}")
 
-    print("\n  p*（認証指標）の比較:")
+    print("\n  The certificate p*:")
     for r in out:
         e = r["env"]
         dp_rel = (r["p_u"] - r["p_hd"]) / r["p_hd"] * 100
         print(f"    N={e['N']} k={e['k']} Δ={e['delta']:.2f}: "
-              f"手設計 p*={r['p_hd']:.4f}  U の p*={r['p_u']:.4f}  "
-              f"(相対 {dp_rel:+.3f}%, 絶対 {r['p_u']-r['p_hd']:+.5f})")
+              f"hand p*={r['p_hd']:.4f}  U p*={r['p_u']:.4f}  "
+              f"(rel {dp_rel:+.3f}%, abs {r['p_u']-r['p_hd']:+.5f})")
 
     with open(paths.RESULTS / "03_class_ceiling.json", "w") as f:
         json.dump([{k: (v.tolist() if isinstance(v, np.ndarray) else v)

@@ -1,16 +1,19 @@
-"""step4a 補遺 — first-best との差の帰属先を分解する
+"""Attributing the gap to first-best.
 
-first-best の最適方策を直接調べると、四腕/手設計クラスとの違いは 3 つある:
-  (a) 充電済み DER を狙って売る（k_c = min(m, C)）  ← 私的情報 x が必要。公開情報では不可
-  (b) 低価格 z=0 でも売る（充電済みを 1〜2 台）      ← **公開情報で可能**。frozen class が
-                                                       k_by_z=[0,k] としているため除外されている
-  (c) 売却台数 C を状態 (m, e1) に応じて変える       ← Var(C)=0 の制約で除外されている
+Inspecting the first-best policy directly shows three differences from the four-arm and
+hand-designed class:
 
-したがって「first-best までの残差はすべて情報レント」とは言えない。本補遺は (b) を
-定量化する: クラスを「z=0 で k0 台、z=1 で k 台」に拡張し（各 z で Var(C)=0 は維持）、
-k0 を掃引して厚生と p* がどう動くかを厳密に測る。
+(a) it sells charged units by preference (k_c = min(m, C)), which needs the private state of
+    charge and is therefore unavailable to a public rule;
+(b) it sells one or two charged units even at the low price, which **is** available to a
+    public rule and is excluded only because the frozen class never sells in the low regime;
+(c) it varies the number sold with the state, which the Var(C) = 0 restriction excludes.
 
-test は触らない。validation 環境のみ。
+So the residual gap to first-best is not all information rent. This script quantifies (b) by
+extending the class to sell k0 units in the low regime and k in the high regime, keeping
+Var(C) = 0 within each regime, and sweeping k0 while measuring welfare and p* exactly.
+
+Validation environments only; the test set is not touched.
 """
 import pathlib
 import sys
@@ -29,7 +32,10 @@ import synthesis as S
 
 
 def eval_two_level(N, k0, k1, pi_z0, pi_z1, degr, py, nL, nH, pz=None):
-    """z=0 で C≡k0、z=1 で C≡k1。pi_zX = (piL0, piL1, piH0, piH1) は自分の y 条件つき。"""
+    """C is identically k0 in the low regime and k1 in the high one.
+
+    Each pi_zX = (piL0, piL1, piH0, piH1) conditions on the DER's own y.
+    """
     pz = S.PZ if pz is None else pz
 
     def cm_for(k):
@@ -58,7 +64,7 @@ def main():
     frozen = json.load(open(paths.ARTIFACTS / "frozen_hand_design.json"))
     beta_star = frozen["beta_star"]
     print("=" * 92)
-    print("step4a 補遺 — 低価格 z=0 での売却を許すとどうなるか（公開情報で実行可能な拡張）")
+    print("Allowing sales at the low price: an extension available to a public rule")
     print("=" * 92)
 
     for e in ES.validation_envs():
@@ -68,7 +74,7 @@ def main():
         pz = S.PZ if e["pz"] is None else e["pz"]
 
         pia = H.pi_attribute_weighted(N, k, degr, beta_star)
-        pi1 = np.array([pia[0], pia[0], pia[-1], pia[-1]])   # 手設計代表（y 非依存）
+        pi1 = np.array([pia[0], pia[0], pia[-1], pia[-1]])   # hand design, y-independent
         fb = FB.solve_two_group(nL, nH, degr[0], degr[-1], py[0], py[-1])
         base_W, base_p = eval_two_level(N, 0, k, np.zeros(4), pi1, degr, py, nL, nH, pz)
 
@@ -81,16 +87,16 @@ def main():
             if W > best[0]:
                 best = (W, k0, p)
 
-        print(f"\n  N={N} k={k} Δ={d:.2f}   手設計代表(z=0非売却) W={base_W:.4f} "
+        print(f"\n  N={N} k={k} delta={d:.2f}   hand design, no low-price selling: W={base_W:.4f} "
               f"p*={base_p:.4f}   first-best={fb:.4f}")
-        print(f"    {'k0':>3} {'W':>9} {'p*':>8} {'手設計比':>9} {'FB比':>7}")
+        print(f"    {'k0':>3} {'W':>9} {'p*':>8} {'vs hand':>9} {'vs FB':>7}")
         for k0, W, p in rows:
-            mark = " <-最良" if k0 == best[1] else ""
+            mark = " <- best" if k0 == best[1] else ""
             print(f"    {k0:>3} {W:>9.4f} {p:>8.4f} {(W/base_W-1)*100:>8.3f}% "
                   f"{W/fb*100:>6.1f}%{mark}")
-        print(f"    → 最良 k0={best[1]}: W={best[0]:.4f} "
-              f"(手設計比 {(best[0]/base_W-1)*100:+.3f}%, p* {base_p:.4f}→{best[2]:.4f}, "
-              f"FB 回収率 {base_W/fb*100:.1f}%→{best[0]/fb*100:.1f}%)")
+        print(f"    -> best k0={best[1]}: W={best[0]:.4f} "
+              f"(vs hand {(best[0]/base_W-1)*100:+.3f}%, p* {base_p:.4f} -> {best[2]:.4f}, "
+              f"first-best recovery {base_W/fb*100:.1f}% -> {best[0]/fb*100:.1f}%)")
 
 
 if __name__ == "__main__":

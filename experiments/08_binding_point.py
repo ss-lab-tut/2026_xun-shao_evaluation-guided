@@ -1,13 +1,15 @@
-"""step4b(c) — 拘束点分析: なぜ y 条件は p* を悪化させるのか
+"""Which temptation sets p*, and why conditioning on y makes it worse.
 
-p* は「一段逸脱利得の最大値」なので、必ずどこかの
-    (群 g, 蓄電 x, レジーム z, 自分の発電 y, 推薦 rec, 逸脱先 a=1-rec)
-の組で決まっている。その組を、
-    - 手設計代表（y 非依存、π_{g,0} = π_{g,1}）
-    - 無制約上限 U を達成する π（y 条件あり、π_{g,0} >> π_{g,1}）
-の両方で特定して比較し、「y=0 優先がどの状態の誰の誘惑を跳ね上げるのか」を示す。
+p* is the largest one-shot deviation gain, so it is always attained at some combination of
 
-test は触らない。validation 環境のみ。
+    (group, state of charge, price regime, own generation shock, recommendation, deviation).
+
+This script identifies that combination for the hand-designed representative, which is
+y-independent, and for the pi attaining the unconstrained ceiling U, where
+pi_{g,0} is much larger than pi_{g,1}. Comparing the two shows whose temptation, in which
+state, is raised by giving priority to y = 0.
+
+Validation environments only; the test set is not touched.
 """
 import pathlib
 import sys
@@ -23,12 +25,12 @@ import evaluator as H
 import paths
 import synthesis as S
 
-LBL_X = {0: "空", 1: "充電済"}
+LBL_X = {0: "empty", 1: "charged"}
 LBL_A = {H.HOLD: "HOLD", H.SELL: "SELL"}
 
 
 def deviation_table(N, k, degr_i, py_i, pi0, pi1, pz=None):
-    """1 台の DER について、全 (x,z,y,rec) の一段逸脱利得を列挙して返す。"""
+    """One-shot deviation gain of a single DER, over all (x, z, y, rec)."""
     pz = S.PZ if pz is None else pz
     rp = np.array([[0.0, 0.0], [pi0, pi1]])
 
@@ -37,7 +39,7 @@ def deviation_table(N, k, degr_i, py_i, pi0, pi1, pz=None):
             return S.PI[z] - 2 * S.KAPPA * (C / N) - (degr_i if x == 1 else S.C_BUY)
         return S.V_HOLD
 
-    # C_{-i}: z=1 では rec=SELL -> k-1, rec=HOLD -> k。z=0 では 0
+    # C excluding i: in the high regime k-1 after SELL and k after HOLD; zero in the low one
     ER = {}
     for z in range(2):
         for rec in (H.HOLD, H.SELL):
@@ -90,8 +92,8 @@ def deviation_table(N, k, degr_i, py_i, pi0, pi1, pz=None):
 def describe(rows, top=2):
     out = []
     for r in rows[:top]:
-        out.append(f"[{LBL_X[r['x']]}, z={r['z']}, y={r['y']}, 推薦={LBL_A[r['rec']]}"
-                   f" → 逸脱={LBL_A[r['dev']]}] 利得={r['gain']:.5f}")
+        out.append(f"[{LBL_X[r['x']]}, z={r['z']}, y={r['y']}, rec={LBL_A[r['rec']]}"
+                   f" -> deviate to {LBL_A[r['dev']]}] gain={r['gain']:.5f}")
     return out
 
 
@@ -102,7 +104,7 @@ def main():
     beta_star = frozen["beta_star"]
 
     print("=" * 100)
-    print("step4b(c) — 拘束点分析: p* を決めている (群, 蓄電, z, y, 推薦, 逸脱) の組")
+    print("Which (group, charge, z, y, recommendation, deviation) sets p*")
     print("=" * 100)
 
     summary = {"hd": {}, "U": {}}
@@ -117,7 +119,7 @@ def main():
         u_pi = np.array(r4a["pi_u"])
 
         print(f"\n  N={N} k={k} Δ={d:.2f}")
-        for tag, pi in (("手設計代表", hd_pi), ("上限 U (y条件)", u_pi)):
+        for tag, pi in (("hand design", hd_pi), ("ceiling U", u_pi)):
             best = None
             for gi, (nm, dg, pg) in enumerate([("L", degr[0], py[0]),
                                                ("H", degr[-1], py[-1])]):
@@ -125,23 +127,23 @@ def main():
                 if best is None or rows[0]["gain"] > best[1][0]["gain"]:
                     best = (nm, rows)
             g, rows = best
-            key = "hd" if tag == "手設計代表" else "U"
+            key = "hd" if tag == "hand design" else "U"
             summary[key].setdefault((rows[0]["x"], rows[0]["z"], rows[0]["y"],
                                      rows[0]["rec"]), 0)
             summary[key][(rows[0]["x"], rows[0]["z"], rows[0]["y"], rows[0]["rec"])] += 1
             print(f"    {tag:<14} π=({pi[0]:.3f},{pi[1]:.3f},{pi[2]:.3f},{pi[3]:.3f})"
-                  f"  p*={rows[0]['gain']:.5f}  拘束点: 群{g} "
+                  f"  p*={rows[0]['gain']:.5f}  binding: group {g} "
                   + describe(rows, 1)[0])
-            print(f"      次点: 群{g} " + describe(rows, 2)[1])
+            print(f"      runner-up: group {g} " + describe(rows, 2)[1])
 
     print("\n" + "=" * 100)
-    print("拘束点の分布（8 validation 環境）")
+    print("Where the binding point falls, over the validation environments")
     print("=" * 100)
-    for key, nm in (("hd", "手設計代表"), ("U", "上限 U（y 条件あり）")):
+    for key, nm in (("hd", "hand design"), ("U", "ceiling U, conditioning on y")):
         print(f"  {nm}:")
         for (x, z, y, rec), c in sorted(summary[key].items(), key=lambda kv: -kv[1]):
-            print(f"    [{LBL_X[x]}, z={z}, y={y}, 推薦={LBL_A[rec]} "
-                  f"→ 逸脱={LBL_A[1-rec]}] : {c}/8 環境")
+            print(f"    [{LBL_X[x]}, z={z}, y={y}, rec={LBL_A[rec]} "
+                  f"-> deviate to {LBL_A[1-rec]}] : {c}/8 environments")
 
 
 if __name__ == "__main__":

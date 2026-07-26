@@ -1,24 +1,23 @@
-"""step4a-2 — 認証制約つきの厳密上限と (W, p*) フロンティア
+"""The certified ceiling U_c and the (W, p*) frontier of the public-information class.
 
-step4a で分かったこと: 公開情報クラスの厚生上限 U は手設計代表を平均 +2.59%
-（最大 +3.49%）上回るが、**その π での p* は δ_p（相対2% かつ 絶対0.005）を
-全環境で大きく超えて悪化する**（絶対 +0.039〜+0.081）。
+The unconstrained welfare ceiling U of the class exceeds the hand-designed representative,
+but the p* at that point exceeds the enforcement tolerance delta_p in every environment.
+The winning criterion requires both a welfare gain above delta_W *and* a certificate no
+worse than delta_p, and one of the pre-registered null conditions is exactly "welfare bought
+at the cost of certification". The decisive quantity is therefore not U but **U_c, the
+ceiling subject to the enforcement tolerance**.
 
-spec §3 の勝利条件は W と p* の**両方**を要求する（#1 厚生 δ_W 超 かつ
-#2 p* 悪化が δ_p 以内）。また honest null 条件には
-「welfare 向上と引き換えに認証指標が δ_p を超えて悪化する」が明示されている。
-したがって決定的な量は **制約なしの U ではなく、δ_p を満たす制約下での上限 U_c** である。
+It can be solved exactly because p*(pi) = max(p_L(pi_L), p_H(pi_H)), so the constraint
+p* <= P is equivalent to p_L <= P and p_H <= P and separates over the two groups. The same
+decomposition over the expected selection count t that gives U therefore also gives U_c.
 
-厳密に解ける理由: p*(π) = max(p_L(π_L), p_H(π_H)) なので、
-制約 p* <= P は「p_L <= P かつ p_H <= P」と同値で、群ごとに分離する。
-よって step4a と同じ t 分解（期待選択台数の配分）がそのまま使える。
+Reported:
 
-出力:
-  U            : 制約なし上限（= step4a の U）
-  U_c          : p* <= min(p_hd*1.02, p_hd+0.005) の下での厳密上限
-  フロンティア : P を掃引した (W, p*) の厳密パレート境界
+    U            the unconstrained ceiling
+    U_c          the exact ceiling subject to p* <= min(1.02 p_hand, p_hand + 0.005)
+    frontier     the exact Pareto boundary in (W, p*), traced by sweeping the cap
 
-test は触らない。validation 環境のみ。
+Validation environments only; the test set is not touched.
 """
 import json
 
@@ -35,8 +34,10 @@ N_T, N_S = 241, 241
 
 
 def group_table(N, k, n_g, degr_g, py_g, ts, n_s=N_S, pz=None):
-    """t（この群からの期待選択台数）ごとに、制約線上の (π0,π1) を掃引した
-       (W_g, p_g) の表を返す。W は群全体（n_g 台分）。"""
+    """Table of (W_g, p_g) over the constraint line, for each expected selection count t.
+
+    W is for the whole group, that is n_g DERs.
+    """
     grid = np.linspace(0.0, 1.0, n_s)
     W = np.full((len(ts), n_s), -np.inf)
     P = np.full((len(ts), n_s), np.inf)
@@ -57,7 +58,7 @@ def group_table(N, k, n_g, degr_g, py_g, ts, n_s=N_S, pz=None):
 
 
 def solve_with_cap(WL, PL, PIL, WH, PH, PIH, cap):
-    """p* <= cap の下での最良。群ごとに独立にマスクして t ごとに最大化。"""
+    """Best point subject to p* <= cap: mask each group independently, maximize over t."""
     ml = np.where(PL <= cap, WL, -np.inf)
     mh = np.where(PH <= cap, WH, -np.inf)
     jl = ml.argmax(axis=1)
@@ -78,8 +79,8 @@ def main():
     beta_star, rho_star = frozen["beta_star"], frozen["rho_star"]
     envs = ES.validation_envs()
     print("=" * 100)
-    print("step4a-2 — 認証制約つき厳密上限 U_c と (W, p*) フロンティア（validation のみ）")
-    print("  δ_W = 3%,  δ_p = 相対2% かつ 絶対0.005（厳しい方を適用）")
+    print("Certified ceiling U_c and the (W, p*) frontier, validation environments")
+    print("  delta_W = 3%,  delta_p = 2% relative and 0.005 absolute, whichever binds")
     print("=" * 100)
 
     out = []
@@ -89,7 +90,7 @@ def main():
         nL, nH = N // 2, N - N // 2
         pz = S.PZ if e["pz"] is None else e["pz"]
 
-        # 手設計代表（step3 凍結）
+        # the frozen hand-designed representative
         pia = H.pi_attribute_weighted(N, k, degr, beta_star)
         Wa, pa = H.eval_sizek(N, k, pia, degr, py, pz)
         kL = int(np.clip(int(round(rho_star * k)), max(0, k - nH), min(k, nL)))
@@ -108,7 +109,7 @@ def main():
         r_unc = solve_with_cap(WL, PL, PIL, WH, PH, PIH, np.inf)
         r_con = solve_with_cap(WL, PL, PIL, WH, PH, PIH, cap)
 
-        # フロンティア
+        # the frontier
         caps = sorted(set(np.round(np.concatenate([
             np.linspace(min(PL.min(), PH.min()), max(np.nanmax(PL[np.isfinite(PL)]),
                                                      np.nanmax(PH[np.isfinite(PH)])), 25),
@@ -131,39 +132,40 @@ def main():
 
         print(f"\n  N={N} k={k} Δ={d:.2f}  (k/N={k/N:.3f})")
         print(f"    UNI          W={W_uni:.4f}  p*={p_uni:.4f}")
-        print(f"    手設計代表   W={W_hd:.4f}  p*={p_hd:.4f}   → p* 上限 cap={cap:.4f}")
-        print(f"    U  (無制約)  W={Wu:.4f}  p*={pu:.4f}   "
-              f"ΔW={(Wu/W_hd-1)*100:+.3f}%  Δp*={(pu-p_hd):+.5f} (相対 {(pu/p_hd-1)*100:+.2f}%)")
+        print(f"    hand design  W={W_hd:.4f}  p*={p_hd:.4f}   -> cap={cap:.4f}")
+        print(f"    U  (uncon.)  W={Wu:.4f}  p*={pu:.4f}   "
+              f"dW={(Wu/W_hd-1)*100:+.3f}%  dp*={(pu-p_hd):+.5f} (rel {(pu/p_hd-1)*100:+.2f}%)")
         if r_con:
-            print(f"    U_c(δ_p 内)  W={Wc:.4f}  p*={pc:.4f}   "
+            print(f"    U_c (cert.)  W={Wc:.4f}  p*={pc:.4f}   "
                   f"dW={(Wc/W_hd-1)*100:+.3f}%  dp*={(pc-p_hd):+.5f} "
                   f"(rel {(pc/p_hd-1)*100:+.2f}%)")
             print(f"      π_c = (π_L0={r_con['pi'][0]:.4f}, π_L1={r_con['pi'][1]:.4f}, "
                   f"π_H0={r_con['pi'][2]:.4f}, π_H1={r_con['pi'][3]:.4f})")
-        print(f"    first-best   {fb:.4f}   (U_c の回収率 {Wc/fb*100:.1f}%)")
+        print(f"    first-best   {fb:.4f}   (U_c recovers {Wc/fb*100:.1f}%)")
 
     print("\n" + "=" * 100)
-    print("判定")
+    print("Judgment")
     print("=" * 100)
     gu = [(r["W_u"] / r["W_hd"] - 1) * 100 for r in out]
     gc = [(r["W_c"] / r["W_hd"] - 1) * 100 for r in out]
     n_over = sum(1 for g in gu if g >= 3)
     print(f"  U   vs hand design: mean {np.mean(gu):+.4f}%  max {np.max(gu):+.4f}%  "
           f"-> above delta_W=3% in {n_over}/{len(gu)} environments")
-    print(f"    ただし U の p* は δ_p を全環境で超過（絶対 "
+    print("    but the p* at U exceeds delta_p in every environment (absolute "
           f"{min(r['p_u'] - r['p_hd'] for r in out):+.5f} to "
           f"{max(r['p_u'] - r['p_hd'] for r in out):+.5f}, "
-          f"閾値 0.005）→ spec §3 勝利条件 #2 を満たさない")
+          f"threshold 0.005), so the certification condition fails")
     n_over_c = sum(1 for g in gc if g >= 3)
     print(f"  U_c vs hand design: mean {np.mean(gc):+.4f}%  max {np.max(gc):+.4f}%  "
           f"-> above delta_W=3% in {n_over_c}/{len(gc)} environments")
     if max(gc) < 3.0:
-        print(f"\n  ★ δ_p を満たす限り、いかなる公開情報機構も手設計代表を "
-              f"δ_W=3% 超えられない（最大 {max(gc):+.4f}%）")
-        print("    → spec §3 の honest null（認証指標との交換）が exact evaluator で確定")
+        print(f"\n  Subject to delta_p, no public-information mechanism beats the hand "
+              f"design by delta_W = 3% (largest {max(gc):+.4f}%)")
+        print("    -> the honest null, welfare traded against certification, is settled "
+              "by the exact evaluator")
     else:
-        print(f"\n  ★ δ_p を満たしたまま δ_W=3% 超が可能な環境が "
-              f"{sum(1 for g in gc if g >= 3)}/{len(gc)} 件 → step4b で DL を実装する余地あり")
+        print(f"\n  A gain above delta_W = 3% is attainable while respecting delta_p in "
+              f"{sum(1 for g in gc if g >= 3)}/{len(gc)} environments")
 
     with open(paths.RESULTS / "04_certified_ceiling.json", "w") as f:
         json.dump(out, f, indent=1, default=str)

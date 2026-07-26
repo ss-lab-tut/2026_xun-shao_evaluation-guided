@@ -1,10 +1,11 @@
-"""本文の図の生成（実測値のみ。すべて 09_test_evaluation.json / 10_scalability.json に追跡可能）
+"""Figures for the paper. Every number traces to the stored results.
 
-Fig.1  (W, p*) 平面での test 8 環境の位置（δ_p の cap 線、δ_W の線つき）
-Fig.2  寄与分解の階段図（低 k/N と高 k/N の 2 枚。U_c 天井線を強調）
-Fig.S1 事前予測 vs 実測（Supplementary。本文には縮約表を置く）
-
-注: Noto Sans CJK JP は本機に未導入のためラベルは英字。最終版で導入する。
+Fig. 1   the eight test environments in the (W, p*) plane, with the delta_p cap and the
+         delta_W line
+Fig. 2   the contribution ladder at low and high concentration, with the certified ceiling
+         drawn as a horizontal line
+Fig. S1  frozen predictions against observed outcomes (supplementary; the body carries the
+         equivalent table)
 """
 import pathlib
 import sys
@@ -66,7 +67,7 @@ for ax, grp, ttl in ((axes[0], lows, "low concentration ($k/N \\approx 0.30$)"),
             ("$U$ (welfare ceiling)", lambda r: r["W_u"],
              lambda r: r["p_u"] <= r["cap"] + 1e-12),
             ("first-best", lambda r: r["fb"], None)]
-    # 手設計代表を 0% とした相対値の平均
+    # mean relative to the hand-designed representative
     vals = [np.mean([(f(r) / r["W_hd"] - 1) * 100 for r in grp]) for _, f, _ in keys]
     cert = [None if c is None else all(c(r) for r in grp) for _, _, c in keys]
     uc = np.mean([(r["W_c"] / r["W_hd"] - 1) * 100 for r in grp])
@@ -124,10 +125,10 @@ fig.tight_layout()
 fig.savefig(paths.FIGURES / "figS1_prediction_vs_outcome.png", dpi=150)
 print("-> figS1_prediction_vs_outcome.png")
 
-print("\n数値トレース（本文・図に使う集計値）")
-print(f"  U_c vs hand      : {min(uc):+.3f}% .. {max(uc):+.3f}%  (δ_W 超 "
+print("\nAggregates used in the text and figures")
+print(f"  U_c vs hand      : {min(uc):+.3f}% .. {max(uc):+.3f}%  (over delta_W in "
       f"{sum(1 for x in uc if x >= 3)}/8)")
 print(f"  diagnosis vs hand: {min(dia):+.3f}% .. {max(dia):+.3f}%")
 print(f"  generic vs hand  : {min(gen):+.3f}% .. {max(gen):+.3f}%")
 print(f"  diagnosis / U    : {min(reach):.2f}% .. {max(reach):.2f}%")
-print(f"  diagnosis δ_p 超過: {nviol}/8")
+print(f"  diagnosis over delta_p: {nviol}/8")

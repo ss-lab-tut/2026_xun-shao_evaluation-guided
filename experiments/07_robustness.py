@@ -1,13 +1,14 @@
-"""step4b 頑健性 — 「診断の効果」が帰納バイアスか最適化不足かを切り分ける
+"""Is the effect of the diagnosis an inductive bias, or just insufficient training?
 
-主実験は spec 通り seed=10・固定学習量。しかし generic が手設計代表を下回ったため、
-その差が (i) 帰納バイアスの欠如による**表現/最適化の困難さ**なのか、
-(ii) 単に学習量が足りないだけなのか を区別しないと「診断の効果」を過大に主張しうる。
+The main experiment uses seed 10 and a fixed budget, as specified. The generic variant came
+out below the hand-designed representative, and claiming an effect of the diagnosis would
+overstate the case unless we can tell whether that gap comes from the missing inductive bias
+or simply from too little training.
 
-そこで seed x 学習量の格子で両変種を回し、
-  - 学習量を増やしても generic が追いつかないか
-  - seed 間のばらつきに対して差が頑健か
-を確認する。validation のみ。test 非開封。
+This sweeps both variants over a grid of seeds and training budgets to check whether the
+generic variant catches up given more training, and whether the gap is robust across seeds.
+
+Validation environments only; the test set is not touched.
 """
 import pathlib
 import sys
@@ -46,12 +47,12 @@ def main():
     caps = np.array([r["cap"] for r in refs])
 
     print("=" * 104)
-    print("step4b 頑健性: seed x 学習量（validation、hard top-k で厳密評価）")
-    print("  数値は「手設計代表比の平均 ΔW%」/「U 到達率%」/「δ_p 超過環境数」")
+    print("Robustness over seeds and training budgets (validation, exact hard top-k)")
+    print("  columns: mean dW% against the hand design / % of U reached / envs over delta_p")
     print("=" * 104)
     print(f"  {'steps':>6} {'seed':>5} | {'generic':>28} | {'diagnosis':>28} | {'diag-gen':>9}")
-    print(f"  {'':>6} {'':>5} | {'ΔW%':>8}{'U到達%':>10}{'δp超':>8} | "
-          f"{'ΔW%':>8}{'U到達%':>10}{'δp超':>8} | {'ΔW%':>9}")
+    print(f"  {'':>6} {'':>5} | {'dW%':>8}{'%of U':>10}{'over':>8} | "
+          f"{'dW%':>8}{'%of U':>10}{'over':>8} | {'dW%':>9}")
     table = {}
     for steps in STEP_BUDGETS:
         for seed in SEEDS:
@@ -72,7 +73,7 @@ def main():
                   f"{d['dW']-g['dW']:>+9.3f}")
 
     print("\n" + "=" * 104)
-    print("集計")
+    print("Summary")
     print("=" * 104)
     for steps in STEP_BUDGETS:
         gs = [table[(steps, s)]["generic"]["dW"] for s in SEEDS]
@@ -80,17 +81,18 @@ def main():
         gr = [table[(steps, s)]["generic"]["reach"] for s in SEEDS]
         dr = [table[(steps, s)]["diagnosis"]["reach"] for s in SEEDS]
         print(f"  steps={steps}:")
-        print(f"    generic   ΔW% 平均 {np.mean(gs):+.3f} (範囲 {min(gs):+.3f}..{max(gs):+.3f})"
-              f"   U 到達率 平均 {np.mean(gr):.2f}%")
-        print(f"    diagnosis ΔW% 平均 {np.mean(ds):+.3f} (範囲 {min(ds):+.3f}..{max(ds):+.3f})"
-              f"   U 到達率 平均 {np.mean(dr):.2f}%")
-        print(f"    診断の効果 (diag - gen) 平均 {np.mean(ds)-np.mean(gs):+.3f} ポイント"
-              f"   seed 別の最小 {min(d-g for d, g in zip(ds, gs)):+.3f}")
-    print("\n  δ_p 超過（両変種・全 seed・全学習量）:")
+        print(f"    generic   mean dW% {np.mean(gs):+.3f} (range {min(gs):+.3f}..{max(gs):+.3f})"
+              f"   mean % of U {np.mean(gr):.2f}")
+        print(f"    diagnosis mean dW% {np.mean(ds):+.3f} (range {min(ds):+.3f}..{max(ds):+.3f})"
+              f"   mean % of U {np.mean(dr):.2f}")
+        print(f"    effect of the diagnosis (diag - gen): mean "
+              f"{np.mean(ds)-np.mean(gs):+.3f} points"
+              f"   smallest over seeds {min(d-g for d, g in zip(ds, gs)):+.3f}")
+    print("\n  Environments over delta_p, both variants, all seeds and budgets:")
     for variant in ("generic", "diagnosis"):
         tot = sum(table[(st, s)][variant]["nviol"] for st in STEP_BUDGETS for s in SEEDS)
         n = len(STEP_BUDGETS) * len(SEEDS) * len(val_envs)
-        print(f"    {variant:<10}: {tot}/{n} 環境-実行")
+        print(f"    {variant:<10}: {tot}/{n} environment-runs")
 
     with open(paths.RESULTS / "07_robustness.json", "w") as f:
         json.dump({f"{st}_{sd}": v for (st, sd), v in table.items()}, f, indent=1)

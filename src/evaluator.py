@@ -1,20 +1,26 @@
-"""異質環境の厳密評価器（DEGR_i・P_Y,i が DER 別）
+"""Exact evaluator for heterogeneous environments, where DEGR and P_Y vary by DER.
 
-核心3ファイル（synthesis / structured / four_arm）は改変しない。本モジュールは
-four_arm.stationary_and_values と**同一の構造**を属性ベクトル化しただけのもので、
-異質性を消すと四腕の値に厳密一致することを自己テストで保証する。
+The three original evaluator files (synthesis, structured, four_arm) are left untouched.
+This module is the same construction as ``four_arm.stationary_and_values`` with the
+attributes vectorized, and a self-test guarantees that it reproduces the four-arm values
+exactly once the heterogeneity is removed.
 
-厳守する不変量（指示書の step3 制約 (2)）:
-  - matched-marginal : どの腕も z=1 での期待濃度 E[C] = k を持つ
-  - Var(C) = 0       : UNI / 属性加重 / 群別濃度 はサイズ k 固定抽選 → C ≡ k
-  - 予算均衡         : 課金総額 = 混雑総額（厳密）
-これが崩れると learned mediator との比較が「診断の効果」でなく
-「分散チャネルの差」を測ってしまう。
+Three invariants are enforced:
 
-サイズ k 固定設計の構造的事実（これが評価を厳密かつ安価にする）:
-  |S| = k が常に成り立つので、周辺確率 π_i がどうであれ
+* matched-marginal: every arm has the same expected concentration E[C] = k in the high
+  regime;
+* Var(C) = 0: UNI, attribute weighting and group concentration all draw a fixed-size subset,
+  so C is identically k;
+* budget balance: the total charge equals the total congestion cost, exactly.
+
+If any of these slipped, a comparison against the learned mediator would be measuring a
+difference in the variance of the aggregate rather than the design feature under study.
+
+The structural fact that makes the evaluation both exact and cheap is that |S| = k always
+holds, so whatever the marginals pi_i are,
       C_{-i} | rec_i=SELL = k-1,   C_{-i} | rec_i=HOLD = k
-  が決定的に定まる。よって DER ごとの独立な 4 状態計算で厳密に評価できる。
+  is determined. The evaluation therefore decomposes into an independent four-state
+  computation per DER, exactly.
 """
 from itertools import combinations
 
@@ -27,10 +33,11 @@ HOLD, SELL = S.HOLD, S.SELL
 
 
 # ============================================================
-# 包含確率（条件付きポアソン抽出: P(S) ∝ Π_{i∈S} w_i, |S|=k）
+# Inclusion probabilities for conditional Poisson sampling: P(S) proportional to the
+# product of w_i over S, with |S| = k
 # ============================================================
 def _esym(w, k):
-    """基本対称式 e_0..e_k を返す。"""
+    """Elementary symmetric polynomials e_0..e_k."""
     e = np.zeros(k + 1)
     e[0] = 1.0
     for wi in w:
@@ -40,7 +47,10 @@ def _esym(w, k):
 
 
 def inclusion_probs(w, k):
-    """条件付きポアソン抽出のサイズ k 包含確率 π_i。Σ_i π_i = k を厳密に満たす。"""
+    """Size-k inclusion probabilities under conditional Poisson sampling.
+
+    They satisfy sum_i pi_i = k exactly.
+    """
     w = np.asarray(w, dtype=float)
     n = len(w)
     if k == 0:
@@ -56,7 +66,7 @@ def inclusion_probs(w, k):
 
 
 def inclusion_probs_bruteforce(w, k):
-    """全部分集合を列挙する参照実装（小 N の検証専用）。"""
+    """Reference implementation by full subset enumeration, for verification at small N."""
     w = np.asarray(w, dtype=float)
     n = len(w)
     tot = 0.0
@@ -70,24 +80,26 @@ def inclusion_probs_bruteforce(w, k):
 
 
 # ============================================================
-# DER 単位の厳密評価（four_arm.stationary_and_values の属性ベクトル版）
+# Per-DER exact evaluation; the attribute-vectorized form of four_arm
 # ============================================================
 def _as_rec_prob(rec_dist):
-    """[p_z0, p_z1] または (2,2) の [z][y] 表を、常に (2,2) の rec_prob に正規化。"""
+    """Normalize either [p_z0, p_z1] or a (2, 2) table indexed [z][y] to a (2, 2) table."""
     a = np.asarray(rec_dist, dtype=float)
     if a.ndim == 1:
-        return np.repeat(a[:, None], 2, axis=1)      # y に依存しない
+        return np.repeat(a[:, None], 2, axis=1)      # independent of y
     assert a.shape == (2, 2)
     return a
 
 
 def _der_eval(N, degr_i, py_i, rec_dist, cminus, pz, pi_price=None):
-    """1 台の DER の期待私的報酬と一段逸脱利得。
+    """Expected private reward and one-shot deviation gain of a single DER.
 
-    rec_dist は
-      - [p_z0, p_z1]           : P(rec=SELL | z)（y 非依存）
-      - shape (2,2) の配列     : rec_prob[z][y] = P(rec=SELL | z, y)（y 条件）
-    cminus[(z,rec)] = C_{-i} の pmf 配列。
+    ``rec_dist`` is either
+
+    * ``[p_z0, p_z1]``: P(rec = SELL | z), independent of y; or
+    * a (2, 2) array: ``rec_prob[z][y]`` = P(rec = SELL | z, y), conditioning on y.
+
+    ``cminus[(z, rec)]`` is the pmf of C excluding this DER.
     """
     PI = S.PI if pi_price is None else pi_price
     rp = _as_rec_prob(rec_dist)
@@ -118,7 +130,7 @@ def _der_eval(N, degr_i, py_i, rec_dist, cminus, pz, pi_price=None):
         p = rp[z, y] if rec == SELL else 1 - rp[z, y]
         return py * p
 
-    # 遵守価値 V_f(x,z): 4 元連立
+    # compliance value V_f(x, z), a 4x4 linear system
     A = np.eye(4)
     b = np.zeros(4)
     for x in range(2):
@@ -135,7 +147,7 @@ def _der_eval(N, degr_i, py_i, rec_dist, cminus, pz, pi_price=None):
                         A[r, idx(x2, z2)] -= w * S.GAMMA_D * pz[z, z2]
     Vf = np.linalg.solve(A, b).reshape(2, 2)
 
-    # 一段逸脱利得（遵守継続価値に対して）
+    # one-shot deviation gain against the compliant continuation value
     worst = 0.0
     for x in range(2):
         for z in range(2):
@@ -149,7 +161,8 @@ def _der_eval(N, degr_i, py_i, rec_dist, cminus, pz, pi_price=None):
                         return ER[(z, rec, x, a)] + S.GAMMA_D * float(pz[z] @ Vf[x2])
                     worst = max(worst, val(1 - rec) - val(rec))
 
-    # 定常 (x,z): 4 状態の遷移行列を作って直接解く（反復より速く、厳密）
+    # stationary (x, z): build the four-state transition matrix and solve it directly,
+    # which is both faster and exact compared with iterating
     P = np.zeros((4, 4))
     for x in range(2):
         for z in range(2):
@@ -177,10 +190,10 @@ def _der_eval(N, degr_i, py_i, rec_dist, cminus, pz, pi_price=None):
 
 
 # ============================================================
-# 規則の評価
+# Evaluation of individual rules
 # ============================================================
 def eval_sizek(N, k, pi, degr, py, pz=None):
-    """サイズ k 固定抽選（Var(C)=0）。周辺確率 pi は任意（Σpi = k が必要）。"""
+    """Fixed-size draw, so Var(C) = 0. The marginals pi are arbitrary but must sum to k."""
     seal.check('hetero.eval_sizek', N=N, degr=degr, py=py, pz=pz)
     pz = S.PZ if pz is None else pz
     assert abs(float(np.sum(pi)) - k) < 1e-10, f"Σπ={np.sum(pi)} != k={k}"
@@ -203,7 +216,8 @@ def eval_sizek(N, k, pi, degr, py, pz=None):
 
 
 def eval_independent(N, pi, degr, py, pz=None):
-    """独立 Bern(π_i)（IND 腕の異質版）。C_{-i} はポアソン二項。"""
+    """Independent Bernoulli draws, the heterogeneous IND arm. C excluding i is
+    Poisson-binomial."""
     seal.check('hetero.eval_independent', N=N, degr=degr, py=py, pz=pz)
     pz = S.PZ if pz is None else pz
     W = 0.0
@@ -224,7 +238,7 @@ def eval_independent(N, pi, degr, py, pz=None):
 
 
 def eval_fixed(N, k, degr, py, sel=None, pz=None):
-    """固定部分集合（FIX 腕の異質版）。既定は先頭 k 台。"""
+    """A fixed subset, the heterogeneous FIX arm. Defaults to the first k DERs."""
     seal.check('hetero.eval_fixed', N=N, degr=degr, py=py, pz=pz)
     pz = S.PZ if pz is None else pz
     sel = set(range(k)) if sel is None else set(sel)
@@ -246,17 +260,19 @@ def eval_fixed(N, k, degr, py, sel=None, pz=None):
 
 
 # ============================================================
-# 手設計方式（step3 の比較列）
+# The hand-designed families in the comparison set
 # ============================================================
 def pi_uniform(N, k):
     return np.full(N, k / N)
 
 
 def pi_attribute_weighted(N, k, degr, beta):
-    """属性加重: w_i ∝ exp(-β·DEGR_i) のサイズ k 非復元抽選（条件付きポアソン）。
+    """Attribute weighting: a size-k draw without replacement with weights proportional
+    to exp(-beta * DEGR_i), by conditional Poisson sampling.
 
-    重みは正の定数倍に対して不変なので、w<=1 になるよう min を基準に正規化して
-    大きい β でのオーバーフローを避ける（β->∞ で群貪欲に収束）。
+    The weights are invariant to a positive rescaling, so they are normalized against the
+    minimum to keep them below one and avoid overflow at large beta. As beta grows the
+    scheme converges to greedy selection of the cheap group.
     """
     degr = np.asarray(degr, float)
     w = np.exp(-beta * (degr - degr.min()))
@@ -264,7 +280,8 @@ def pi_attribute_weighted(N, k, degr, beta):
 
 
 def pi_rotation(N, k, Wn=2):
-    """ROT の異質版: 公開 Wn 値信号による回転。周辺確率のみで決まる（C ≡ k）。"""
+    """The heterogeneous ROT arm: rotation driven by a public Wn-valued signal. Since
+    C is identically k, it is determined by the marginals alone."""
     cnt = np.zeros(N)
     for w in range(Wn):
         for j in range(k):
@@ -273,7 +290,7 @@ def pi_rotation(N, k, Wn=2):
 
 
 def pi_group_concentration(N, group, kL, kH):
-    """群別濃度: 群 L から kL 台、群 H から kH 台（群内一様）。"""
+    """Group concentration: kL from group L and kH from group H, uniform within a group."""
     group = np.asarray(group)
     nL = int((group == 0).sum())
     nH = int((group == 1).sum())
@@ -283,36 +300,36 @@ def pi_group_concentration(N, group, kL, kH):
 
 
 # ============================================================
-# 不変量の検査
+# Invariant checks
 # ============================================================
 def check_invariants(N, k, pi, kind, verbose=False):
-    """matched-marginal・Var(C)・予算均衡を検査して辞書で返す。"""
+    """Check the matched marginal, Var(C) and budget balance; return them in a dict."""
     pi = np.asarray(pi, float)
     EC = float(pi.sum())
     if kind == "sizek":
-        varC = 0.0                              # C ≡ k（決定的）
+        varC = 0.0                              # C is identically k
     elif kind == "independent":
-        varC = float((pi * (1 - pi)).sum())     # ポアソン二項
+        varC = float((pi * (1 - pi)).sum())     # Poisson-binomial
     elif kind == "fixed":
         varC = 0.0
     else:
         raise ValueError(kind)
-    # 予算均衡: 全 C について 課金総額 == 混雑総額
+    # budget balance: total charge equals total congestion cost, for every C
     bb = max(abs(N * S.charge(C, N) - S.GAMMA_N * C * C / N) for C in range(N + 1))
     res = dict(EC=EC, EC_err=abs(EC - k), varC=varC, budget_err=bb)
     if verbose:
-        print(f"    E[C]={EC:.12f} (誤差 {res['EC_err']:.2e})  "
-              f"Var(C)={varC:.2e}  予算均衡誤差={bb:.2e}")
+        print(f"    E[C]={EC:.12f} (error {res['EC_err']:.2e})  "
+              f"Var(C)={varC:.2e}  budget-balance error={bb:.2e}")
     return res
 
 
 # ============================================================
-# 自己テスト: 異質性を消すと四腕に厳密一致するか
+# Self-test: with the heterogeneity removed, do we reproduce the four arms exactly?
 # ============================================================
 def _selftest():
     import four_arm as F
     print("=" * 72)
-    print("evaluator.py 自己テスト — 異質性 Δ=0, δy=0 で四腕に一致するか")
+    print("evaluator self-test: agreement with the four arms at delta = 0, delta_y = 0")
     print("=" * 72)
     ok = True
     for N in (8, 16):
@@ -331,24 +348,24 @@ def _selftest():
                     abs(Wa - Wf), abs(pa - pf), abs(Wd - Wr), abs(pd - pr))
             if e > 1e-11:
                 ok = False
-                print(f"  [FAIL] N={N} k={k} 最大差={e:.2e}")
-        print(f"  N={N}: 全 k で UNI/IND/FIX/ROT の (W,p*) が四腕に一致 "
+                print(f"  [FAIL] N={N} k={k} largest difference={e:.2e}")
+        print(f"  N={N}: (W, p*) of UNI/IND/FIX/ROT match the four arms at every k "
               f"[{'OK' if ok else 'FAIL'}]")
 
-    # 包含確率: 再帰 vs 全列挙
+    # inclusion probabilities: recursion against full enumeration
     rng = np.random.default_rng(0)
     worst = 0.0
     for N, k in ((8, 3), (8, 5), (10, 4)):
         w = np.exp(rng.normal(0, 0.7, N))
         worst = max(worst, np.abs(inclusion_probs(w, k)
                                   - inclusion_probs_bruteforce(w, k)).max())
-    print(f"  包含確率 再帰 vs 全列挙: 最大差={worst:.2e} "
+    print(f"  inclusion probabilities, recursion vs enumeration: largest difference={worst:.2e} "
           f"[{'OK' if worst < 1e-12 else 'FAIL'}]")
 
-    # β=0 の属性加重は UNI に一致
+    # attribute weighting at beta = 0 must coincide with UNI
     degr = np.array([0.06] * 4 + [0.14] * 4)
     d0 = np.abs(pi_attribute_weighted(8, 3, degr, 0.0) - pi_uniform(8, 3)).max()
-    print(f"  β=0 の属性加重 == UNI: 最大差={d0:.2e} "
+    print(f"  attribute weighting at beta=0 equals UNI: largest difference={d0:.2e} "
           f"[{'OK' if d0 < 1e-13 else 'FAIL'}]")
     return ok
 

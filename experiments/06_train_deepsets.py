@@ -22,12 +22,12 @@ def main():
     train_envs = [D.make_env(e["N"], e["k"], e["delta"], e["delta_y"], e["pz"])
                   for e in ES.train_envs()]
     print("=" * 104)
-    print("step4b — Deep Sets 二変種の学習（train 36 環境）と validation 評価（8 環境）")
+    print("Training both Deep Sets variants and evaluating them on validation")
     print(f"  seed={SEED}, steps={STEPS}, batch={BATCH}, lr={LR}, "
-          f"温度 {T0}→{T1}, hidden={D.HID}")
+          f"temperature {T0} -> {T1}, hidden={D.HID}")
     for v in ("generic", "diagnosis"):
         n = sum(p.numel() for p in D.DeepSets(v).parameters())
-        print(f"  {v:<10} パラメータ数 = {n}")
+        print(f"  {v:<10} parameters = {n}")
     print("=" * 104)
 
     nets = {}
@@ -36,9 +36,9 @@ def main():
         nets[variant], _ = train(variant, train_envs, val_envs, ref4a2)
 
     print("\n" + "=" * 104)
-    print("validation 成績（hard top-k、厳密評価）")
+    print("Validation results (hard top-k, exact evaluation)")
     print("=" * 104)
-    print(f"  {'環境':<18}{'UNI':>8}{'手設計':>8}{'generic':>9}{'diagnosis':>10}"
+    print(f"  {'environment':<18}{'UNI':>8}{'hand':>8}{'generic':>9}{'diagnosis':>10}"
           f"{'U_c':>8}{'U':>8}{'FB':>8}")
     res = {}
     for variant in ("generic", "diagnosis"):
@@ -57,10 +57,10 @@ def main():
                 guard_fail.append((tag, nm, r["W"], ref["W_u"]))
 
     if guard_fail:
-        print("\n  *** 安全弁作動: DL の W が無制約上限 U を超えた ***")
+        print("\n  *** guard triggered: a learned policy exceeded the ceiling U ***")
         for tag, nm, w, u in guard_fail:
             print(f"    {tag} {nm}: W={w:.8f} > U={u:.8f}")
-        print("    → 4 次元縮約の反例。以降に進まず報告する。")
+        print("    -> a counterexample to the four-dimensional reduction; stopping here.")
         return
 
     worst = max(max(r["W"] - ref["W_u"] for r, ref in zip(res[v], ref4a2))
@@ -68,20 +68,20 @@ def main():
     print(f"\n  guard: W <= U held for all 16 cases (2 variants x 8 envs); "
           f"largest excess {worst:.2e}")
 
-    print("\n  p*（認証指標）と δ_p 判定")
-    print(f"  {'環境':<18}{'手設計p*':>9}{'cap':>8}{'generic':>9}{'判定':>6}"
-          f"{'diagnosis':>10}{'判定':>6}{'U p*':>8}")
+    print("\n  The certificate p* and the delta_p decision")
+    print(f"  {'environment':<18}{'hand p*':>9}{'cap':>8}{'generic':>9}{'ok':>6}"
+          f"{'diagnosis':>10}{'ok':>6}{'U p*':>8}")
     for i, ref in enumerate(ref4a2):
         e = val_envs[i]
         g, dg = res["generic"][i], res["diagnosis"][i]
-        okg = "OK" if g["p"] <= ref["cap"] + 1e-12 else "超過"
-        okd = "OK" if dg["p"] <= ref["cap"] + 1e-12 else "超過"
+        okg = "yes" if g["p"] <= ref["cap"] + 1e-12 else "over"
+        okd = "yes" if dg["p"] <= ref["cap"] + 1e-12 else "over"
         tag = f"N={e['N']} k={e['k']} Δ={e['delta']:.2f}"
         print(f"  {tag:<18}{ref['p_hd']:>9.4f}{ref['cap']:>8.4f}"
               f"{g['p']:>9.4f}{okg:>6}{dg['p']:>10.4f}{okd:>6}{ref['p_u']:>8.4f}")
 
     print("\n" + "=" * 104)
-    print("(b) 診断の効果の分離: generic vs diagnosis-informed")
+    print("Isolating the effect of the diagnosis: generic vs diagnosis-informed")
     print("=" * 104)
     dif = [(res["diagnosis"][i]["W"] / res["generic"][i]["W"] - 1) * 100
            for i in range(len(val_envs))]
@@ -89,20 +89,21 @@ def main():
            for i in range(len(val_envs))]
     dhd = [(res["diagnosis"][i]["W"] / ref4a2[i]["W_hd"] - 1) * 100
            for i in range(len(val_envs))]
-    print(f"  diagnosis vs generic     : 平均 {np.mean(dif):+.4f}%  "
-          f"最大 {np.max(dif):+.4f}%  最小 {np.min(dif):+.4f}%")
-    print(f"  generic   vs 手設計代表  : 平均 {np.mean(ghd):+.4f}%  最大 {np.max(ghd):+.4f}%")
-    print(f"  diagnosis vs 手設計代表  : 平均 {np.mean(dhd):+.4f}%  最大 {np.max(dhd):+.4f}%")
-    print("\n  δ_W=3% 判定（spec §3 勝利条件 #1）:")
-    print(f"    diagnosis が手設計代表を 3% 超: "
-          f"{sum(1 for x in dhd if x >= 3)}/{len(dhd)} 環境")
-    print(f"    diagnosis が generic を 3% 超  : "
-          f"{sum(1 for x in dif if x >= 3)}/{len(dif)} 環境")
+    print(f"  diagnosis vs generic  : mean {np.mean(dif):+.4f}%  "
+          f"max {np.max(dif):+.4f}%  min {np.min(dif):+.4f}%")
+    print(f"  generic   vs hand     : mean {np.mean(ghd):+.4f}%  max {np.max(ghd):+.4f}%")
+    print(f"  diagnosis vs hand     : mean {np.mean(dhd):+.4f}%  max {np.max(dhd):+.4f}%")
+    print("\n  The delta_W = 3% condition:")
+    print(f"    diagnosis beats hand by 3%:    "
+          f"{sum(1 for x in dhd if x >= 3)}/{len(dhd)} environments")
+    print(f"    diagnosis beats generic by 3%: "
+          f"{sum(1 for x in dif if x >= 3)}/{len(dif)} environments")
     nviol = sum(1 for i in range(len(val_envs))
                 if res["diagnosis"][i]["p"] > ref4a2[i]["cap"] + 1e-12)
-    print(f"  δ_p 判定（勝利条件 #2）: diagnosis が cap 超過 {nviol}/{len(val_envs)} 環境")
+    print(f"  The delta_p condition: diagnosis is over the cap in "
+          f"{nviol}/{len(val_envs)} environments")
 
-    print("\n  学習された π（型別選択確率）:")
+    print("\n  The learned per-type selection probabilities:")
     for i, ref in enumerate(ref4a2):
         e = val_envs[i]
         g, dg = res["generic"][i], res["diagnosis"][i]
@@ -111,7 +112,7 @@ def main():
               f"{g['pi'][2]:.4f},{g['pi'][3]:.4f})")
         print(f"      diagnosis π=({dg['pi'][0]:.4f},{dg['pi'][1]:.4f},"
               f"{dg['pi'][2]:.4f},{dg['pi'][3]:.4f})")
-        print(f"      上限 U    π=({ref['pi_u'][0]:.4f},{ref['pi_u'][1]:.4f},"
+        print(f"      ceiling U pi=({ref['pi_u'][0]:.4f},{ref['pi_u'][1]:.4f},"
               f"{ref['pi_u'][2]:.4f},{ref['pi_u'][3]:.4f})")
 
     out = []

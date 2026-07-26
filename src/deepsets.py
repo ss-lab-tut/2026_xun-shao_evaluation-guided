@@ -1,20 +1,22 @@
-"""step4b — generic / diagnosis-informed Deep Sets（同一アーキ・同一規模・seed 10）
+"""The two Deep Sets mediators, generic and diagnosis-informed.
 
-構成:
-  1. torch_group_eval : 微分可能な厳密評価器（numpy 版と一致することを検証）
-  2. DeepSets         : 置換同変 h_i=φ(x_i^pub), g=ρ(Σh_j), s_i=ψ(h_i,g)
-                        generic and diagnosis-informed share depth, width and
-                        parameter count exactly;
-                        異なるのは (i) 入力属性の選択, (ii) ρ に渡す集約スカラー のみ
-  3. policy_pi        : 学習済み方策から型別選択確率 π_{g,y} を厳密に取り出す
-                        （型実現数を全列挙、leave-one-out。評価時は hard top-k）
+Three pieces:
 
-spec 準拠:
-  - 入力は公開情報のみ（DEGR_i, P_Y,i, y_i, z, w, k/N, 1/N）。私的な x_i と将来情報は使わない
-  - masked top-k（サイズ k 固定）。学習は soft top-k、評価は hard top-k
-  - 2〜4 層、hidden 64、学習 seed 10
-  - 訓練の教師に厳密 welfare を使う（exact evaluator を錨に）
-  - test 非開封
+1. ``torch_group_eval`` -- a differentiable exact evaluator, verified against the numpy
+   evaluator.
+2. ``DeepSets`` -- the permutation-equivariant architecture
+   h_i = phi(x_i^pub), g = rho(sum_j h_j), s_i = psi(h_i, g). The two variants share depth,
+   width and parameter count exactly, and differ only in which public features enter phi
+   and which aggregate scalar enters rho.
+3. ``policy_pi`` -- extracts the per-type selection probabilities pi_{g,y} of a trained
+   policy exactly, by enumerating the type-count realizations leave-one-out. Evaluation
+   uses a hard top-k.
+
+Following the frozen specification: the inputs are public information only
+(DEGR_i, P_Y,i, y_i, z, w, k/N, 1/N), with the private state of charge and any future
+information excluded; selection is a masked top-k of fixed size k, soft during training and
+hard at evaluation; the network has two to four layers with hidden width 64 and learning
+seed 10; the training teacher is exact welfare; and no test environment is touched.
 """
 import numpy as np
 import torch
@@ -29,10 +31,10 @@ TYPES = [("L", 0), ("L", 1), ("H", 0), ("H", 1)]
 
 
 # ============================================================
-# 1. 微分可能な厳密評価器（サイズ k 固定クラス）
+# 1. Differentiable exact evaluator for the fixed-size class
 # ============================================================
 def _er_table(N, k, degr_g):
-    """ER[(z,rec,x,a)]。π に依存しないので定数。C≡k（z=1）/ 0（z=0）。"""
+    """ER[(z, rec, x, a)]. Independent of pi, hence constant: C == k when z = 1, else 0."""
     ER = {}
     for z in range(2):
         for rec in (HOLD, SELL):
@@ -49,7 +51,7 @@ def _er_table(N, k, degr_g):
 
 
 def torch_group_eval(N, k, degr_g, py_g, pi0, pi1, pz=None):
-    """群 g の DER 1 台の期待私的報酬（torch, 微分可能）。pi0/pi1 は tensor。"""
+    """Expected private reward of one DER of group g. Differentiable; pi0/pi1 are tensors."""
     seal.check('step4b.torch_group_eval', N=N, degr=degr_g, py=py_g, pz=pz)
     pz = S.PZ if pz is None else pz
     ER = _er_table(N, k, degr_g)
@@ -65,7 +67,7 @@ def torch_group_eval(N, k, degr_g, py_g, pi0, pi1, pz=None):
     # Only the stationary distribution is needed here: this routine returns
     # expected welfare, and the compliant value function enters only p*, which
     # is computed exactly in numpy by design_class.welfare_from_pi.
-    # 定常 (x,z)
+    # stationary distribution over (x, z)
     prows = []
     for x in range(2):
         for z in range(2):
@@ -98,7 +100,7 @@ def torch_welfare(N, k, nL, nH, degr, py, pi, pz=None):
 
 
 # ============================================================
-# 2. Deep Sets（generic / diagnosis-informed で規模は完全に同一）
+# 2. Deep Sets; the two variants are identical in size
 # ============================================================
 D_IN = 7
 HID = 64
@@ -107,10 +109,13 @@ HID = 64
 class DeepSets(torch.nn.Module):
     """h_i = φ(x_i^pub), g = ρ([Σ_j h_j / N, s_agg]), s_i = ψ(h_i, g)
 
-    variant='generic'   : 入力は公開属性を素朴に並べたもの、ρ の集約スカラーは n_{y=1}/N
-    variant='diagnosis' : 入力は step4a の診断で特定した量（y=0 指標を先頭、費用の順位）、
-                          ρ の集約スカラーは (n_{y=0} - k)/N（集約結合に対応した形）
-    層数・hidden・パラメータ数は完全に同一。
+    variant='generic'   : the public attributes entered naively; the aggregate scalar
+                          passed to rho is n_{y=1}/N.
+    variant='diagnosis' : the quantities identified by the diagnosis -- the y = 0
+                          indicator first, then the cost rank -- and an aggregate scalar
+                          (n_{y=0} - k)/N matching the coupling structure.
+
+    Depth, width and parameter count are identical between the two.
     """
 
     def __init__(self, variant, hid=HID):
@@ -126,7 +131,8 @@ class DeepSets(torch.nn.Module):
             torch.nn.Linear(hid, 1))
 
     def type_features(self, env, z, w):
-        """4 型の入力ベクトル。型実現数には依存しない（依存するのは ρ 側だけ）。"""
+        """Input vectors for the four types. Independent of the realized counts, which
+        enter only through rho."""
         N, k = env["N"], env["k"]
         dL, dH = env["degr_L"], env["degr_H"]
         pL, pH = env["py_L"], env["py_H"]
@@ -150,7 +156,7 @@ class DeepSets(torch.nn.Module):
         return self.phi(self.type_features(env, z, w))         # (4, hid)
 
     def scores_batch(self, env, h, counts, z, w):
-        """counts: (R,4) の型実現数テンソル → スコア (R,4)。全実現を一括で処理する。"""
+        """counts: (R, 4) realized type counts -> scores (R, 4), all realizations at once."""
         N, k = env["N"], env["k"]
         pooled = (counts @ h) / N                              # (R, hid)
         nY1 = counts[:, 1] + counts[:, 3]
@@ -164,10 +170,10 @@ class DeepSets(torch.nn.Module):
 
 
 # ============================================================
-# 3. 方策 -> 型別選択確率 π（型実現数を全列挙、leave-one-out）
+# 3. From a policy to the per-type selection probabilities, by full enumeration
 # ============================================================
 def _alloc_hard(scores, counts, k):
-    """masked top-k をベクトル化。scores/counts: (R,4) → 選択台数 (R,4)。"""
+    """Vectorized masked top-k. scores/counts are (R, 4); returns selected counts (R, 4)."""
     order = np.argsort(-scores, axis=1)
     cs = np.take_along_axis(counts, order, axis=1)
     before = np.cumsum(cs, axis=1) - cs
@@ -178,7 +184,7 @@ def _alloc_hard(scores, counts, k):
 
 
 def _alloc_soft(scores, counts, k, temp):
-    """soft top-k: 行ごとにしきい値 θ を二分探索（θ は勾配を通さない）。"""
+    """Soft top-k: bisect a per-row threshold, which is detached from the gradient."""
     with torch.no_grad():
         lo = scores.min(dim=1).values - 12.0
         hi = scores.max(dim=1).values + 12.0
@@ -193,7 +199,7 @@ def _alloc_soft(scores, counts, k, temp):
 
 
 def _realizations(env):
-    """(自分の型 j, 他者の実現) を全列挙し、型実現数の配列と重みを返す。"""
+    """Enumerate (own type, realization of the others) and return counts and weights."""
     nL, nH = env["nL"], env["nH"]
     pyL, pyH = env["py_L"], env["py_H"]
     cnts, wts, own = [], [], []
@@ -223,11 +229,12 @@ def _realizations(env):
 
 
 def policy_pi(net, env, hard=True, temp=0.05, Wn=2):
-    """学習済み方策の型別選択確率 π = (π_L0, π_L1, π_H0, π_H1) を厳密に計算。
+    """Exact per-type selection probabilities (pi_L0, pi_L1, pi_H0, pi_H1) of a policy.
 
-    z=1 のみ売却（frozen class と同じ matched-marginal 設定）。
-    共有信号 w は step4a で無効と示されているが、spec 通り入力に与え w について平均する。
-    型実現数は全列挙（leave-one-out）なので標本誤差はない。
+    Selling happens only in the high regime, matching the frozen matched-marginal setting.
+    The shared signal w is shown to be inert, but is still supplied as an input as the
+    specification requires, and averaged over. The type-count realizations are enumerated
+    leave-one-out, so there is no sampling error.
     """
     k = env["k"]
     if "_real" not in env:
@@ -263,11 +270,11 @@ def make_env(N, k, delta, delta_y, pz=None):
 
 
 # ============================================================
-# 検証: torch 評価器 vs numpy 評価器
+# Verification: the differentiable evaluator against the numpy evaluator
 # ============================================================
 if __name__ == "__main__":
     import environments as ES
-    print("torch 評価器 vs numpy 厳密評価器の一致検証")
+    print("Differentiable evaluator against the exact numpy evaluator")
     worst = 0.0
     rng = np.random.default_rng(0)
     for e in ES.validation_envs():
@@ -284,9 +291,9 @@ if __name__ == "__main__":
             from design_class import welfare_from_pi
             wn, _ = welfare_from_pi(N, k, nL, nH, env["degr"], env["py"], pi)
             worst = max(worst, abs(wt - wn))
-    print(f"  最大差 = {worst:.2e} [{'OK' if worst < 1e-10 else 'FAIL'}]")
+    print(f"  largest difference = {worst:.2e} [{'OK' if worst < 1e-10 else 'FAIL'}]")
 
     for v in ("generic", "diagnosis"):
         net = DeepSets(v)
         n = sum(p.numel() for p in net.parameters())
-        print(f"  {v:<10} パラメータ数 = {n}")
+        print(f"  {v:<10} parameters = {n}")

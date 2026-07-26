@@ -1,24 +1,28 @@
-"""first-best（完全情報上限）— 交換可能縮約 DP
+"""The first-best bound, by an exchangeable reduction.
 
-仕様は make_all_figs.py 図6（修士A編9章の方法）に厳密に従う:
-  - 交換可能縮約: 状態 = (z, 充電台数 m)、2(N+1) 状態
-  - 発電の実現 e1 ~ Bin(N-m, P_Y)、**意思決定は e1 を見てから**
-  - 行動縮約: (総売却 C, うち充電済み k_c)、空は y=0 を先に売る（交換補題で弱優位）
-  - 価値反復 → 貪欲方策 → (z,m) 連鎖の定常平均を厚生として報告
-    （割引 V を厚生として報告しない = 四腕の W と基準を揃える）
+Homogeneous case:
 
-異質版（二群 L/H）:
-  - 状態 = (z, m_L, m_H) に群単位で縮約
-  - **群をまたぐ売却順序は縮約せず全列挙**（安い群の空 vs 高い群の充電済み、
-    どちらを先に売るかは費用差に依存し自明でないため）
-    → 行動を (c1_L, c0_L, c1_H, c0_H) の 4 次元で全列挙する
-  - 群内でのみ交換補題を使う（同一属性なので「空は y=0 を先に売る」は維持）
+* state (z, m), with m the number of charged units, so 2(N+1) states;
+* the generation realization e1 ~ Bin(N-m, P_Y) is observed **before** the decision;
+* the action reduces to (total sold C, of which charged k_c), with empty units sold in
+  increasing order of y, which is weakly optimal by an exchange argument;
+* value iteration, then the greedy policy, then the stationary average of the (z, m) chain
+  is reported as welfare. The discounted value is deliberately not reported, so that the
+  number is commensurable with the welfare of the other arms.
 
-検証:
-  - 縮約なしの完全 DP（N=6、状態=(z, x ベクトル)、y ベクトル観測後に任意部分集合を売却）
-    との差が 0
-  - 異質性を消すと同質版に一致
-  - 同質版が §2 の 5.305 (N=8) / 10.648 (N=16) を再現
+Heterogeneous case, two groups L and H:
+
+* the state reduces group-wise to (z, m_L, m_H);
+* the **cross-group selling order is enumerated rather than reduced**: whether to sell a
+  cheap empty unit or an expensive charged one first depends on the cost gap and is not
+  obvious, so the action is enumerated over all four counts (c1_L, c0_L, c1_H, c0_H);
+* the exchange argument is used only within a group, where the attributes are identical,
+  so "sell empty units with y = 0 first" still holds.
+
+Verification: agreement with a full unreduced DP at N = 6, whose state is (z, x-vector) and
+whose action is an arbitrary selling subset chosen after observing the y-vector; collapse to
+the homogeneous solution when the heterogeneity is removed; and reproduction of the
+reference values 5.305 (N = 8) and 10.648 (N = 16).
 """
 from itertools import product
 
@@ -48,7 +52,7 @@ def _stationary(T, iters=500000, tol=1e-15):
 
 
 def _next_m(m, n_unch, e1, C, k_c):
-    """空は y=0 を先に売る。売却後に残る充電台数（配列可）。"""
+    """Charged units remaining after selling, with empty units sold y = 0 first."""
     sold_unch = C - k_c
     y0 = n_unch - e1
     sold_y1 = np.maximum(0, sold_unch - y0)
@@ -56,7 +60,7 @@ def _next_m(m, n_unch, e1, C, k_c):
 
 
 # ============================================================
-# 同質版: 状態 (z, m)
+# Homogeneous case: state (z, m)
 # ============================================================
 def solve_homogeneous(N, py=None, degr=None):
     py = S.PY if py is None else py
@@ -68,7 +72,7 @@ def solve_homogeneous(N, py=None, degr=None):
         return (k_c * (price - degr) + (C - k_c) * (price - S.C_BUY)
                 + (N - C) * S.V_HOLD - S.GAMMA_N * C * C / N)
 
-    # 各 m ごとに行動配列と (e1 -> m') を事前計算
+    # precompute, for each m, the action array and the map e1 -> m'
     pre = {}
     for m in range(N + 1):
         nu = N - m
@@ -84,7 +88,7 @@ def solve_homogeneous(N, py=None, degr=None):
     for _ in range(MAXIT):
         nV = np.zeros((2, N + 1))
         for z in range(2):
-            cont = S.PZ[z] @ V                       # 長さ N+1
+            cont = S.PZ[z] @ V                       # length N+1
             for m in range(N + 1):
                 P = pre[m]
                 vals = P["R"][z][None, :] + GAMMA_D * cont[P["M2"]]
@@ -94,7 +98,7 @@ def solve_homogeneous(N, py=None, degr=None):
             break
         V = nV
 
-    # 貪欲方策 -> (z,m) 連鎖の定常平均
+    # greedy policy, then the stationary average of the (z, m) chain
     ns = 2 * (N + 1)
     def idx(z, m):
         return z * (N + 1) + m
@@ -105,7 +109,7 @@ def solve_homogeneous(N, py=None, degr=None):
         for m in range(N + 1):
             P = pre[m]
             vals = P["R"][z][None, :] + GAMMA_D * cont[P["M2"]]
-            best = vals.argmax(axis=1)                       # e1 ごとの最適行動
+            best = vals.argmax(axis=1)                       # best action for each e1
             Rv[idx(z, m)] = float(P["pmf"] @ P["R"][z][best])
             m2 = P["M2"][np.arange(len(best)), best]
             for e1, mm in enumerate(m2):
@@ -116,7 +120,7 @@ def solve_homogeneous(N, py=None, degr=None):
 
 
 # ============================================================
-# 異質版: 状態 (z, m_L, m_H)、行動 (c1_L, c0_L, c1_H, c0_H) 全列挙
+# Heterogeneous case: state (z, m_L, m_H), action (c1_L, c0_L, c1_H, c0_H) enumerated
 # ============================================================
 def solve_two_group(nL, nH, degr_L, degr_H, py_L, py_H):
     seal.check_two_group(nL, nH, degr_L, degr_H, py_L, py_H,
@@ -135,7 +139,7 @@ def solve_two_group(nL, nH, degr_L, degr_H, py_L, py_H):
     for mL in range(nL + 1):
         for mH in range(nH + 1):
             uL, uH = nL - mL, nH - mH
-            # 群をまたぐ売却順序は縮約せず全列挙
+            # the cross-group selling order is enumerated, not reduced
             acts = np.array([(a, b, c, d)
                              for a in range(mL + 1) for b in range(uL + 1)
                              for c in range(mH + 1) for d in range(uH + 1)],
@@ -149,7 +153,7 @@ def solve_two_group(nL, nH, degr_L, degr_H, py_L, py_H):
             mH2 = _next_m(mH, uH, eH[None, :, None],
                           acts[None, None, :, 2] + acts[None, None, :, 3],
                           acts[None, None, :, 2])            # (1,eH,na)
-            flat = (mL2 * nHp + mH2).astype(np.int64)         # (eL,eH,na) にブロードキャスト
+            flat = (mL2 * nHp + mH2).astype(np.int64)         # broadcast to (eL, eH, na)
             flat = np.broadcast_to(flat, (uL + 1, uH + 1, len(acts))).copy()
             w = np.outer(binom.pmf(eL, uL, py_L), binom.pmf(eH, uH, py_H))
             pre[(mL, mH)] = dict(R=R, flat=flat, w=w)
@@ -191,11 +195,14 @@ def solve_two_group(nL, nH, degr_L, degr_H, py_L, py_H):
 
 
 # ============================================================
-# 検証: 縮約なしの完全 DP（N<=6）
+# Verification: the full unreduced DP, feasible up to N = 6
 # ============================================================
 def solve_full_unreduced(N, py=None, degr=None):
-    """状態 = (z, x ベクトル)。y ベクトルを観測してから任意の売却部分集合を選ぶ。
-       交換可能縮約（および「空は y=0 を先に売る」補題）の正しさの参照実装。"""
+    """State (z, x-vector); an arbitrary selling subset is chosen after observing y.
+
+    Reference implementation used to check the exchangeable reduction, and with it the
+    lemma that empty units should be sold in increasing order of y.
+    """
     py = S.PY if py is None else py
     degr = S.DEGR if degr is None else degr
     seal.check('firstbest.solve_full_unreduced', N=N, degr=degr, py=py)
@@ -254,27 +261,27 @@ def solve_full_unreduced(N, py=None, degr=None):
 if __name__ == "__main__":
     import time
     print("=" * 72)
-    print("first-best 検証")
+    print("first-best verification")
     print("=" * 72)
 
-    print("\n[1] §2 確定値の再現（同質、交換可能縮約 DP）")
+    print("\n[1] reference values, homogeneous exchangeable reduction")
     for N, exp in ((8, 5.305), (16, 10.648)):
         t0 = time.time()
         W = solve_homogeneous(N)
-        print(f"  N={N:2d}: first-best={W:.4f}  §2={exp}  差={abs(W-exp):.2e} "
+        print(f"  N={N:2d}: first-best={W:.4f}  reference={exp}  diff={abs(W-exp):.2e} "
               f"[{'OK' if abs(W-exp) < 1e-3 else 'MISMATCH'}]  ({time.time()-t0:.1f}s)")
 
-    print("\n[2] 縮約なし完全 DP との突合（N=6）")
+    print("\n[2] against the full unreduced DP at N = 6")
     t0 = time.time()
     a = solve_homogeneous(6)
     b = solve_full_unreduced(6)
-    print(f"  縮約={a:.10f}  非縮約={b:.10f}  差={abs(a-b):.2e} "
+    print(f"  reduced={a:.10f}  unreduced={b:.10f}  diff={abs(a-b):.2e} "
           f"[{'OK' if abs(a-b) < 1e-9 else 'MISMATCH'}]  ({time.time()-t0:.1f}s)")
 
-    print("\n[3] 異質版 -> 異質性を消すと同質版に一致")
+    print("\n[3] the two-group solver collapses to the homogeneous one at delta = 0")
     for N in (8, 16):
         t0 = time.time()
         h = solve_homogeneous(N)
         g = solve_two_group(N // 2, N // 2, S.DEGR, S.DEGR, S.PY, S.PY)
-        print(f"  N={N:2d}: 同質={h:.10f}  二群(Δ=0)={g:.10f}  差={abs(h-g):.2e} "
+        print(f"  N={N:2d}: homogeneous={h:.10f}  two-group={g:.10f}  diff={abs(h-g):.2e} "
               f"[{'OK' if abs(h-g) < 1e-9 else 'MISMATCH'}]  ({time.time()-t0:.1f}s)")
