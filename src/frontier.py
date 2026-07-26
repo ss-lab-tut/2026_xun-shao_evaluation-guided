@@ -136,7 +136,8 @@ def main():
               f"ΔW={(Wu/W_hd-1)*100:+.3f}%  Δp*={(pu-p_hd):+.5f} (相対 {(pu/p_hd-1)*100:+.2f}%)")
         if r_con:
             print(f"    U_c(δ_p 内)  W={Wc:.4f}  p*={pc:.4f}   "
-                  f"ΔW={(Wc/W_hd-1)*100:+.3f}%  Δp*={(pc-p_hd):+.5f} (相対 {(pc/p_hd-1)*100:+.2f}%)")
+                  f"dW={(Wc/W_hd-1)*100:+.3f}%  dp*={(pc-p_hd):+.5f} "
+                  f"(rel {(pc/p_hd-1)*100:+.2f}%)")
             print(f"      π_c = (π_L0={r_con['pi'][0]:.4f}, π_L1={r_con['pi'][1]:.4f}, "
                   f"π_H0={r_con['pi'][2]:.4f}, π_H1={r_con['pi'][3]:.4f})")
         print(f"    first-best   {fb:.4f}   (U_c の回収率 {Wc/fb*100:.1f}%)")
@@ -150,7 +151,8 @@ def main():
     print(f"  U   vs hand design: mean {np.mean(gu):+.4f}%  max {np.max(gu):+.4f}%  "
           f"-> above delta_W=3% in {n_over}/{len(gu)} environments")
     print(f"    ただし U の p* は δ_p を全環境で超過（絶対 "
-          f"{min(r['p_u']-r['p_hd'] for r in out):+.5f}〜{max(r['p_u']-r['p_hd'] for r in out):+.5f}、"
+          f"{min(r['p_u'] - r['p_hd'] for r in out):+.5f} to "
+          f"{max(r['p_u'] - r['p_hd'] for r in out):+.5f}, "
           f"閾値 0.005）→ spec §3 勝利条件 #2 を満たさない")
     n_over_c = sum(1 for g in gc if g >= 3)
     print(f"  U_c vs hand design: mean {np.mean(gc):+.4f}%  max {np.max(gc):+.4f}%  "
