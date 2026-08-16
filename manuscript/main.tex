@@ -1,0 +1,581 @@
+\documentclass[journal]{IEEEtran}
+
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\newtheorem{proposition}{Proposition}
+
+\begin{document}
+
+\title{Evaluation-Guided Design of Coordination\\ Mechanisms for Distributed Energy Resources}
+
+\author{Xun~Shao,
+        Ryoichi~Inoue,
+        Shinken~Takekawa,
+        and~Go~Hasegawa%
+\thanks{X. Shao, R. Inoue and S. Takekawa are with the Department of Electrical and Electronic Information Engineering, Toyohashi University of Technology, Toyohashi, Japan (e-mail: shao.xun.ls@tut.jp).}%
+\thanks{G. Hasegawa is with the Research Institute of Electrical Communication, Tohoku University, Sendai, Japan.}}
+
+\markboth{IEEE Transactions on Smart Grid}%
+{Shao \MakeLowercase{\textit{et al.}}: Evaluation-Guided Design of Coordination Mechanisms for DERs}
+
+\maketitle
+
+\begin{abstract}
+We study private-recommendation mechanisms for a population of distributed energy resources
+coupled only through an aggregate, and we evaluate them exactly: welfare and the minimum
+enforcement penalty that sustains compliance are computed without sampling or approximation.
+Within the studied class of memoryless, public-information, fixed-size mechanisms, exact
+identification finds a design principle that attribute weighting cannot supply---conditioning
+on the public generation shock---and the same exact machinery then shows that the welfare it
+buys is paid for in enforcement, so that a learned mediator trained on welfare alone satisfies
+the welfare and certification criteria jointly in none of the unseen test environments.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Distributed energy resources, coordination mechanisms, incentive compatibility, exact
+evaluation, mechanism design, preregistration.
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+\IEEEPARstart{C}{oordinating} distributed energy resources (DERs) that share a distribution
+feeder is a mechanism design problem with an unusual property: the operator can recommend but
+cannot compel. A household with a battery decides for itself whether to sell, and the only
+lever the operator holds is a penalty for deviating from the recommendation. Two quantities
+therefore matter together, and neither is meaningful alone: the social welfare a coordination
+scheme achieves, and the smallest penalty that makes compliance individually optimal. We call
+the latter an \emph{execution certificate} and report it, throughout, paired with welfare.
+
+Most evaluations of such schemes are simulation-based, and simulation conflates effects. If
+one scheme concentrates sales on a fixed subset and another randomizes, the measured
+difference contains both the design feature under study and an incidental difference in the
+variance of the aggregate. Our starting point is that the evaluation itself must be exact and
+must hold the incidental channels fixed. We build an evaluator that computes welfare and the
+minimum penalty in closed dynamic-programming form, verify it against independent
+implementations to machine precision, and use it as the instrument for everything that
+follows.
+
+The paper's claim is that exact evaluation is not only a measurement device but a source of
+design information, and that the same instrument that reveals a design principle can also
+reject it. Concretely, we find that attribute weighting---the natural response to heterogeneous
+degradation costs---is worth essentially nothing here, and that the entire design headroom in
+the class lies in conditioning on a public generation shock. We then find that this headroom
+is bought by lowering the compliance value of holding a charge, which is exactly the quantity
+that determines the enforcement penalty. Welfare and enforceability turn out to be two faces
+of one number.
+
+We pre-registered the study. The specification, the comparison set, the decision thresholds,
+and the data split were frozen before implementation; the test environments were sealed and
+opened once; and the predictions we recorded before opening them are reported against what we
+observed, including the four that did not hold.
+
+All results are stated within the studied mechanism class---memoryless,
+permutation-equivariant, using public information only, and selecting a fixed number of
+sellers---and under the given information structure. We do not claim them for mechanisms with
+memory, with a variable aggregate, or with access to the private state of charge.
+
+\section{Related Work}
+
+Three strands are relevant.
+
+\emph{Incentive-aware coordination of DERs and demand response.} Mechanism design for demand
+response is an established problem \cite{muthirayan2020,tsaousoglou2020}, and decentralized
+market mechanisms for DER communities are current work \cite{alahmed2025}. The setting we take
+as given---an operator who can recommend but not compel, because the owner of the asset
+decides---is the one this literature works in \cite{parag2016,morstyn2018}. Our contribution is
+evaluation methodology rather than a new scheme, and the arms we compare are existing or
+natural constructions.
+
+\emph{Correlated equilibrium and mediated coordination under limited enforcement.} A mediator
+issuing private recommendations that agents may or may not follow is the correlated-equilibrium
+construction \cite{aumann1974}, in its general mediated-communication form \cite{forges1986}.
+Standard implementation treats obedience as a \emph{constraint}: a mechanism is admissible when
+following the recommendation is optimal \cite{myerson1981}. The execution certificate departs
+from that convention by making obedience a \emph{priced} quantity---the smallest penalty that
+restores it---and reporting that price alongside welfare. The nearest existing treatment of
+penalty-sustained compliance is in repeated stochastic games \cite{satchidanandan2024}, where
+the penalty is likewise the object rather than a side condition.
+
+\emph{Learning-based mechanism design and permutation-equivariant architectures.} Learning a
+mechanism end-to-end from an objective is an established programme \cite{dutting2024}, and
+constraint-aware learning for distributed resource allocation is active \cite{hutchinson2024}.
+Because our mechanisms must act on an unordered population of arbitrary size, the natural
+parameterization is a permutation-equivariant set architecture \cite{zaheer2017}, which is what
+we use.
+
+The gap that matters here is not that these strands are missing something, but that they are
+evaluated differently: welfare is usually estimated by simulation, and the enforcement price is
+usually a constraint that is checked rather than a quantity that is reported. Both are computed
+here exactly and reported as a pair, which is what makes a comparison between two mechanisms an
+identification of the design feature rather than of an incidental difference. We claim novelty
+in identification and in evaluation-guided design, not in the arms themselves.
+
+\section{Model}
+
+\subsection{Environment}
+
+$N$ DERs trade on a shared grid. A common price regime $z \in \{0,1\}$ follows an exogenous
+two-state Markov chain with stationary high-price probability $\approx 0.364$. Each DER $i$
+has a binary state of charge $x_i \in \{0,1\}$, which is \emph{private}, and receives an
+i.i.d.\ public generation shock $y_i \in \{0,1\}$ each period. Actions are
+$a_i \in \{\mathrm{HOLD}, \mathrm{SELL}\}$. With $C = \sum_i \mathbf{1}\{a_i = \mathrm{SELL}\}$,
+the per-period private reward is
+\begin{equation}
+\mathrm{base}_i =
+\begin{cases}
+\pi_z - 2\kappa (C/N) - d_i, & \mathrm{SELL},\ x_i = 1,\\
+\pi_z - 2\kappa (C/N) - c_{\mathrm{buy}}, & \mathrm{SELL},\ x_i = 0,\\
+v_{\mathrm{hold}}, & \mathrm{HOLD}.
+\end{cases}
+\end{equation}
+Congestion costs $\gamma C^2/N$ and is charged as $\gamma C^2/N^2$ per DER, which is
+budget-balanced, so welfare equals the sum of private rewards. Selling empties the battery;
+holding with $y_i = 1$ charges it. The discount factor is $0.95$.
+
+Heterogeneity is two-group and equal-split: $d_L = d_0 - \Delta$, $d_H = d_0 + \Delta$,
+$p_{Y,L} = p_0 + \delta_y$, $p_{Y,H} = p_0 - \delta_y$.
+
+\subsection{Mechanism class}
+
+Throughout we restrict attention to mechanisms that are (i) memoryless and
+permutation-equivariant, taking as input only public attributes, the common state, a shared
+signal $w$, and the DER's own $y_i$---the private $x_i$ and future information are excluded by
+construction; (ii) fixed-size, recommending exactly $k$ sellers in the high regime, so
+$C \equiv k$ and $\mathrm{Var}(C) = 0$; and (iii) matched-marginal, so every arm has
+$\mathbb{E}[C] = k$.
+
+Conditions (ii) and (iii) are what make the comparison an identification. Without them a
+difference between two arms could be attributed to a difference in the variance of the
+aggregate rather than to the design feature under study.
+
+\subsection{Comparison set}
+
+Fixed before any evaluation: \textsc{fix}, \textsc{ind}, \textsc{uni}, \textsc{rot}; the
+\emph{hand-designed representative} (the better of an attribute-weighted size-$k$ scheme with
+weights $\propto \exp(-\beta d_i)$ and a group-concentration scheme with quotas $(k_L, k_H)$);
+a \emph{generic Deep Sets} mediator; a \emph{diagnosis-informed Deep Sets} mediator; and the
+\emph{first-best} upper bound. Welfare $W$ and the minimum penalty $p^*$ are reported as a
+pair for every entry.
+
+\section{Exact Evaluation and Certification}
+
+\subsection{The evaluator}
+
+$p^*$ is obtained from the one-shot-deviation principle against compliant continuation values.
+We verify it against an independent dynamic-programming bisection.
+
+At $N = 8$, across four representative rules, the two agree to a maximum residual of
+$2.7 \times 10^{-15}$ against a tolerance of $5 \times 10^{-5}$. The closed form
+$W_{\textsc{uni}} - W_{\textsc{ind}} = P(z{=}1)(\gamma + 2\kappa)\,q(1-q)$ holds exactly: the
+residual is $7.4 \times 10^{-16}$ at $N = 8$ and $3.0 \times 10^{-15}$ at $N = 16$, over all
+$k$. At $k = N/2$, \textsc{rot} and \textsc{uni} coincide to $8.3 \times 10^{-14}$ in $W$ and
+$1.8 \times 10^{-15}$ in $p^*$. Budget balance holds with deviation $0$.
+
+The four-arm family reproduces the reference values: at $N = 8$, \textsc{fix} $4.1727$ (at
+$k = 6$), \textsc{ind} $4.5252$, \textsc{uni} $4.5933$, \textsc{rot} $4.5316$; at $N = 16$,
+$8.3455 / 9.1185 / 9.1867 / 9.0698$. We observe that \textsc{uni} dominates \textsc{ind} on
+both objectives at every $k$.
+
+\subsection{First-best}
+
+The full-information bound uses an exchangeable reduction with state $(z, m)$, $m$ the number
+of charged units; the realization $e_1 \sim \mathrm{Bin}(N-m, p_Y)$ is observed before the
+decision; the action reduces to (total sold, of which charged), with empty units sold in
+increasing order of $y$ by an exchange argument. We report the stationary average of the
+greedy policy, not the discounted value, so that it is commensurable with the other arms.
+
+Against a full unreduced DP over $(z, x\text{-vector})$ at $N = 6$ the difference is
+$2.2 \times 10^{-15}$. The reduction reproduces $5.3048$ ($N = 8$) and $10.6476$ ($N = 16$).
+The two-group version---state $(z, m_L, m_H)$, with the cross-group selling order
+\emph{enumerated rather than reduced}, since which of a cheap empty and an expensive charged
+unit to sell first depends on the cost gap---collapses to the homogeneous solution at
+$\Delta = 0$ ($1.8 \times 10^{-15}$ at $N = 8$, $7.1 \times 10^{-15}$ at $N = 16$).
+
+\subsection{Two propositions}
+
+\begin{proposition}[Class]
+Under Section III-B a mechanism is fully described by the map from the realized public type
+profile to a size-$k$ selection. In the two-group model each DER occupies one of four public
+types $(g, y) \in \{L,H\} \times \{0,1\}$ each period.
+\end{proposition}
+
+\begin{proposition}[Four-dimensional reduction]
+\emph{Within the class of Proposition 1}, both $W$ and $p^*$ of any mechanism---including
+count-dependent and randomized ones---depend on the mechanism only through
+\begin{equation}
+\pi_{g,y} = P(\mathrm{rec} = \mathrm{SELL} \mid \text{group } g,\ \text{own } y,\ z = 1),
+\end{equation}
+subject to
+$n_L[(1-p_L)\pi_{L,0} + p_L \pi_{L,1}] + n_H[(1-p_H)\pi_{H,0} + p_H \pi_{H,1}] = k$.
+\end{proposition}
+
+\begin{IEEEproof}
+Fix a mechanism $M$ in the class. In the low regime it recommends \textsc{hold} to every DER,
+so $M$ is determined by its behaviour at $z = 1$, where it selects exactly $k$ sellers as a
+(possibly randomized, possibly count-dependent) function of the realized public type profile
+and the shared signal $w$. Write $\pi^M_{g,y}$ for the marginal in~(2) induced by $M$.
+
+(1) \emph{Welfare depends on $M$ only through $\pi^M$.} Because $C \equiv k$ under every
+mechanism in the class, the aggregate entering $\mathrm{base}_i$ in~(1) is the constant $k$,
+not a random variable; hence $\mathrm{base}_i$ is a fixed function of $(a_i, x_i, z)$ alone,
+and welfare $\sum_i \mathbb{E}[\mathrm{base}_i]$ is a sum of per-DER terms. DER $i$'s own
+process is the chain on $x_i \in \{0,1\}$ driven by $(a_i, y_i)$: selling empties, holding with
+$y_i = 1$ charges. Its transition kernel and its stage reward therefore depend on $M$ only
+through $P(a_i = \textsc{sell} \mid g_i, y_i, z)$, which is $\pi^M_{g_i,y_i}$ at $z = 1$ and $0$
+at $z = 0$. Two mechanisms with the same $\pi^M$ induce the same per-DER chain, hence the same
+$\mathbb{E}[\mathrm{base}_i]$ for every $i$, hence the same $W$. Count-dependence and joint
+randomization are covered: they change how selections are correlated \emph{across} DERs, and
+$W$ is a sum of per-DER expectations, in which cross-DER correlation does not appear.
+
+(2) \emph{$p^*$ depends on $M$ only through $\pi^M$.} $p^*$ is the smallest penalty for which
+no one-shot deviation is profitable against compliant continuation values. For DER $i$ the
+deviation gain at a state $(x_i, z)$ with recommendation $a_i$ is the immediate reward
+difference plus $\gamma_d$ times the difference of continuation values. The immediate
+difference is a fixed function of $(x_i, z)$: the aggregate is $k$ under the recommendation and
+$k \pm 1$ under the deviation, in both cases independent of $M$. The continuation values are
+those of the per-DER chain of step~(1), which depends on $M$ only through $\pi^M$. Since the
+maximum defining $p^*$ is taken over the same finite set of $(i, x_i, z, a_i)$ for every
+mechanism in the class, $p^*$ is a function of $\pi^M$ alone. Here it is used that the
+recommendation conveys no information about the aggregate---the deviator already knows
+$C \equiv k$---so conditioning on one's own recommendation does not refine the belief about
+others' actions in any way that enters this calculation.
+
+(3) \emph{The shared signal is inert.} Let $M$ use $w$, so that
+$\mathrm{rec}_i \sim \mathrm{Bern}(\pi(w))$ with $w$ i.i.d.\ and independent of $(x, z, y)$.
+Independence gives
+$P(\mathrm{rec}_i = \textsc{sell} \mid g_i, y_i, z) = \mathbb{E}_w[\pi(w)]$, so $M$ has the same
+$\pi^M$ as the $w$-free mechanism using that mean, and by steps~(1) and~(2) the same
+$(W, p^*)$. For the deviation calculus one also needs that observing $\mathrm{rec}_i$ conveys
+nothing exploitable about $w$: it may refine the posterior on $w$, but by $C \equiv k$ that
+posterior enters neither the immediate difference nor---by step~(1), which conditions only on
+own type---the continuation values.\footnote{Verified numerically against the core
+implementation: \textsc{rot} uses $w$ explicitly and is evaluated by code that handles $w$
+explicitly; evaluating it from its marginals alone reproduces $(W, p^*)$ to
+$2.13 \times 10^{-13}$ over all $k$ at $N \in \{8, 16\}$.}
+
+(4) \emph{Conditioning on $y$ adds no state information.} $y_t$ is i.i.d.\ and $x_t$ is
+determined by the history through $t-1$, so $y_t \perp x_t$ and a rule conditioning on $y$
+cannot thereby identify which DERs are currently charged. Consequently $y$ enters only as a
+public type label, which is what~(2) already treats it as; its effect on welfare is through the
+preservation of future charging opportunities, i.e.\ through the chain of step~(1), and not
+through any additional dependence on $x$.
+
+Finally, the marginals of any mechanism in the class satisfy the stated constraint, since
+$\mathbb{E}[C] = k$ at $z = 1$ by fixed size, which is~(2)'s displayed identity with $n_L$ and
+$n_H$ the group sizes and $p_L$, $p_H$ the group shock probabilities. Steps~(1)--(4) show the
+converse direction of the claim---that $\pi^M$ suffices---and the constraint delimits which
+$\pi$ are attainable.
+\end{IEEEproof}
+
+Proposition 2 holds only inside the class of Proposition 1. It is not a statement about
+mechanisms with memory, with variable $C$, or with access to $x$.
+
+\subsection{Ceilings}
+
+Proposition 2 turns design into a four-dimensional problem with one linear constraint, which
+we solve exactly up to the stated grid resolution. $U$ is the welfare maximum of the class: no
+mechanism in the class exceeds it. $U_c$ is the welfare maximum subject to
+$p^* \le \min(1.02\,p^*_{\mathrm{hand}},\ p^*_{\mathrm{hand}} + 0.005)$, the pre-registered
+enforcement tolerance. Because $p^*(\pi) = \max(p_L(\pi_L), p_H(\pi_H))$ separates over
+groups, the constrained problem is solved by the same decomposition. Refining the grid from
+$241^2$ to $721^2$ moves the constrained ceiling by $0.005$ percentage points.
+
+\section{The Public-Information Design Class}
+
+\subsection{Attribute weighting is worth almost nothing}
+
+Optimizing the hand-designed families on validation environments gives $\beta^* = 1.0$ and
+$\rho^* = 0.55$, and a welfare improvement over \textsc{uni} of $+0.009\%$. This is not a weak
+baseline. Because welfare separates over $\pi$ under $C \equiv k$, the exact optimum of the
+attribute-only, $y$-independent sub-class is obtained by a one-dimensional search, and the
+hand-designed representative attains $99.9986\%$ of it (\textsc{uni} itself attains
+$99.9900\%$).
+
+We can identify why. Concentrating sales on the low-cost group \emph{reduces} welfare---by
+$8\%$ as $\beta \to \infty$ at $N = 10$---and the optimal group quota is the \emph{balanced}
+split $k_L = k/2$. Concentration drains the prioritized group's batteries, forcing sales at
+$c_{\mathrm{buy}} = 1.4$, and this loss dominates the degradation saving of $2\Delta \le 0.10$.
+Battery rotation dominates attribute matching.
+
+\subsection{The design headroom is $y$-conditioning}
+
+By Proposition 2 the only remaining lever is the public shock. The welfare-optimal $\pi$
+satisfies $\pi_{g,0} \gg \pi_{g,1}$ in every environment, and the best fixed priority order is
+``$y = 0$ first, then low cost first''---the public-information image of the first-best
+exchange lemma. On validation this is worth $+1.47\%$ to $+3.49\%$ over the hand-designed
+representative, against $+0.009\%$ for attribute weighting.
+
+Selling at the low price, the other feature the first-best policy uses, turns out to be
+worthless without $x$: sweeping a low-price quota over its whole range gives a quota of zero as
+optimal in 6 of 8 validation environments and at most $+0.009\%$ elsewhere, because a public
+rule selling at the low price also sells empty units at $c_{\mathrm{buy}}$.
+
+\subsection{Why $y$-conditioning costs enforcement}
+
+In every arm and every environment, $p^*$ is set by the same temptation: a \emph{charged,
+low-cost} DER, in the \emph{high} regime, recommended \textsc{hold}, deviating to
+\textsc{sell}. Decomposing it as
+\begin{equation}
+\begin{split}
+\text{temptation} = {}& \text{immediate gain}\\
+&- \gamma_d \, \mathbb{E}\!\left[ V_f(\text{charged}) - V_f(\text{empty}) \right]
+\end{split}
+\end{equation}
+isolates the mechanism. The immediate gain is \emph{identical across every mechanism in the
+class}---it is pinned by $C \equiv k$ and the price. The whole difference in $p^*$ comes from
+the second term, the compliance value of holding a charge. $y$-conditioning concentrates
+selling opportunities on $y = 0$ states, so a charge can be monetized only when the DER's own
+shock cooperates; the compliance value falls ($0.6460 \to 0.5732$ in a representative
+environment) and the temptation rises correspondingly.
+
+Welfare and enforceability are therefore two faces of one quantity, which is why the class
+traces a genuine $(W, p^*)$ frontier rather than admitting a free lunch. The same force that
+makes attribute concentration bad for welfare in Section V-A makes $y$-concentration expensive
+for certification here.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_test_frontier.png}
+\caption{The eight unseen test environments in the $(W, p^*)$ plane. Every mechanism is
+plotted as a pair. The dashed vertical line is the pre-registered enforcement tolerance
+$\delta_p$; the dotted horizontal line is the hand-designed representative plus
+$\delta_W = 3\%$. Points to the right of the dashed line fail certification.}
+\label{fig:frontier}
+\end{figure*}
+
+\section{Results}
+
+\subsection{Protocol}
+
+Environment parameters are split into training, validation, and a sealed test set, by
+environment parameter rather than by trajectory. The hand-design parameters, both networks'
+weights (seed 10, $17{,}217$ parameters each), the thresholds $\delta_W = 3\%$ and $\delta_p =
+(2\%$ relative and $0.005$ absolute$)$, and the split were frozen before the test set was
+opened. It was opened once.
+
+\subsection{Learning}
+
+Two Deep Sets mediators, $h_i = \varphi(x_i^{\mathrm{pub}})$, $g = \rho(\sum_j h_j)$,
+$s_i = \psi(h_i, g)$, followed by masked top-$k$ (soft in training, hard at evaluation). The
+two variants have identical depth, width and parameter count, and differ only in which public
+features enter $\varphi$ and which aggregate scalar enters $\rho$. The diagnosis-informed
+variant receives the $y = 0$ indicator and the cost rank identified in Section V-B, plus the
+aggregate feature $(n_{y=0} - k)/N$ matching the coupling structure. Training maximizes exact
+welfare. Evaluation enumerates the type-count realizations fully, so the reported policies
+carry no sampling error.
+
+\subsection{The effect of diagnosis is about learnability}
+
+On validation, over six seeds and two training budgets, the diagnosis-informed variant reaches
+$99.49\%$ of $U$ ($+1.88\%$ to $+2.34\%$ relative to the hand-designed representative), while
+the generic variant reaches $94.86\%$ with a spread of $-4.10\%$ to $+0.62\%$. The gap is
+positive for every seed.
+
+We observe that this is not a difference in representational capacity. The generic variant
+also receives $y_i$, has the same parameter count, and can express the optimum; its validation
+welfare peaks at step 25 and then degrades, quadrupling the budget changes the selected model
+not at all, and at low $k/N$ it converges to a sign-flipped policy that prioritizes $y = 1$.
+The diagnosis makes the optimum findable, not reachable. On the unseen test environments the
+generic variant is worse in all eight, by $-6.27\%$ to $-4.57\%$ relative to the hand-designed
+representative, so whatever the inductive bias supplies is most valuable at unseen scale.
+
+\subsection{Test judgment}
+
+The four winning conditions were applied mechanically. \textbf{No test environment satisfies
+both the welfare condition and the certification condition: 0 of 8.} The failure separates
+cleanly by concentration (Figs.~\ref{fig:frontier} and~\ref{fig:ladder}), as summarized in
+Table~\ref{tab:judgment}.
+
+\begin{table}[t]
+\caption{Test judgment, by concentration $k/N$.}
+\label{tab:judgment}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccc}
+\toprule
+$k/N$ & $\Delta W$ & $\delta_W$ & $\Delta p^*$ & $\delta_p$ \\
+ & vs hand & met & (abs.) & met \\
+\midrule
+$0.29$--$0.30$ & $+1.19$ to $+1.45\%$ & no  & $-0.015$ to $+0.034$ & 3 of 4 \\
+$0.70$--$0.71$ & $+4.32$ to $+4.33\%$ & yes & $+0.132$ to $+0.141$ & 0 of 4 \\
+\bottomrule
+\end{tabular}
+\\[2pt]\footnotesize Four environments in each row.
+\end{table}
+
+Where the learned mediator clears the welfare threshold it exceeds the enforcement tolerance
+by a factor of at least 26; where it respects the tolerance it does not clear the welfare
+threshold. This is the third of the pre-registered null conditions---welfare bought at the cost
+of certification---and the outcome is an honest null for the learned mediator as specified.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_ladder.png}
+\caption{Contribution ladder on the test environments, at low and high concentration, relative
+to the hand-designed representative. The solid horizontal line is the certified ceiling $U_c$;
+the dotted line is $\delta_W = 3\%$. Hatched bars violate the enforcement tolerance
+$\delta_p$. $U_c$ is calibrated per environment and reflects the enforcement tolerance derived
+from the hand-designed representative in that environment.}
+\label{fig:ladder}
+\end{figure*}
+
+\subsection{A pre-registered prediction that did not survive}
+
+Six predictions were frozen before unsealing; two held and four did not, and one of the
+failures matters for the claim.
+
+We had predicted, from validation, that the certified ceiling $U_c$ would not exceed the
+hand-designed representative by $\delta_W$. On test it does, in 4 of 8 environments, by
+$+3.13\%$ to $+3.46\%$, all at $k/N \approx 0.70$; on validation, where $k/N \le 0.64$, the
+maximum had been $+1.37\%$. The sub-claim does not survive extrapolation in scale and
+concentration.
+
+The four environments in which $U_c$ clears $\delta_W$ are exactly the four in which the
+learned mediator violated $\delta_p$. A certified public-information mechanism beating the
+hand design by more than $3\%$ therefore \emph{exists} at high concentration, and the learned
+mediator did not find it---not for want of capacity or of the right inductive bias, but
+because its frozen objective maximizes welfare alone and is blind to the certificate. In all
+four cases it landed on the certificate-violating side of a frontier whose certified portion
+contained a better answer.
+
+The honest null is thus a statement about \emph{this mediator under this objective}, not about
+the class. Placing the execution certificate inside the training objective is the evident next
+step; it lies outside the frozen specification and was not attempted here.
+
+The other three misses: the learned mediator violated $\delta_p$ in 5 of 8 rather than all 8;
+its welfare advantage ran higher than predicted ($+1.19\%$ to $+4.33\%$ against $+1.0\%$ to
+$+3.5\%$); and the generic variant was uniformly worse than predicted rather than unstable.
+The two that held: the diagnosis-informed variant reaches above $99\%$ of $U$ ($99.66\%$ to
+$99.92\%$), and the conclusion is an honest null.
+
+\subsection{Interpretation rules applied}
+
+Two rules frozen before unsealing govern the strength-extrapolation environments. The
+diagnosis-informed variant's input normalization divides the cost deviation by the cost
+spread, so the feature is invariant to $\Delta$; its policy is identical at $\Delta = 0.08$ and
+$\Delta = 0.10$ in every test environment, as we confirmed. Its performance under strength
+extrapolation is therefore \emph{not} cited as evidence of robustness to heterogeneity
+strength---that is automatic---but only as the level reachable from the $y$-conditioning
+structure with no strength information at all. Divergences from quantities that do track
+$\Delta$ are attributed to that invariance and disclosed as a limitation. The primary judgment
+used $\delta_W$ and $\delta_p$ only.
+
+\section{Scalability}
+
+We separate two regimes and do not blur them.
+
+\emph{Exactly certified quantities.} Welfare, the execution certificate, and both class
+ceilings are exact at every size we ran, because the per-DER decomposition of Proposition 2
+does not grow with $N$. At $k = N/2$ and $\Delta = 0.05$, evaluating the hand-designed
+representative takes $0.20$\,s at $N = 128$ and applying the trained mediator takes $0.28$\,s;
+computing $U$ and $U_c$ takes $6.5$\,s at $N = 8$ and $26.3$\,s at $N = 128$.
+
+\emph{The first-best reference.} The full-information bound uses a group-reduced DP whose state
+and action sets do grow with $N$. It completes in $0.1$\,s at $N = 8$, $1.4$\,s at $N = 16$ and
+$62.3$\,s at $N = 28$; at $N = 32$ its precomputation exceeds our compute budget and we did not
+run it. The first-best comparison is therefore available for $N \le 28$ and absent above.
+
+We report, for $N \in \{8, 16, 28, 32, 48, 64, 96, 128\}$ at $k = N/2$, that the
+diagnosis-informed mediator sits $+2.34\%$ to $+2.91\%$ above the hand-designed representative
+and exceeds the enforcement tolerance at every size, while the certified ceiling stays between
+$+1.15\%$ and $+1.20\%$ and the unconstrained ceiling is $+3.096\%$ throughout. The advantage
+of the learned mediator over the hand design increases weakly with $N$ on this slice; we report
+the observation and do not extrapolate it. A theoretical characterization of this monotonicity
+is future work.
+
+Nothing here should be read as a claim that the mechanisms are exactly correct at arbitrary
+scale. Exactness is a property of the quantities we computed, at the sizes at which we
+computed them.
+
+\section{Conclusion}
+
+Within the studied class, and under the given information structure, exact evaluation did three
+things that simulation would not have done. It showed that the obvious response to cost
+heterogeneity---weighting by degradation cost---is worth $0.009\%$, and that the hand-designed
+representative is already at $99.9986\%$ of the attainable optimum of that sub-family. It found
+where the remaining headroom is, namely conditioning on the public generation shock, and it
+quantified that headroom exactly before any learning was attempted. And it explained the cost
+of using it: the enforcement penalty is governed entirely by the compliance value of holding a
+charge, which $y$-conditioning reduces.
+
+The learned mediators then behaved as the evaluator predicted they could, and failed the joint
+criterion in every unseen environment. What we did not predict is that the certified ceiling
+itself clears the welfare threshold at high concentration, which means the failure belongs to
+the objective rather than to the class: a mechanism that is both better and certifiable exists
+there, and a learner trained on welfare alone walked past it. That is the sharpest thing the
+exact machinery told us, and it is a design instruction rather than a negative result.
+
+\section*{Reproducibility}
+
+The study was pre-registered. The specification---loss, input attributes, comparison set,
+decision thresholds, and the environment split---was frozen before implementation, and every
+subsequent interpretation or refinement is dated. The exact side of the evaluation uses no
+randomness and therefore no seeds; the learning side fixes and records seed 10, with a
+six-seed sweep as a robustness check. The test environments were sealed and opened exactly
+once, under an explicit recorded authorization. The seal is enforced at two levels, on the
+environment list and on the parameter values themselves, and a verification script demonstrates
+that twelve direct-parameter paths are blocked while sixteen training and validation paths pass
+unaffected. Analyses not contained in the frozen protocol are labelled post-hoc and exploratory
+in the text, and are used for mechanism explanation only, never for the judgment.
+
+Predictions were recorded before the seal was broken, and are reported against what we
+observed in Table~\ref{tab:pred}.
+
+\begin{table}[t]
+\caption{Frozen predictions against observed test outcomes.}
+\label{tab:pred}
+\centering
+\begin{tabular}{p{4.4cm}p{2.4cm}c}
+\toprule
+Prediction (frozen) & Observed & \\
+\midrule
+learner reaches $>99\%$ of $U$ & $99.66$--$99.92\%$ & held \\
+learner beats hand design by $+1.0$ to $+3.5\%$ & $+1.19$ to $+4.33\%$ & missed \\
+learner violates $\delta_p$ in all 8 & 5 of 8 & missed \\
+$U_c$ does not beat hand design by $\delta_W$ & exceeds in 4 of 8, up to $+3.46\%$ & missed \\
+generic unstable, $-4.1$ to $+0.6\%$ & uniformly worse, $-6.27$ to $-4.57\%$ & missed \\
+conclusion is an honest null & honest null & held \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two self-disclosures. First, during a timing measurement the first-best bound was evaluated at
+parameter values inside the test region, before the value-level seal existed; the two numbers
+observed are an upper bound entering no frozen decision, every frozen artifact predated the
+observation, and none was altered afterwards. We report it because it is evidence that the
+pre-registration worked---the path from observation to adjustment was already closed---and the
+gap it exposed was subsequently closed. Second, the diagnosis-informed variant's feature
+normalization renders it invariant to heterogeneity strength; this was discovered after training
+and deliberately not corrected, since correcting it would have meant changing a frozen design in
+response to results. Interpretation rules were frozen instead, before unsealing. The refuted
+prediction in Section VI-E is itself a product of the same discipline: it was recorded in a form
+that could fail, and it failed. Its failure also required us to revise the exit wording we had frozen
+for this branch, which claimed that no certifiable mechanism could clear the welfare threshold; the
+revision, its date and its reason are recorded in the change log alongside everything else.
+
+All source code, experiment configurations, evaluation scripts, and the frozen experimental
+specification will be made publicly available upon acceptance. The published specification
+corresponds to the version frozen before implementation.
+
+\begin{thebibliography}{99}
+\bibitem{muthirayan2020} D.~Muthirayan, D.~Kalathil, K.~Poolla, and P.~Varaiya, ``Mechanism design for demand response programs,'' \emph{IEEE Trans. Smart Grid}, vol.~11, no.~1, pp.~61--73, 2020, doi: 10.1109/TSG.2019.2917396.
+\bibitem{tsaousoglou2020} G.~Tsaousoglou, K.~Steriotis, N.~Efthymiopoulos, P.~Makris, and E.~Varvarigos, ``Truthful, practical and privacy-aware demand response in the smart grid via a distributed and optimal mechanism,'' \emph{IEEE Trans. Smart Grid}, vol.~11, no.~4, pp.~3119--3130, 2020, doi: 10.1109/TSG.2020.2965221.
+\bibitem{alahmed2025} A.~S. Alahmed, G.~Cavraro, A.~Bernstein, and L.~Tong, ``A decentralized market mechanism for energy communities under operating envelopes,'' \emph{IEEE Trans. Control Netw. Syst.}, vol.~12, no.~1, pp.~313--324, 2025, doi: 10.1109/TCNS.2024.3466651.
+\bibitem{parag2016} Y.~Parag and B.~K. Sovacool, ``Electricity market design for the prosumer era,'' \emph{Nature Energy}, vol.~1, no.~4, 2016, Art. no.~16032, doi: 10.1038/nenergy.2016.32.
+\bibitem{morstyn2018} T.~Morstyn, N.~Farrell, S.~J. Darby, and M.~D. McCulloch, ``Using peer-to-peer energy-trading platforms to incentivize prosumers to form federated power plants,'' \emph{Nature Energy}, vol.~3, no.~2, pp.~94--101, 2018, doi: 10.1038/s41560-017-0075-y.
+\bibitem{aumann1974} R.~J. Aumann, ``Subjectivity and correlation in randomized strategies,'' \emph{J. Math. Econ.}, vol.~1, no.~1, pp.~67--96, 1974, doi: 10.1016/0304-4068(74)90037-8.
+\bibitem{forges1986} F.~Forges, ``An approach to communication equilibria,'' \emph{Econometrica}, vol.~54, no.~6, pp.~1375--1385, 1986, doi: 10.2307/1914304.
+\bibitem{myerson1981} R.~B. Myerson, ``Optimal auction design,'' \emph{Math. Oper. Res.}, vol.~6, no.~1, pp.~58--73, 1981, doi: 10.1287/moor.6.1.58.
+\bibitem{satchidanandan2024} B.~Satchidanandan and M.~A. Dahleh, ``Incentive compatibility in two-stage repeated stochastic games,'' \emph{IEEE Trans. Control Netw. Syst.}, vol.~11, no.~1, pp.~295--306, 2024, doi: 10.1109/TCNS.2023.3280861.
+\bibitem{dutting2024} P.~D\"utting, Z.~Feng, H.~Narasimhan, D.~C. Parkes, and S.~S. Ravindranath, ``Optimal auctions through deep learning: Advances in differentiable economics,'' \emph{J. ACM}, vol.~71, no.~1, pp.~1--53, 2024, doi: 10.1145/3630749.
+\bibitem{hutchinson2024} S.~Hutchinson, B.~Turan, and M.~Alizadeh, ``Safe pricing mechanisms for distributed resource allocation with bandit feedback,'' \emph{IEEE Trans. Control Netw. Syst.}, vol.~11, no.~4, pp.~2010--2021, 2024, doi: 10.1109/TCNS.2024.3372143.
+\bibitem{zaheer2017} M.~Zaheer, S.~Kottur, S.~Ravanbakhsh, B.~P\'oczos, R.~Salakhutdinov, and A.~J. Smola, ``Deep Sets,'' in \emph{Adv. Neural Inf. Process. Syst.~30}, 2017, pp.~3391--3401.
+\end{thebibliography}
+
+\end{document}

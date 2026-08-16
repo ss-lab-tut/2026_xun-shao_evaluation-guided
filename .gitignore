@@ -1,0 +1,28 @@
+# release/ is its own git repository and stays that way.
+#
+# It is a citation artifact with its own history, bound for Zenodo on acceptance, and
+# paper2_latent_coordination/vendor/PROVENANCE.md pins its commit 79915ff by name. Folding it
+# into this repository would break that pin and the thing release/ exists to be.
+# Do not touch release/.git.
+release/
+
+# Generated only. Nothing below is evidence.
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+
+# LaTeX build products of manuscript/main.tex. The .tex and the .pdf are tracked.
+manuscript/*.aux
+manuscript/*.log
+manuscript/*.out
+manuscript/*.fls
+manuscript/*.fdb_latexmk
+manuscript/*.synctex.gz
+
+# NOT ignored on purpose, because they are evidence rather than build residue:
+#   results/            experiment outputs, including results/logs/*.txt
+#   results/*.pt        the two evaluator checkpoints, hashed in provenance/
+#   provenance/         the submission freeze and its 54-file manifest
+#   vendor/             supplied assets, incl. the .tar.gz
+#   code_as_run/        the code exactly as executed
