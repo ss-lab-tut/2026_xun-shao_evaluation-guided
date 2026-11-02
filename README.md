@@ -5,6 +5,25 @@ The experimental programme is complete — preregistration frozen, test set open
 applied mechanically — and the manuscript is drafted. It is **not submitted**, and three items
 inside it are deliberately unfinished; see *Before submitting*.
 
+## This repository
+
+Lab-internal, private. One journal paper, written by Xun Shao, Ryoichi Inoue, Shinken Takekawa
+and Go Hasegawa (the author list in `manuscript/main.tex`; the "single author" line above
+predates it). Two master's theses are written from it, one per student, and each needs its own
+contribution.
+
+| | |
+|---|---|
+| everything outside `thesis_*/` | **shared.** The paper, the evaluator, the stored evidence. Do not overwrite canonical results — a new experiment writes to a new path |
+| `thesis_inoue/` | Inoue's thesis: drafts, own experiments, own results |
+| `thesis_takekawa/` | Takekawa's thesis: drafts, own experiments, own results |
+
+Keeping each student's own work under their own directory is what lets a thesis committee see,
+from the tree alone, which results are whose.
+
+The local directory `paper1_evaluation_guided/` this was built from is the frozen record as of
+2026-08; work continues here.
+
 ## What this project is
 
 Whether a coordination mechanism for distributed energy resources can be designed by evaluating
@@ -17,7 +36,7 @@ reported in `manuscript/main.pdf` §VI — the null is the result, not a failure
 | | |
 |---|---|
 | `manuscript/` | **the current manuscript.** `main.tex`, `main.pdf` (6 pages, IEEEtran), `figures/`, and `draft.md` — the prose source of record, which carries the number trace and a self-check |
-| `release/` | **the public repository.** Clean, tested, self-contained, with its own `CITATION.cff`, `LICENSE` and git history. This is what gets pushed and archived at Zenodo on acceptance. |
+| `release/` | **the public repository.** Clean, tested, self-contained, with its own `CITATION.cff`, `LICENSE` and git history (merged into this repository unchanged). This is what gets published and archived at Zenodo on acceptance. |
 | `code_as_run/analysis/` | the code exactly as it ran when the reported results were produced. Superseded by `release/` for *use*, kept because `results/` came from these files |
 | `results/` | the reported result files and `logs/` — the raw run logs every number traces back to |
 | `protocol/` | preregistration and audit trail: the frozen specification, the execution protocol with its pre-unsealing predictions, and the dated change log |

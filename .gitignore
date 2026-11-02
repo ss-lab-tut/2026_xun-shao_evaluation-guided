@@ -1,10 +1,6 @@
-# release/ is its own git repository and stays that way.
-#
-# It is a citation artifact with its own history, bound for Zenodo on acceptance, and
-# paper2_latent_coordination/vendor/PROVENANCE.md pins its commit 79915ff by name. Folding it
-# into this repository would break that pin and the thing release/ exists to be.
-# Do not touch release/.git.
-release/
+# release/ is tracked here. Its own history was merged in unchanged (merge commit d17b875), so
+# 79915ff -- pinned by name in paper2_latent_coordination/vendor/PROVENANCE.md -- still exists
+# in this repository and still names the same tree. Do not rewrite that history.
 
 # Generated only. Nothing below is evidence.
 __pycache__/
