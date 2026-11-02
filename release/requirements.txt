@@ -1,0 +1,12 @@
+# Exact side (required for the evaluator, the ceilings, first-best and the tests)
+numpy>=1.24
+scipy>=1.10
+
+# Learning side (experiments 06, 07, 09, 10)
+torch>=2.0
+
+# Figures (experiment 11)
+matplotlib>=3.7
+
+# Tests
+pytest>=7.0

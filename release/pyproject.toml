@@ -1,0 +1,28 @@
+# This is a research artifact repository, not a library. It is not meant to be
+# installed as a package: the modules in src/ have generic names and installing
+# them at top level would pollute the global namespace. Install the dependencies
+# with requirements.txt and run the scripts, which put src/ on the path themselves.
+
+[project]
+name = "der-coordination-eval"
+version = "1.0.0"
+description = "Exact evaluation and evaluation-guided design of coordination mechanisms for distributed energy resources"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Xun Shao" }]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+# The four evaluator assets are kept byte-identical to the versions that produced
+# the reported results and are therefore excluded from linting.
+extend-exclude = ["src/synthesis.py", "src/structured.py", "src/four_arm.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E741"]

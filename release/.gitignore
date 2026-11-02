@@ -1,0 +1,15 @@
+# Generated outputs
+results/
+figures/
+build.log
+*.aux
+*.fls
+*.fdb_latexmk
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+
