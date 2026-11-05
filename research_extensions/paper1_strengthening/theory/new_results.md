@@ -21,6 +21,8 @@
 | 系 3 | 群の間の誘惑の差の恒等式（$\Delta$ の項と $\varphi$ の差の項） | 証明 | 誤差 9e-16（`e4c_three_temptations.json`） |
 | 系 4 | 手設計の配分を固定したときの改善の下界（拘束しない群の余裕を使う） | 証明（$\mathcal R$ の上） | 202 環境のうち 200 で、その点は LP で実現可能（`e4e_*.json`） |
 | 命題 6 | 影の価格：最適な配分 $t^*$ が一意で、最適解の型が近くで変わらないとき、(i) 両群が内点で拘束するか一方に余裕があるなら $dU_{\mathcal R}/d\bar p = \sum_{g\ \text{内点}} n_g\,\partial_a w_g/\partial_a p_g$、(ii) ある群 $c$ が角（完全優先でちょうど許容値）なら、角の曲線 $p_c(s_c(t), a_{\max}(s_c(t))) = \bar p$ に沿った微分（`counterexamples.md` §3 の式） | 条件つき（(i) は包絡線定理、(ii) は陰関数定理による。一意性と型の局所的な不変性は仮定） | 870 水準で差分との相対誤差は最大 6.9e-4（`e4f_counterexample_records.json` の `shadow_price_all`）。内点の式を角に使うと誤り（反例） |
+| 補題 3 | 拘束する群（$h_1 = \bar p$）では、$\varphi_g$、$D_g$、$\Psi_g$ とすべての誘惑が $(s, a)$ によらず、$\bar p$ と群の定数だけで決まる | 証明（`proofs.md` §9） | 拘束の軌跡の上で $\varphi$ の変動 $10^{-16}$（Phase 3 の確認） |
+| 命題 7 | (C1)・(C2) のもとで、完全優先の誘惑の差 $B(t)$ は非増加。均衡配分 $t_b$ は、両群が拘束する範囲 $\mathcal B$ が空でなければその中にあり、$p^{\text{full}}(t_b) \le \bar p$ なら $\mathcal B$ は空 | 条件つき（`proofs.md` §10） | 開発・C・D の 96 環境で、前提（最大の誘惑が $h_1$）が $(s, a)$ の全域 76.8 万点で成立（`p3_check_h1.json`）。D で H3 が 8/8 |
 
 ## 数値的な観察（証明なし）
 
@@ -32,6 +34,8 @@
 | 観察 4 | 許容値が手設計の水準のとき、多くの環境で $U_{\mathcal R} = U_{\mathcal F}$（緩和の最適点が実現可能）。例外は、保持率が頭打ちに近い（許容値がほとんど効かない）環境と $k/N$ の小さい環境で、差は手設計の厚生の 0.05% 以下。制約なしでは、ほとんどの環境で $U_{\mathcal F} < U_{\mathcal R}$ | E2 の 40 環境すべてで一致（差 6e-9 以下）。E2・E3 の 202 環境のうち 42 環境で差が 1e-6 を超え、その 42 環境すべてで緩和の最適点は LP で実現可能でなかった（LP の距離 1e-4〜1e-2。探索の不足ではない。`e4h_realizability_at_cap.json`） |
 | 観察 5 | $k/N \approx 0.7$ では、規格化したフロンティア $U_{\mathcal F}(\bar p)/U_{\mathcal F}(\infty)$ と $W_{\text{hand}}/U_{\mathcal F}(\infty)$ は $(\Delta, \delta_y)$ にほとんどよらない（差は最大 0.18%・0.056%）。手設計と同じ厚生に最適な機構が達する許容値 $p_{\text{eq}}$ は一定で、$p^*_{\text{hand}} - p_{\text{eq}} = 0.484\,(p_L - p_H) + 0.0004$（$R^2 = 0.99999$）。事後に見つけた規則性。**確認集合 C（2026-11-06）**：$k/N \approx 0.7$ の 6 環境で、係数を推定し直さずに 6/6 成功（誤差 0.0014 以内）、フロンティアの共通性 2/2 成功。$k/N \approx 0.3$ の 2 環境では失敗（係数 0.39・0.45）。Δ・δ_y から余裕を予測する規則は、手設計が GRP の枝を選んだ環境で失敗（`reports/confirm_c_results.md`） | e2 の 40 環境 × 25 水準（`analysis_e4_frontier_shift.json`、`reports/frontier_structure.md` §4） |
 | 観察 6 | 原稿の範囲（val・d70・e2 の 56 環境 × 25 水準。C の 8 環境でも例外 0）では、拘束する情報集合は常に $h_1$ で、実現可能性が効くのはフロンティアの上端の近くだけ（差は最大 0.34%） | `analysis_e4_frontier.json`、`reports/frontier_structure.md` §1・§2 |
+| 観察 7 | 両群が拘束する配分の範囲 $\mathcal B$ の上で、厚生 $U_{\mathcal R}$ は配分 $t$ についてほぼ一定（変動は手設計の厚生の $1.9\times10^{-5}$ 以下、D で $4\times10^{-5}$ 以下）。拘束の軌跡の上で $w_g$ は $s$ についてほぼ線形で、傾きが両群でほぼ等しい | 開発 68 環境、C 6、D 8（`p3_plateau.json`、`p3_d_evaluation.json`） |
+| 観察 8 | $\mathcal B$ が空でない 82 環境すべてで、緩和問題の最適な配分は $\mathcal B$ の中にあった。均衡配分（Method 2）の捕捉率は 0.998 以上 | 同上、`reports/phase3_results.md` |
 
 ## 反例
 
@@ -41,3 +45,4 @@
 | 反例 2 | 内点の影の価格の公式は、角の最適解では誤り | `counterexamples.md` §3 |
 | 反例 3 | 系 4 の点は実現可能とは限らない（202 環境のうち 2） | `counterexamples.md` §5 |
 | 反例 4 | 最大の誘惑が $h_1$ でない環境がある（(C2) が破れる。乱数の環境の 0.15%） | `counterexamples.md` §6 |
+| 反例 5 | 誘惑を均衡させる配分は最適とは限らない（$\mathcal B$ が空のとき。捕捉率 0.74〜1.00） | `counterexamples.md` §8 |

@@ -230,3 +230,50 @@ $F_c'$ は、角の群の制約が成り立つ側からの片側微分である�
 (ii) 群 $c$ の実行可能性は $\kappa(t) \le \bar p$ で、角では等号。型が変わらないので、$t^*(\bar p)$ は $\kappa(t^*(\bar p)) = \bar p$ を満たし、陰関数定理により $dt^*/d\bar p = 1/\kappa'(t^*)$。$U(\bar p) = F_c(t^*(\bar p); \bar p)$ を微分すると、$t$ を通じた項 $F_c'(t^*)/\kappa'(t^*)$ と、$\bar p$ が直接入る項（他方の群が内点で拘束するときの (i) と同じ項）の和になる。$\square$
 
 **注意。** (i) の式を角の最適解に使うと誤る（`counterexamples.md` §3）。仮定の「一意」と「型の局所的な不変性」は検証していない。型が切り替わる $\bar p$ では、$U_{\mathcal R}$ は一般に微分可能でない。
+
+## 9. 補題 3（拘束する群では、遵守の価値は許容値だけで決まる）
+
+（2026-11-06 に追加。Phase 3。）
+
+**主張。** 群 $g$ の点 $(s, a)$ で、高価格・充電済み・HOLD の誘惑が許容値にちょうど等しい（$h_1(s, a) = \bar p$）とする。このとき $\varphi_g(1)$、$\varphi_g(0)$、$D_g(z)$、$\Psi_g(z)$ は $(s, a)$ によらず、$\bar p$ と群の定数（$p_g$、$d_g$、$P_Z$、$\gamma$）だけで決まる。
+
+$$
+\varphi_g(1) = \frac{c_{11H,g} - \bar p}{\gamma (c_{\mathrm b} - d_g)\, e_g},\qquad \varphi_g(0) = \rho_g\, \varphi_g(1).
+$$
+
+ここで $\rho_g = \dfrac{(1 - p_g)\gamma P_{01}}{1 - (1 - p_g)\gamma P_{00}}$、$e_g = P_{10}\rho_g + P_{11}$ である。したがって、すべての誘惑 $c_I \pm \Psi_g(z_I)$ も、この集合（拘束の軌跡）の上で一定になる。
+
+**証明。** 命題 3 の第 2 式 $\varphi(0) = (1 - p)\gamma(P_{00}\varphi(0) + P_{01}\varphi(1))$ は $(s, a)$ を含まないので、$\varphi(0) = \rho\,\varphi(1)$ となる。$h_1 = c_{11H} - \Psi(1)$ で、$\Psi(1) = \gamma(c_{\mathrm b} - d)(P_{10}\varphi(0) + P_{11}\varphi(1)) = \gamma(c_{\mathrm b} - d)\,e\,\varphi(1)$ である。$h_1 = \bar p$ を代入すると $\varphi(1)$ が定まる。$D$ と $\Psi$ は $\varphi$ の線形関数で、$c_I$ は機構によらない。$\square$
+
+**注意。** 系 2 の閉形式 $a_{\mathrm{hi}}$ は、この $\varphi(1)$ を $\varphi(1) = s/(1 - (1 - s - a)\gamma e)$ に代入して $a$ について解いたものである。補題 3 は、その裏の構造（軌跡の上では遵守の価値そのものが固定される）を述べている。
+
+## 10. 命題 7（均衡配分と「両群が拘束する範囲」。条件つき）
+
+（2026-11-06 に追加。Phase 3。）
+
+**記号。**
+
+- 配分 $t$ に対して $s_L(t) = t/n_L$、$s_H(t) = (k - t)/n_H$。
+- y の完全優先での群の誘惑 $p_g^{\text{full}}(t) = p_g\bigl(s_g(t), a_{\max}(s_g(t))\bigr)$。
+- 両群が拘束する範囲 $\mathcal B = \{t : p_L^{\text{full}}(t) > \bar p,\ p_H^{\text{full}}(t) > \bar p\}$。この範囲では、命題 5 の最適な $a_g$ はどちらの群でも $a_{\max}$ より小さい（実行可能なとき）。
+- 均衡配分 $t_b$：$p_L^{\text{full}}(t_b) = p_H^{\text{full}}(t_b) =: q$ を満たす点。
+
+**仮定。** 両群で命題 4 の (C1)・(C2) が成り立つ。したがって、どの $(s, a)$ でも $p_g = \max\{0, h_1\}$ である。
+
+**主張。**
+
+(i) $p_L^{\text{full}}$ は $t$ について非増加、$p_H^{\text{full}}$ は非減少である。したがって差 $B(t) = p_L^{\text{full}}(t) - p_H^{\text{full}}(t)$ は非増加で、根の集合は区間になる。
+
+(ii) 根 $t_b$ が存在するとき、$q > \bar p$ ならば $t_b \in \mathcal B$ である。$q \le \bar p$ ならば $\mathcal B = \emptyset$ である。
+
+**証明。**
+
+(i) $a_{\max}(s) = \min(p, 1 - s)$ は $s$ について非増加である。命題 3 より $\varphi$ は $s$ について増加、$a$ について減少なので、$\varphi(s, a_{\max}(s))$ は $s$ について非減少になる。$\Psi(1)$ は $\varphi$ の正係数の線形関数なので、$h_1 = c_{11H} - \Psi(1)$ は $s$ について非増加になる。仮定から $p_g^{\text{full}} = \max\{0, h_1\}$ も非増加である。$s_L$ は $t$ について増加、$s_H$ は減少なので、主張が従う。
+
+(ii) $q > \bar p$ なら、定義から $t_b \in \mathcal B$ である。$q \le \bar p$ とする。$t \le t_b$ では (i) から $p_H^{\text{full}}(t) \le p_H^{\text{full}}(t_b) = q \le \bar p$ なので、H 群は拘束しない。$t \ge t_b$ では $p_L^{\text{full}}(t) \le q \le \bar p$ なので、L 群は拘束しない。よって $\mathcal B = \emptyset$。$\square$
+
+**含意と限界。**
+
+- 命題 7 は、Method 2（`reports/phase3_methods.md`）が「両群が拘束する範囲が空でなければ、必ずその範囲に入る」ことを保証する。
+- 範囲 $\mathcal B$ の上で厚生がほぼ一定であること（観察 7）と、最適な配分が $\mathcal B$ に入ること（観察 8）は**証明していない**。補題 3 は部分的な説明である。範囲の上では、両群の遵守の価値が $\bar p$ だけで決まり、配分を動かしても誘惑の構造は変わらない。
+- 誘惑を等しくすること自体は、最適性の条件ではない。$\mathcal B = \emptyset$ の環境では、均衡配分は最適から離れる（`counterexamples.md` §8）。
