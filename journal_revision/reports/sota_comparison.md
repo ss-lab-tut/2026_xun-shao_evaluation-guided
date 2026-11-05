@@ -87,7 +87,7 @@
 - **T-EMPR**：
   - 誘因の規制、蓄電の経済学、混雑の管理と内容が直接重なる。
   - ただし、「解析手法の開発が主で、市場や規制は付随的」と読まれると範囲外になる。厳密評価の道具ではなく、**執行の負担という規制上の量と、その設計上の含意**を主題にする必要がある。
-- **推奨**：T-EMPR を第一候補とし、TSG は運用協調の枠組みで書き直せる場合の代替とする。最終的な判断は著者が行う。
+- **決定（2026-11-05 の指示）**：T-EMPR を第一候補とする。TSG を前提にした修正はしない。
 - **分量**：どちらも初回 10 ページまで。現在は 6 ページなので、Experiment B・C と関連研究を加える余地がある。
 
 ## 4. 査読者が指摘しそうな新規性の弱点と、その解消策
@@ -104,11 +104,27 @@
 | N8 | 投稿先の範囲 | TSG の範囲外の項目 | §3 の枠組みの選択 | 不要 |
 | N9 | 上限が緩和値で、主張の根拠が弱い | — | 命題 3 と、U_𝓡・U_𝓕 の区別 | **Experiment B**（必須） |
 
-## 5. 参考文献の不備（原稿の現在の文献リスト）
+## 5. 参考文献の確認（訂正版、2026-11-05）
 
-| 文献 | 問題 | 対応 |
+**訂正**：
+- 前版では、hutchinson2024 を「見つからない。削除候補」としていた。**これは誤りだった。**
+- この論文は実在する。Crossref の出版社記録（IEEE）で、次のとおり確認した。
+  - S. Hutchinson, B. Turan, M. Alizadeh, "Safe Pricing Mechanisms for Distributed Resource Allocation With Bandit Feedback," *IEEE Trans. Control Netw. Syst.*, vol. 11, no. 4, pp. 2010–2021, 2024, doi:10.1109/TCNS.2024.3372143。
+- 文献リストから削除しない。原稿の書誌情報は、上の記録と一致している。
+
+**原稿の文献リストの確認**（Crossref API、2026-11-05）：
+
+| キー | 確認した記録 | 原稿との差 |
 |---|---|---|
-| hutchinson2024（Hutchinson, Turan, Alizadeh, TCNS 2024） | この 3 名による TCNS の論文が見つからなかった | **IEEE Xplore で確認し、確認できなければ削除する** |
-| alahmed2025 | 巻・ページは DBLP で確認した。DOI は未取得 | IEEE Xplore で DOI を確認する |
-| satchidanandan2024、tsaousoglou2020 | DBLP で確認した。DOI は未取得 | 同上 |
-| aumann1974、myerson1981、zaheer2017、forges1986 | 今回は再確認していない | 投稿前に確認する |
+| hutchinson2024 | 上記 | なし |
+| alahmed2025 | Alahmed, Cavraro, Bernstein, Tong, "A Decentralized Market Mechanism for Energy Communities Under Operating Envelopes," IEEE TCNS 12(1):313–324, 2025, doi:10.1109/TCNS.2024.3466651 | なし |
+| satchidanandan2024 | Satchidanandan, Dahleh, IEEE TCNS 11(1):295–306, 2024, doi:10.1109/TCNS.2023.3280861 | なし |
+| tsaousoglou2020 | Tsaousoglou ほか, IEEE TSG 11(4):3119–3130, 2020, doi:10.1109/TSG.2020.2965221 | なし |
+| aumann1974 | J. Math. Econ. 1(1):67–96, 1974, doi:10.1016/0304-4068(74)90037-8 | なし |
+| myerson1981 | Math. Oper. Res. 6(1):58–73, 1981, doi:10.1287/moor.6.1.58 | なし |
+| forges1986 | Econometrica 54(6):1375–, 1986, doi:10.2307/1914304 | なし（Crossref には終わりのページの記載がない） |
+| dutting2024 | J. ACM 71(1):1–53, 2024, doi:10.1145/3630749 | なし |
+| zaheer2017 | NeurIPS 2017 の proceedings で、DOI はない。Crossref と DBLP の自動検索では確認できなかった | **著者が proceedings のページで確認する**（ページ 3391–3401） |
+| muthirayan2020、parag2016、morstyn2018 | 一次記録 [26][34][33]（出版社または Crossref で確認済み） | なし |
+
+**新しく引用する文献**：一次記録の表の書誌情報を使う。DOI が未取得のもの（一次記録 §2）は、投稿前に IEEE Xplore または出版社のページで確認する。
