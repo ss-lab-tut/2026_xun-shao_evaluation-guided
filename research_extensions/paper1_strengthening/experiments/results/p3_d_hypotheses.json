@@ -1,0 +1,15 @@
+{
+ "fixed": "2026-11-06, after the development runs (p3_compare_{val,d70,e2,e3kN}, p3_plateau) and before any evaluation of D",
+ "rules": "Method 1 and Method 2 exactly as in src/design.py at this commit (rules unchanged since phase3_protocol.md; only the LP tolerance LP_TOL = 1e-7 was changed, a numerical fix). Pbar = pbar_tol.",
+ "hypotheses": {
+  "H1": "M1 and M2 meet pbar_tol (exact p* <= pbar + 1e-9) with an exactly-k construction in 8/8 D environments",
+  "H2": "M1 and M2 are not worse than the hand design (W >= W_hand - 1e-9 W_hand) in 8/8",
+  "H3": "At the balanced split t_b both groups bind (closed_form, closed_form) if and only if the both-bind region of W(t) is non-empty (8/8 consistent)",
+  "H4": "In every D environment with a non-empty both-bind region: (a) the relaxed optimum on the t grid lies in that region, (b) the variation of W over the region is <= 4e-5 W_hand (twice the development maximum 1.86e-5), (c) M2 captures >= 0.99 of the solve_F gain (capture computed only when W_F - W_hand >= 0.001 W_hand)",
+  "H5": "In every D environment with a non-empty both-bind region, M1 captures >= 0.99 if and only if the hand split t_h lies in the region",
+  "H6": "The saved Deep Sets violates pbar_tol in every D environment where it can be evaluated",
+  "H7": "The M2 rule CPU time is below 1% of the solve_F CPU time in 8/8"
+ },
+ "descriptive_only": ["M2 capture where the both-bind region is empty", "M1 capture at k/N < 0.5", "repairs (F3) and their lambda"],
+ "success": "each hypothesis is reported as held / failed with the environments that fail; no rule or threshold is changed after evaluation"
+}
