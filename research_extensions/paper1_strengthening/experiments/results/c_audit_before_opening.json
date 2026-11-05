@@ -1,0 +1,99 @@
+{
+ "scanned_env_records": 628,
+ "tolerance": 0.001,
+ "exact_C_matches": [],
+ "near_C_matches_any_size": [],
+ "records_with_a_C_PZ": 0,
+ "c_outputs_present": [
+  "c_audit_before_opening.json",
+  "c_structural_rules.json"
+ ],
+ "c_outputs_in_git_history": "",
+ "separation": [
+  {
+   "env": "C1",
+   "d_delta_from_E2_levels": 0.03,
+   "d_delta_y_from_E2_levels": 0.015,
+   "pz_dist_from_def_and_test": [
+    0.09999999999999998,
+    0.1
+   ]
+  },
+  {
+   "env": "C2",
+   "d_delta_from_E2_levels": 0.03,
+   "d_delta_y_from_E2_levels": 0.02500000000000001,
+   "pz_dist_from_def_and_test": [
+    0.09999999999999998,
+    0.1
+   ]
+  },
+  {
+   "env": "C3",
+   "d_delta_from_E2_levels": 0.03,
+   "d_delta_y_from_E2_levels": 0.015,
+   "pz_dist_from_def_and_test": [
+    0.10000000000000009,
+    0.10000000000000003
+   ]
+  },
+  {
+   "env": "C4",
+   "d_delta_from_E2_levels": 0.03,
+   "d_delta_y_from_E2_levels": 0.02500000000000001,
+   "pz_dist_from_def_and_test": [
+    0.10000000000000009,
+    0.10000000000000003
+   ]
+  },
+  {
+   "env": "C5",
+   "d_delta_from_E2_levels": 0.01999999999999999,
+   "d_delta_y_from_E2_levels": 0.015,
+   "pz_dist_from_def_and_test": [
+    0.09999999999999998,
+    0.1
+   ]
+  },
+  {
+   "env": "C6",
+   "d_delta_from_E2_levels": 0.01999999999999999,
+   "d_delta_y_from_E2_levels": 0.02500000000000001,
+   "pz_dist_from_def_and_test": [
+    0.10000000000000009,
+    0.10000000000000003
+   ]
+  },
+  {
+   "env": "C7",
+   "d_delta_from_E2_levels": 0.03,
+   "d_delta_y_from_E2_levels": 0.02500000000000001,
+   "pz_dist_from_def_and_test": [
+    0.09999999999999998,
+    0.1
+   ]
+  },
+  {
+   "env": "C8",
+   "d_delta_from_E2_levels": 0.01999999999999999,
+   "d_delta_y_from_E2_levels": 0.015,
+   "pz_dist_from_def_and_test": [
+    0.10000000000000009,
+    0.10000000000000003
+   ]
+  }
+ ],
+ "sha256": {
+  "experiments/confirm_c.py": "0ff15304abecda53947974f6d22755a1ed5ad9f7c24aba7cdb7132a3d22ab4fd",
+  "experiments/confirm_c_structural.py": "b47d1be2dda8405da3354a5788c03a5f3d8d6d5381feaf95d99984a663940021",
+  "experiments/experiment_protocol.md": "baf45310a39bb2051053b124afcff836924cb0ee9bd4f22b9c94edff565e273c",
+  "src/common.py": "30e07cc42058d0d5ee304b192e9c05f57d56a0bf63084047cf60be7973789520",
+  "src/enf.py": "5010556b28f305b8510851e89c34cb371c9501832f48efaf19af00b538547b51",
+  "src/opt.py": "44a82a1f94af5f200123d06a7752822f00babceacfb44b87fb54e3f1e5088c31",
+  "journal_revision/src/jr_core.py": "5f1ed74e30cbb99fd706bc8a2a338351a27c822cf644c98d2f612f72b7a2e307",
+  "journal_revision/vendor_release/artifacts/frozen_hand_design.json": "5087856b86cef15c87a0d8a59dfcf92af50737e790ff626cf755eccbb3368d5d"
+ },
+ "git_head": "dec43780cbba9891e67273e566840e4800fb7b9b",
+ "git_branch": "paper1-scientific-strengthening-2026-11",
+ "git_status_porcelain": "M research_extensions/paper1_strengthening/experiments/experiment_protocol.md\n?? research_extensions/paper1_strengthening/experiments/audit_c_before_opening.py\n?? research_extensions/paper1_strengthening/experiments/confirm_c_structural.py\n?? research_extensions/paper1_strengthening/experiments/results/c_audit_before_opening.json\n?? research_extensions/paper1_strengthening/experiments/results/c_structural_rules.json"
+}

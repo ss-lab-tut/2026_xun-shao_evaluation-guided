@@ -82,6 +82,23 @@ $k/N \approx 0.70$ の規模と、E2 の水準と重ならないパラメータ�
 
 各 C 環境について、(i) $G_{\text{cap}}$ の点予測と区間、(ii) $G_{\text{cap}} \ge 3\%$ か否か、(iii) 拘束する群と情報集合、を `c_predictions.json` に書く。判定：(ii) の的中数、(i) の区間の的中数、(iii) の的中数を報告する。外れても規則は変えない。
 
+### 6.4 構造の検証 A〜E（2026-11-06 に追加。C の開封前に固定）
+
+E3・E4 の後に見つかった規則性（`theory/new_results.md` の観察 5・6、系 3）を、同じ 8 環境で確かめる。
+
+- コードは `experiments/confirm_c_structural.py`。三段階で動かす。
+  1. `rules`：E2〜E4 の結果ファイルだけから係数を求めて `results/c_structural_rules.json` に書く。C の環境は評価しない。
+  2. `predict`：C の手設計と UNI だけを評価し、予測を `results/c_structural_predictions.json` に書く。
+  3. `evaluate`：上の二つのファイルがコミットされていなければ停止する。C のフロンティアを計算して採点する。
+- 検証項目、予測の規則、成功の基準は、このスクリプトの docstring に書いたものに固定する。概要は次のとおり。
+  - A（余裕）：E3 の係数による予測。相対誤差 10% 以内で成功。
+  - B（フロンティアの共通性）：$\delta_y$ だけが違う組（C1・C2、C3・C4）で比べる。差が E2 の最大の 2 倍以内なら成功。
+  - C（手設計の位置）：$p^*_{\text{hand}} - p_{\text{eq}} = 0.484\,S + 0.0004$。係数は推定し直さない。誤差 0.002 以内で成功。
+  - D（$G_{\text{cap}}$）：(i) `confirm_c.py` の凍結規則。(ii) 組の相手のフロンティアと C の予測から $G_{\text{cap}}$ を予測し、誤差 0.10 ポイント以内で成功。
+  - E（拘束する誘惑）：手設計、cap での最適、フロンティアの全水準で、拘束する情報集合が $(1, 1, \cdot, \text{HOLD})$ なら成功。
+- C7・C8（$k/N < 0.5$）は規則を作った範囲（$k/N \approx 0.7$）の外なので、外挿として分けて報告する。
+- 評価は一度だけ行う。外れても規則・係数・基準は変えない。C の結果を見て作った式は、事後の式として区別する。
+
 ## 7. E5：推薦方式の比較（同じ情報・同じ exactly-k）
 
 - 比較対象：UNI、手設計、属性のみ（$\pi_{g,0} = \pi_{g,1}$、$\bar p$ の下で最適化）、y のみ（$\pi_{L,y} = \pi_{H,y}$、同）、属性 + y（クラス全体、= 執行制約つきの構成）、保存済みの診断つき Deep Sets（seed 10。再学習しない）。
@@ -107,3 +124,4 @@ E2〜E6 で 19 CPU 時間以内（指示の 24 CPU 時間に余裕を残す）�
 - 2026-11-05（E3 の後）：E4 に次の検査を加えた。いずれも乱数の環境か、検証用・D70・E2・E3 の環境だけを使い、確認集合 C と test の新しい値は使わない。`e4c_three_temptations.py`（命題 4 と系 3、種 20261106）、`e4d_shadow_price_and_counterexamples.py`（種 20261107）、`e4e_welfare_identity_and_fixed_split.py`（補題 2 と系 4。種 20261108）、`e4f_counterexample_records.py`、`e4g_optimum_classes.py`、`e4h_realizability_at_cap.py`。`e4_theory_checks.py` の凹性の違反は、$t$ の格子の粗さによる見かけのものだったので、連続的に $t$ を最適化する `opt.solve_R_fine` を加えて調べ直した。
 - 2026-11-05（E3 の後）：§6.2 の「予測を固定してから評価する」を、二段階にした。予測の規則（`confirm_c.py` の docstring）は E2〜E4 の結果から決め、C の値を見ずにコミットする。予測の計算には C の手設計の評価（最適化はしない）が要るので、`confirm_c.py predict` で予測を `results/c_predictions.json` に書いてコミットし、その後に `confirm_c.py evaluate` で評価する。C はまだ開封していない。
 - 2026-11-05：`common.metrics` が許容値の数値を同じキー `cap` の結果で上書きしていた不具合を直した（以後は `cap.pbar` に保存）。E2・E3 の保存結果の許容値は、`cap_of(hand.p)` で再計算できる（計算自体は正しい値で行われていた）。
+- 2026-11-06（C の開封前）：§6.4 を加えた。`confirm_c_structural.py` と開封前の監査 `audit_c_before_opening.py` を加えた。§6.2 の「C は `confirm_c.py` 以外のコードで評価しない」を、「`confirm_c.py` と `confirm_c_structural.py` 以外」に広げる。A〜E の規則と基準は、C の値を見ずに、E2〜E4 の結果だけから決めた。ただし、A〜E は E2 の後（観察 5 を見た後）に決めたもので、§6.3 の規則（E2 の前に環境だけを固定）より後に固定したことを明記する。
