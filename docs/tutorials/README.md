@@ -51,7 +51,7 @@ release/.venv/bin/python docs/tutorials/examples/ex0_two_homes.py
 教材の数値は、次のどちらかから取っています。
 
 - `main` ブランチにある凍結済みの結果（`results/`、`results/logs/`）と、`release/` のコードで計算した値。例題で再現できます。**例題 7 本は、GitHub から取得したこのリポジトリだけで動きます**（未 push のコードには依存しません）。
-- 2026 年 11 月の投稿候補原稿と、その監査・追加実験（Experiment A・B・C）の結果。ブランチ `journal-strengthening-2026-11`（コミット 900d756）の `journal_revision/` にあり、投稿前のためまだ GitHub には push していません。数値の出典の一覧は `journal_revision/reports/manuscript_number_trace.md` にあります。読むには指導教員にブランチの共有を頼み、共有後に `git fetch origin journal-strengthening-2026-11` で取得します。
+- 2026 年 11 月の投稿候補原稿と、その監査・追加実験（Experiment A・B・C）の結果。ブランチ `journal-strengthening-2026-11`（コミット 900d756）の `journal_revision/` にあり、投稿前のためまだ GitHub には push していません。数値の出典の一覧は `journal_revision/reports/manuscript_number_trace.md` にあります。研究コードを利用する場合は、指導教員にアクセス方法を確認してください。
 
 ## 作り方（Word と PDF）
 

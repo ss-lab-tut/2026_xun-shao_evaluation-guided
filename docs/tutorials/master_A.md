@@ -675,12 +675,7 @@ $\pi$ の成分がちょうど 0 や 1 になると、ある情報集合が起�
 実現可能性 LP、系統丸めによる構成、分枝限定法の上界、Experiment A・B・C のコードは、ブランチ `journal-strengthening-2026-11` の `journal_revision/` にあります（`src/jr_core.py`、`src/jr_bounds.py`、`experiments/`）。このブランチは投稿前の原稿を含むため、まだ GitHub に push していません。
 
 - **例題 7 本は、このブランチがなくても動きます。** GitHub にある `release/` と `results/` だけを使います。
-- このコードを読みたいときは、指導教員にブランチの共有を頼んでください。共有されたら、次のコマンドで取得できます。
-
-```bash
-git fetch origin journal-strengthening-2026-11
-git switch journal-strengthening-2026-11
-```
+- 研究コードを利用する場合は、指導教員にアクセス方法を確認してください。
 
 LP の考え方は、[例題 3](examples/ex3_realizability_n2.py) の小さな例で確かめられます。
 
