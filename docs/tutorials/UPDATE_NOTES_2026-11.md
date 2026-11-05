@@ -9,14 +9,14 @@
 - 各章を「具体例 → なぜ問題か → 考え方 → 数式 → 結果 → 分かったこと」の順に並べ、章末に「この章で分かったこと」を置きました。
 - 例題 7 本（[examples/](examples/)）と図 2 枚（[figures/](figures/)）を加えました。どれも `main` ブランチの `release/` と保存済みのモデル・結果だけで動きます。
 - リンクの検査（[check_links.py](check_links.py)）と、GitHub の描画 API による数式の検査を行いました（数式はすべて数式として描画され、意図しない強調はありません）。
-- 旧版の Word 教材は [`tutorial/archive/`](../../tutorial/archive/) に移しました。
+- 旧版の Word 教材（修士A 編・修士B 編・共通編）は [`tutorial/archive/`](../../tutorial/archive/) に移しました。
 
 ## 2. 旧教材から変えた重要事項
 
 | 旧版の記述 | 新版 | 理由 |
 |---|---|---|
 | 論文を 2 本（論文①：修士A、論文②：修士B）に分ける | 共著論文 1 本（Paper 1）、修士論文 2 本 | 研究の現状 |
-| $U$・$U_c$ は「クラスの厳密な上限」「認証付き上限」 | 緩和問題の最大。実現できないことがある。改善は実現可能な機構の達成値と数値上界の区間で語る | 実現可能性（Proposition 2）と Experiment B |
+| $U$ ・ $U_c$ は「クラスの厳密な上限」「認証付き上限」 | 緩和問題の最大。実現できないことがある。改善は実現可能な機構の達成値と数値上界の区間で語る | 実現可能性（Proposition 2）と Experiment B |
 | 「命題 2（4 次元縮約）」 | 原稿の Proposition 1。前提 A1〜A5 を明記 | 投稿候補原稿の番号 |
 | なし | 実現可能性（Proposition 2、N = 2 の反例、LP、系統丸め）、補題 M（Lemma 1）、系 1 | 2026-11 の監査で追加 |
 | 遵守価値の例 0.6460 → 0.5732 | 0.6460 → 0.5517（どちらも実現可能な方式） | 0.5732 は実現できない点の値 |
@@ -25,7 +25,7 @@
 | Border 型の条件 | 必要条件だけを主張。十分性は未証明 | 同上 |
 | 厳密評価の必要性は主張だけ | Experiment A の結果（素朴な MC と比べた条件と範囲）で説明。MC 全般は否定しない | Experiment A |
 | 修士B の課題：異質環境の設計（H1） | すでに共著論文で実施済み。結果（属性は効かず、y が効く）を教材の中心に | 研究の現状 |
-| test の 0/8 | 「方式が存在しない」ではなく「厚生だけの学習が選ばなかった」。$k/N \approx 0.70$ の 4 環境で実現可能な $U_c$ を確認 | 事後の LP 監査 |
+| test の 0/8 | 「方式が存在しない」ではなく「厚生だけの学習が選ばなかった」。 $k/N \approx 0.70$ の 4 環境で実現可能な $U_c$ を確認 | 事後の LP 監査 |
 | D70 の記述なし | 事後の開発環境（未見の test ではない）と明記。事前の予想（HB2）は 0/8 で外れた | Experiment B |
 | Paper 2（M_NB）の言及なし／課題化の恐れ | 現時点で成功しておらず、M_NB の開発は終了。修士の課題には含めない | 研究の現状 |
 
@@ -42,7 +42,7 @@
 | N = 2 の反例：t* = 0.25 | 例題内の LP（scipy） | ex3 |
 | FIX・IND・UNI・ROT（N = 8, k = 5） | `results/results_step3a_four_arm.json` | ex4 |
 | Deep Sets：diagnosis 8.2999 / 1.3772、generic 7.6664 / 1.2228 | `release/artifacts/model_*_seed10.pt` | ex5 |
-| test の判定、$U_c$ の改善 +3.13〜+3.46% | `results/results_step5.json`、`results/logs/step5_out.txt` | ex6 |
+| test の判定、 $U_c$ の改善 +3.13〜+3.46% | `results/results_step5.json`、`results/logs/step5_out.txt` | ex6 |
 | 手設計（β* = 1.0、0.55）、+0.009%、99.9986%、−8%、6/8、99.49%、94.86% など | 凍結原稿 `manuscript/main.tex` §V・§VI と `results/` | — |
 
 ### 投稿候補原稿のブランチにあるもの（未 push）
@@ -60,8 +60,19 @@
 | 遵守価値 0.6460・0.5517 | `results/p0_2b_p0_5.json` |
 | y のみの線で、v < 0.304 が実現できないこと（教材の図） | `src/jr_core.py` の LP で確認（2026-11-05） |
 | validation・test の $U$ の点が実現できない（8/8・8/8） | `paper2_self_enforcing_ce/audit/phase05/out/p1_realizability.json` |
-| Experiment B の格子の $U$ の点（14/16 が実現できない） | `results/exp_b_merged.json` を `src/jr_core.py` の LP で確認（2026-11-05） |
+| Experiment B の格子の最大点（14/16 が実現できない） | `results/audit_relaxed_grid_realizability.json`（`experiments/audit_relaxed_grid_realizability.py`） |
 
-## 4. 教材作成中に見つかった、既存の報告書との差
+## 4. 「16/16」と「14/16」について
 
-- `journal_revision/reports/residual_risks_and_open_problems.md` O5 は「数値では 16/16 環境で（緩和の最適点が）実現できなかった」としていますが、Experiment B の格子の最大点を LP で調べると 14/16 でした。$N = 30$ の 2 環境では格子が粗く、格子上の最大点がたまたま実現可能な範囲に入っていました（真の緩和上界はそれより大きい）。教材では 14/16 と書きました。投稿候補原稿の本文にはこの数を書いていないので、原稿の修正は要りません。
+緩和問題の格子最大点が実現できない環境の数は、対象によって違います。教材では両方を区別して書きました（修士A 9.2 節）。
+
+| 対象 | 環境 | 実現できない点 |
+|---|---|---|
+| 凍結原稿の $U$ の点 | validation 8、test 8 | 16/16 |
+| Experiment B の格子の最大点 | validation 8、D70 8 | 14/16（ $N = 30$ の 2 点は格子が粗く、たまたま実現可能） |
+
+既存の監査報告書の「16/16」は前者についての記述で、正しいものです（2026-11-05 に LP で再検証）。最初の教材作成時に、これを後者と取り違えて「誤り」と報告しましたが、その報告のほうが誤りでした。範囲を明記した記録と LP による検証は、投稿候補原稿のブランチ `journal-strengthening-2026-11` の `journal_revision/reports/note_2026-11-05_relaxed_maximizer_counts.md` と `journal_revision/results/audit_relaxed_grid_realizability.json`（検証スクリプト `experiments/audit_relaxed_grid_realizability.py`）にあります。元の報告書と投稿候補原稿は変更していません。
+
+## 5. 旧版の扱い
+
+修士A 編・修士B 編・共通編の旧 Word 教材は、すべて [`tutorial/archive/`](../../tutorial/archive/) に移しました。共通編にも、 $U$ ・ $U_c$ を厳密な上限とする説明や 0.6460 → 0.5732 の比較など、新しい教材と食い違う説明があるため、参照しないでください。必要な基礎は修士A・B の教材に含めてあります。

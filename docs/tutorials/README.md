@@ -50,8 +50,8 @@ release/.venv/bin/python docs/tutorials/examples/ex0_two_homes.py
 
 教材の数値は、次のどちらかから取っています。
 
-- `main` ブランチにある凍結済みの結果（`results/`、`results/logs/`）と、`release/` のコードで計算した値。例題で再現できます。
-- 2026 年 11 月の投稿候補原稿と、その監査・追加実験（Experiment A・B・C）の結果。ブランチ `journal-strengthening-2026-11`（コミット 900d756）の `journal_revision/` にあり、投稿前のためまだ GitHub には push していません。数値の出典の一覧は `journal_revision/reports/manuscript_number_trace.md` にあります。
+- `main` ブランチにある凍結済みの結果（`results/`、`results/logs/`）と、`release/` のコードで計算した値。例題で再現できます。**例題 7 本は、GitHub から取得したこのリポジトリだけで動きます**（未 push のコードには依存しません）。
+- 2026 年 11 月の投稿候補原稿と、その監査・追加実験（Experiment A・B・C）の結果。ブランチ `journal-strengthening-2026-11`（コミット 900d756）の `journal_revision/` にあり、投稿前のためまだ GitHub には push していません。数値の出典の一覧は `journal_revision/reports/manuscript_number_trace.md` にあります。読むには指導教員にブランチの共有を頼み、共有後に `git fetch origin journal-strengthening-2026-11` で取得します。
 
 ## 作り方（Word と PDF）
 
@@ -63,4 +63,4 @@ python docs/tutorials/build_docs.py     # pandoc（3.x）と LibreOffice が必�
 
 ## 旧版
 
-2026 年 7 月版（2026 年 11 月の注記つき）の Word 教材は [`../../tutorial/archive/`](../../tutorial/archive/) に保存してあります。旧版には、今は成り立たない説明（2 本の論文の計画、 $U$ ・ $U_c$ を厳密な上限とする説明など）が含まれるので、研究の参照には使わないでください。共通編（`tutorial/tutorial_overview.docx`）は今回の更新の対象外で、2026 年 7 月版のままです。
+2026 年 7 月版（2026 年 11 月の注記つき）の Word 教材は、修士A 編・修士B 編・共通編のすべてを [`../../tutorial/archive/`](../../tutorial/archive/) に移しました。旧版には、今は成り立たない説明（2 本の論文の計画、 $U$ ・ $U_c$ を厳密な上限とする説明、0.6460 → 0.5732 の比較、first-best を上界とする説明など）が含まれるので、**研究の参照には使わないでください**。共通編にあった基礎（モデル、 $W$ と $p^{\ast}$ 、FIX・IND・UNI・ROT）は、修士A・B の教材のそれぞれに含めてあります。

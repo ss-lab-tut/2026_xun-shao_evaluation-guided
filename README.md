@@ -53,7 +53,7 @@ reported in `manuscript/main.pdf` §VI — the null is the result, not a failure
 | `protocol/` | preregistration and audit trail: the frozen specification, the execution protocol with its pre-unsealing predictions, and the dated change log |
 | `provenance/` | the current-state hash manifest for this paper |
 | `vendor/` | the original supplied asset tarball, its README, and `unused_assets/` — provided code this study did not use |
-| `tutorial/` | supplied background documents |
+| `tutorial/archive/` | the 2026-07 Word tutorials (A, B and overview), kept for reference only and superseded by `docs/tutorials/` |
 
 ## Reproduction
 
