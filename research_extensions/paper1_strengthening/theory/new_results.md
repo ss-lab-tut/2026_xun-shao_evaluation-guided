@@ -30,8 +30,8 @@
 | 観察 2 | 許容値を緩めると、y の優先の不足 $a_{\max} - a$ は減る（増えた例 0） | 同上の `deficit_increases` |
 | 観察 3 | $U_{\mathcal R}(\bar p)$ は $\bar p$ について凹 | 反例なし（当初の違反は格子の粗さによる見かけのもの。`counterexamples.md` §1） |
 | 観察 4 | 許容値が手設計の水準のとき、多くの環境で $U_{\mathcal R} = U_{\mathcal F}$（緩和の最適点が実現可能）。例外は、保持率が頭打ちに近い（許容値がほとんど効かない）環境と $k/N$ の小さい環境で、差は手設計の厚生の 0.05% 以下。制約なしでは、ほとんどの環境で $U_{\mathcal F} < U_{\mathcal R}$ | E2 の 40 環境すべてで一致（差 6e-9 以下）。E2・E3 の 202 環境のうち 42 環境で差が 1e-6 を超え、その 42 環境すべてで緩和の最適点は LP で実現可能でなかった（LP の距離 1e-4〜1e-2。探索の不足ではない。`e4h_realizability_at_cap.json`） |
-| 観察 5 | $k/N \approx 0.7$ では、規格化したフロンティア $U_{\mathcal F}(\bar p)/U_{\mathcal F}(\infty)$ と $W_{\text{hand}}/U_{\mathcal F}(\infty)$ は $(\Delta, \delta_y)$ にほとんどよらない（差は最大 0.18%・0.056%）。手設計と同じ厚生に最適な機構が達する許容値 $p_{\text{eq}}$ は一定で、$p^*_{\text{hand}} - p_{\text{eq}} = 0.484\,(p_L - p_H) + 0.0004$（$R^2 = 0.99999$）。事後に見つけた規則性で、確認集合では未確認 | e2 の 40 環境 × 25 水準（`analysis_e4_frontier_shift.json`、`reports/frontier_structure.md` §4） |
-| 観察 6 | 原稿の範囲（val・d70・e2 の 56 環境 × 25 水準）では、拘束する情報集合は常に $h_1$ で、実現可能性が効くのはフロンティアの上端の近くだけ（差は最大 0.34%） | `analysis_e4_frontier.json`、`reports/frontier_structure.md` §1・§2 |
+| 観察 5 | $k/N \approx 0.7$ では、規格化したフロンティア $U_{\mathcal F}(\bar p)/U_{\mathcal F}(\infty)$ と $W_{\text{hand}}/U_{\mathcal F}(\infty)$ は $(\Delta, \delta_y)$ にほとんどよらない（差は最大 0.18%・0.056%）。手設計と同じ厚生に最適な機構が達する許容値 $p_{\text{eq}}$ は一定で、$p^*_{\text{hand}} - p_{\text{eq}} = 0.484\,(p_L - p_H) + 0.0004$（$R^2 = 0.99999$）。事後に見つけた規則性。**確認集合 C（2026-11-06）**：$k/N \approx 0.7$ の 6 環境で、係数を推定し直さずに 6/6 成功（誤差 0.0014 以内）、フロンティアの共通性 2/2 成功。$k/N \approx 0.3$ の 2 環境では失敗（係数 0.39・0.45）。Δ・δ_y から余裕を予測する規則は、手設計が GRP の枝を選んだ環境で失敗（`reports/confirm_c_results.md`） | e2 の 40 環境 × 25 水準（`analysis_e4_frontier_shift.json`、`reports/frontier_structure.md` §4） |
+| 観察 6 | 原稿の範囲（val・d70・e2 の 56 環境 × 25 水準。C の 8 環境でも例外 0）では、拘束する情報集合は常に $h_1$ で、実現可能性が効くのはフロンティアの上端の近くだけ（差は最大 0.34%） | `analysis_e4_frontier.json`、`reports/frontier_structure.md` §1・§2 |
 
 ## 反例
 

@@ -1,0 +1,2 @@
+{'hit_interval': 8, 'hit_3pct': 7, 'hit_hand_binding': 8, 'hit_opt_binding': 8}
+$PY experiments/confirm_c.py evaluate  116.83s user 5.90s system 99% cpu 2:03.22 total
