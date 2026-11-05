@@ -1,0 +1,391 @@
+{
+ "frozen_U": {
+  "n": 16,
+  "n_unrealizable": 16,
+  "agrees_with_phase05": true,
+  "rows": [
+   {
+    "label": "val N=10 k=4 d=0.03 pi_u",
+    "kind": "val_U",
+    "lp_distance": 0.04745698242202809,
+    "realizable": false,
+    "phase05_realisable": false,
+    "phase05_dist": 0.04745698242202809
+   },
+   {
+    "label": "val N=10 k=4 d=0.05 pi_u",
+    "kind": "val_U",
+    "lp_distance": 0.04744656575536144,
+    "realizable": false,
+    "phase05_realisable": false,
+    "phase05_dist": 0.04744656575536144
+   },
+   {
+    "label": "val N=10 k=6 d=0.03 pi_u",
+    "kind": "val_U",
+    "lp_distance": 0.047519482422027956,
+    "realizable": false,
+    "phase05_realisable": false,
+    "phase05_dist": 0.047519482422027956
+   },
+   {
+    "label": "val N=10 k=6 d=0.05 pi_u",
+    "kind": "val_U",
+    "lp_distance": 0.047519482422027956,
+    "realizable": false,
+    "phase05_realisable": false,
+    "phase05_dist": 0.047519482422027956
+   },
+   {
+    "label": "val N=14 k=5 d=0.03 pi_u",
+    "kind": "val_U",
+    "lp_distance": 0.01788712110015071,
+    "realizable": false,
+    "phase05_realisable": false,
+    "phase05_dist": 0.01788712110015071
+   },
+   {
+    "label": "val N=14 k=5 d=0.05 pi_u",
+    "kind": "val_U",
+    "lp_distance": 0.017897537766817333,
+    "realizable": false,
+    "phase05_realisable": false,
+    "phase05_dist": 0.017897537766817333
+   },
+   {
+    "label": "val N=14 k=9 d=0.03 pi_u",
+    "kind": "val_U",
+    "lp_distance": 0.017912418719197885,
+    "realizable": false,
+    "phase05_realisable": false,
+    "phase05_dist": 0.017912418719197885
+   },
+   {
+    "label": "val N=14 k=9 d=0.05 pi_u",
+    "kind": "val_U",
+    "lp_distance": 0.017912418719197885,
+    "realizable": false,
+    "phase05_realisable": false,
+    "phase05_dist": 0.017912418719197885
+   },
+   {
+    "label": "test N=20 k=6 d=0.08 pi_u",
+    "kind": "test_U",
+    "lp_distance": 0.002213735947010588,
+    "realizable": false,
+    "phase05_realisable": false,
+    "phase05_dist": 0.002213735947010588
+   },
+   {
+    "label": "test N=20 k=6 d=0.1 pi_u",
+    "kind": "test_U",
+    "lp_distance": 0.0007554026136772773,
+    "realizable": false,
+    "phase05_realisable": false,
+    "phase05_dist": 0.0007554026136772773
+   },
+   {
+    "label": "test N=20 k=14 d=0.08 pi_u",
+    "kind": "test_U",
+    "lp_distance": 0.0026304026136777458,
+    "realizable": false,
+    "phase05_realisable": false,
+    "phase05_dist": 0.0026304026136777458
+   },
+   {
+    "label": "test N=20 k=14 d=0.1 pi_u",
+    "kind": "test_U",
+    "lp_distance": 0.0026304026136777458,
+    "realizable": false,
+    "phase05_realisable": false,
+    "phase05_dist": 0.0026304026136777458
+   },
+   {
+    "label": "test N=24 k=7 d=0.08 pi_u",
+    "kind": "test_U",
+    "lp_distance": 0.00015730801348463647,
+    "realizable": false,
+    "phase05_realisable": false,
+    "phase05_dist": 0.00015730801348463647
+   },
+   {
+    "label": "test N=24 k=7 d=0.1 pi_u",
+    "kind": "test_U",
+    "lp_distance": 0.0005739746801512848,
+    "realizable": false,
+    "phase05_realisable": false,
+    "phase05_dist": 0.0005739746801512848
+   },
+   {
+    "label": "test N=24 k=17 d=0.08 pi_u",
+    "kind": "test_U",
+    "lp_distance": 0.0011989746801510288,
+    "realizable": false,
+    "phase05_realisable": false,
+    "phase05_dist": 0.0011989746801510288
+   },
+   {
+    "label": "test N=24 k=17 d=0.1 pi_u",
+    "kind": "test_U",
+    "lp_distance": 0.0011989746801510288,
+    "realizable": false,
+    "phase05_realisable": false,
+    "phase05_dist": 0.0011989746801510288
+   }
+  ]
+ },
+ "expB_grid": {
+  "n": 16,
+  "n_unrealizable": 14
+ },
+ "n": 16,
+ "n_unrealizable": 14,
+ "realizable_envs": [
+  "N=30 k=21 d=0.03",
+  "N=30 k=21 d=0.05"
+ ],
+ "cpu_seconds": 0.573431,
+ "date": "2026-11-05 17:28:10",
+ "rows": [
+  {
+   "env": "N=10 k=4 d=0.03",
+   "kN": 0.4,
+   "pi": [
+    0.9052631578947369,
+    0.0,
+    0.7047619047619047,
+    0.0
+   ],
+   "lp_distance": 0.04751948242202809,
+   "realizable": false,
+   "U_R_grid": 5.586657641992014,
+   "achieved_realizable": 5.576819718152164,
+   "bnb_R_ub": 5.58676952250905
+  },
+  {
+   "env": "N=10 k=4 d=0.05",
+   "kN": 0.4,
+   "pi": [
+    0.9263157894736844,
+    0.0,
+    0.6857142857142856,
+    0.0
+   ],
+   "lp_distance": 0.04751948242202811,
+   "realizable": false,
+   "U_R_grid": 5.588135286269345,
+   "achieved_realizable": 5.5788253021144305,
+   "bnb_R_ub": 5.588247322046577
+  },
+  {
+   "env": "N=10 k=6 d=0.03",
+   "kN": 0.6,
+   "pi": [
+    0.9986842105263158,
+    0.2583333333333333,
+    0.999404761904762,
+    0.1375
+   ],
+   "lp_distance": 0.046581982422028045,
+   "realizable": false,
+   "U_R_grid": 5.937795085689492,
+   "achieved_realizable": 5.918229261503133,
+   "bnb_R_ub": 5.938241096236835
+  },
+  {
+   "env": "N=10 k=6 d=0.05",
+   "kN": 0.6,
+   "pi": [
+    0.9986842105263158,
+    0.2583333333333333,
+    0.999404761904762,
+    0.1375
+   ],
+   "lp_distance": 0.046581982422028045,
+   "realizable": false,
+   "U_R_grid": 5.938029309395993,
+   "achieved_realizable": 5.918855470759221,
+   "bnb_R_ub": 5.938448888747079
+  },
+  {
+   "env": "N=14 k=5 d=0.03",
+   "kN": 0.35714285714285715,
+   "pi": [
+    0.8082706766917294,
+    0.0,
+    0.629251700680272,
+    0.0
+   ],
+   "lp_distance": 0.017912418719198336,
+   "realizable": false,
+   "U_R_grid": 7.626276477613549,
+   "achieved_realizable": 7.6219099832458355,
+   "bnb_R_ub": 7.6264341700928835
+  },
+  {
+   "env": "N=14 k=5 d=0.05",
+   "kN": 0.35714285714285715,
+   "pi": [
+    0.8333333333333334,
+    0.0,
+    0.6065759637188209,
+    0.0
+   ],
+   "lp_distance": 0.017912418719198336,
+   "realizable": false,
+   "U_R_grid": 7.628299815631625,
+   "achieved_realizable": 7.624167723479546,
+   "bnb_R_ub": 7.628453752504866
+  },
+  {
+   "env": "N=14 k=9 d=0.03",
+   "kN": 0.6428571428571429,
+   "pi": [
+    0.9987781954887219,
+    0.3208333333333333,
+    0.9982993197278912,
+    0.25
+   ],
+   "lp_distance": 0.016439204433483675,
+   "realizable": false,
+   "U_R_grid": 8.314763006141911,
+   "achieved_realizable": 8.303825752989557,
+   "bnb_R_ub": 8.31593400128028
+  },
+  {
+   "env": "N=14 k=9 d=0.05",
+   "kN": 0.6428571428571429,
+   "pi": [
+    0.9987781954887219,
+    0.3208333333333333,
+    0.9982993197278912,
+    0.25
+   ],
+   "lp_distance": 0.016439204433483675,
+   "realizable": false,
+   "U_R_grid": 8.314971296898747,
+   "achieved_realizable": 8.304339106855798,
+   "bnb_R_ub": 8.316196398287452
+  },
+  {
+   "env": "N=10 k=7 d=0.03",
+   "kN": 0.7,
+   "pi": [
+    0.9986842105263161,
+    0.4583333333333333,
+    0.9994047619047618,
+    0.3375
+   ],
+   "lp_distance": 0.012275439575346705,
+   "realizable": false,
+   "U_R_grid": 5.905587407780993,
+   "achieved_realizable": 5.898931347477622,
+   "bnb_R_ub": 5.9064813121218265
+  },
+  {
+   "env": "N=10 k=7 d=0.05",
+   "kN": 0.7,
+   "pi": [
+    0.9986842105263161,
+    0.4583333333333333,
+    0.9994047619047618,
+    0.3375
+   ],
+   "lp_distance": 0.012275439575346705,
+   "realizable": false,
+   "U_R_grid": 5.905766714723853,
+   "achieved_realizable": 5.89923149253502,
+   "bnb_R_ub": 5.906657684499043
+  },
+  {
+   "env": "N=14 k=10 d=0.03",
+   "kN": 0.7142857142857143,
+   "pi": [
+    0.9988095238095238,
+    0.475,
+    0.9993480725623585,
+    0.37916666666666665
+   ],
+   "lp_distance": 0.004220568759554308,
+   "realizable": false,
+   "U_R_grid": 8.247535138522899,
+   "achieved_realizable": 8.244134161385649,
+   "bnb_R_ub": 8.248420321104303
+  },
+  {
+   "env": "N=14 k=10 d=0.05",
+   "kN": 0.7142857142857143,
+   "pi": [
+    0.9988095238095238,
+    0.475,
+    0.9993480725623585,
+    0.37916666666666665
+   ],
+   "lp_distance": 0.004220568759554308,
+   "realizable": false,
+   "U_R_grid": 8.247773156112794,
+   "achieved_realizable": 8.244473044904982,
+   "bnb_R_ub": 8.248667399602938
+  },
+  {
+   "env": "N=16 k=11 d=0.03",
+   "kN": 0.6875,
+   "pi": [
+    0.9995614035087719,
+    0.425,
+    0.999404761904762,
+    0.3208333333333333
+   ],
+   "lp_distance": 0.005866879544225085,
+   "realizable": false,
+   "U_R_grid": 9.467058845947886,
+   "achieved_realizable": 9.461917150209608,
+   "bnb_R_ub": 9.467671685893105
+  },
+  {
+   "env": "N=16 k=11 d=0.05",
+   "kN": 0.6875,
+   "pi": [
+    0.9995614035087719,
+    0.425,
+    0.999404761904762,
+    0.3208333333333333
+   ],
+   "lp_distance": 0.005866879544225085,
+   "realizable": false,
+   "U_R_grid": 9.467359180350991,
+   "achieved_realizable": 9.462298456199143,
+   "bnb_R_ub": 9.46795523537902
+  },
+  {
+   "env": "N=30 k=21 d=0.03",
+   "kN": 0.7,
+   "pi": [
+    0.9986842105263158,
+    0.4583333333333333,
+    0.999404761904762,
+    0.3375
+   ],
+   "lp_distance": 1.3992803621716387e-10,
+   "realizable": true,
+   "U_R_grid": 17.716762223342975,
+   "achieved_realizable": 17.71806953268706,
+   "bnb_R_ub": 17.719443934506995
+  },
+  {
+   "env": "N=30 k=21 d=0.05",
+   "kN": 0.7,
+   "pi": [
+    0.9986842105263158,
+    0.4583333333333333,
+    0.999404761904762,
+    0.3375
+   ],
+   "lp_distance": 1.3992803621716387e-10,
+   "realizable": true,
+   "U_R_grid": 17.717300144171556,
+   "achieved_realizable": 17.718683431518073,
+   "bnb_R_ub": 17.719973052748564
+  }
+ ]
+}
