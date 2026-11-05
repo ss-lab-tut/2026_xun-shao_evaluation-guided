@@ -12,7 +12,8 @@ import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 FILES = [HERE / "README.md", HERE / "master_A.md", HERE / "master_B.md", HERE / "UPDATE_NOTES_2026-11.md",
-         HERE.parents[1] / "README.md"]
+         HERE.parents[1] / "README.md", HERE.parents[1] / "research/paper1/README.md",
+         HERE.parents[1] / "research/paper1/inputs/README.md"]
 
 
 def github_slug(heading, seen):

@@ -45,22 +45,30 @@
 | test の判定、 $U_c$ の改善 +3.13〜+3.46% | `results/results_step5.json`、`results/logs/step5_out.txt` | ex6 |
 | 手設計（β* = 1.0、0.55）、+0.009%、99.9986%、−8%、6/8、99.49%、94.86% など | 凍結原稿 `manuscript/main.tex` §V・§VI と `results/` | — |
 
+### `research/paper1/`（2026 年 11 月の研究コードと結果）
+
+| 教材の内容 | ファイル（[`research/paper1/`](../../research/paper1/) の下） |
+|---|---|
+| 実現可能性 LP、系統丸め、Border 型の不等式、独立な評価器 | `src/jr_core.py` |
+| 上界（分枝限定法） | `src/jr_bounds.py` |
+| Experiment A の数値 | `results/exp_a.json`（`experiments/exp_a_mc.py`） |
+| Experiment B・C の数値 | `results/exp_b_merged.json`、`results/exp_c.json`（`experiments/exp_b_frontier.py`、`exp_c_ablation.py`） |
+| 境界での $p^{\ast}$ の跳び（0.67〜0.98）、保存点 88 点 | `results/p0_2_boundary.json`、`results/p0_2b_p0_5.json` |
+| 遵守価値 0.6460・0.5517 | `results/p0_2b_p0_5.json` |
+| y のみの線で、v < 0.304 が実現できないこと（教材の図） | `src/jr_core.py` の LP で確認（2026-11-05） |
+| validation・test の $U$ の点が実現できない（8/8・8/8） | `inputs/p1_realizability.json`（`experiments/audit_relaxed_grid_realizability.py` で再検証） |
+| Experiment B の格子の最大点（14/16 が実現できない） | `results/audit_relaxed_grid_realizability.json` |
+
 ### 投稿候補原稿のブランチにあるもの（未 push）
 
-ブランチ `journal-strengthening-2026-11`、コミット 900d756、`journal_revision/` の下：
+ブランチ `journal-strengthening-2026-11` の `journal_revision/` の下にあります。利用する場合は、指導教員にアクセス方法を確認してください。
 
 | 教材の内容 | ファイル |
 |---|---|
 | Proposition 1・2、Lemma 1、Corollary 1、Remark 1 | `submission_candidate/main.tex` §IV、`docs/proposition23_proofs.md` |
 | 数学の監査（上界の保証の範囲、境界の扱い） | `reports/final_mathematical_check.md` |
-| Experiment A の数値 | `reports/exp_a_report.md`、`results/exp_a.json` |
-| Experiment B・C の数値 | `reports/exp_b_c_report.md`、`results/exp_b_merged.json`、`results/exp_c.json` |
+| Experiment A・B・C の報告 | `reports/exp_a_report.md`、`reports/exp_b_c_report.md` |
 | 数値の出典の一覧 | `reports/manuscript_number_trace.md` |
-| 境界での $p^{\ast}$ の跳び（0.67〜0.98）、保存点 88 点 | `results/p0_2_boundary.json`、`results/p0_2b_p0_5.json` |
-| 遵守価値 0.6460・0.5517 | `results/p0_2b_p0_5.json` |
-| y のみの線で、v < 0.304 が実現できないこと（教材の図） | `src/jr_core.py` の LP で確認（2026-11-05） |
-| validation・test の $U$ の点が実現できない（8/8・8/8） | `paper2_self_enforcing_ce/audit/phase05/out/p1_realizability.json` |
-| Experiment B の格子の最大点（14/16 が実現できない） | `results/audit_relaxed_grid_realizability.json`（`experiments/audit_relaxed_grid_realizability.py`） |
 
 ## 4. 「16/16」と「14/16」について
 
@@ -71,7 +79,7 @@
 | 凍結原稿の $U$ の点 | validation 8、test 8 | 16/16 |
 | Experiment B の格子の最大点 | validation 8、D70 8 | 14/16（ $N = 30$ の 2 点は格子が粗く、たまたま実現可能） |
 
-既存の監査報告書の「16/16」は前者についての記述で、正しいものです（2026-11-05 に LP で再検証）。最初の教材作成時に、これを後者と取り違えて「誤り」と報告しましたが、その報告のほうが誤りでした。範囲を明記した記録と LP による検証は、投稿候補原稿のブランチ `journal-strengthening-2026-11` の `journal_revision/reports/note_2026-11-05_relaxed_maximizer_counts.md` と `journal_revision/results/audit_relaxed_grid_realizability.json`（検証スクリプト `experiments/audit_relaxed_grid_realizability.py`）にあります。元の報告書と投稿候補原稿は変更していません。
+既存の監査報告書の「16/16」は前者についての記述で、正しいものです（2026-11-05 に LP で再検証）。最初の教材作成時に、これを後者と取り違えて「誤り」と報告しましたが、その報告のほうが誤りでした。LP による検証は [`research/paper1/experiments/audit_relaxed_grid_realizability.py`](../../research/paper1/experiments/audit_relaxed_grid_realizability.py) と、その結果 `research/paper1/results/audit_relaxed_grid_realizability.json` です。範囲を明記した記録は、投稿候補原稿のブランチの `journal_revision/reports/note_2026-11-05_relaxed_maximizer_counts.md` にあります。元の報告書と投稿候補原稿は変更していません。
 
 ## 5. 旧版の扱い
 

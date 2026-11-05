@@ -672,10 +672,12 @@ $\pi$ の成分がちょうど 0 や 1 になると、ある情報集合が起�
 
 ### 10.5 実現可能性 LP と上界のコード
 
-実現可能性 LP、系統丸めによる構成、分枝限定法の上界、Experiment A・B・C のコードは、ブランチ `journal-strengthening-2026-11` の `journal_revision/` にあります（`src/jr_core.py`、`src/jr_bounds.py`、`experiments/`）。このブランチは投稿前の原稿を含むため、まだ GitHub に push していません。
+実現可能性 LP、系統丸めによる構成、分枝限定法の上界、Experiment A・B・C のコードと結果は [`research/paper1/`](../../research/paper1/) にあります。使い方とスクリプトの一覧は [`research/paper1/README.md`](../../research/paper1/README.md) にあります。
 
-- **例題 7 本は、このブランチがなくても動きます。** GitHub にある `release/` と `results/` だけを使います。
-- 研究コードを利用する場合は、指導教員にアクセス方法を確認してください。
+- [`src/jr_core.py`](../../research/paper1/src/jr_core.py)：独立に書いた評価器（Proposition 1）、実現可能性 LP と系統丸め（Proposition 2）、Border 型の不等式。`realizability_lp(env, pi)` が距離 $t^{\ast}$ を返します。
+- [`src/jr_bounds.py`](../../research/paper1/src/jr_bounds.py)：分枝限定法の上界（8.2 節）。
+- [`experiments/`](../../research/paper1/experiments/)：P0 と Experiment A・B・C のスクリプト。保存済みの結果は `results/` にあります。
+- テストは `research/paper1/tests/` にあります（12 本、約 1 秒）。
 
 LP の考え方は、[例題 3](examples/ex3_realizability_n2.py) の小さな例で確かめられます。
 
@@ -817,7 +819,7 @@ $PY $EX/ex3_realizability_n2.py
 | 9.1 節 Experiment A | §VI-F、Fig. 3 |
 | 9.2 節 Experiment B | §VI-D、Table III、Fig. 1 |
 
-長い版の証明は `journal_revision/docs/proposition23_proofs.md`、監査の結果は `journal_revision/reports/final_mathematical_check.md`、数値の出典は `journal_revision/reports/manuscript_number_trace.md` にあります（いずれも未 push のブランチ）。
+研究コードと結果は [`research/paper1/`](../../research/paper1/) にあります。長い版の証明は `journal_revision/docs/proposition23_proofs.md`、監査の結果は `journal_revision/reports/final_mathematical_check.md`、数値の出典は `journal_revision/reports/manuscript_number_trace.md` にあります（いずれも未 push のブランチ）。
 
 **主な参考文献**：
 

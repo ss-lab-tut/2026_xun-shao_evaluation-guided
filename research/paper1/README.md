@@ -41,7 +41,7 @@ cd ../research/paper1
 | `p0_2b_face_sweep_and_p0_5.py` | 全面の掃引（p* の跳び）、遵守価値 | `p0_2b_p0_5.json` | 数秒 |
 | `p0_3_bounds.py` | validation の U・U_c と上界（分枝限定法） | `p0_3_bounds.json` | 約 40 分 |
 | `p0_4_first_best.py` | 完全情報の参照方策と平均報酬最適値（相対価値反復） | `p0_4_first_best.json` | 約 10 秒 |
-| `exp_b_frontier.py [val|d70|all] [開始 終了]` | Experiment B：実現可能なフロンティアと上界 | `exp_b_<which>.json` | 全 16 環境で約 4 時間 |
+| `exp_b_frontier.py [val\|d70\|all] [開始 終了]` | Experiment B：実現可能なフロンティアと上界 | `exp_b_<which>.json` | 全 16 環境で約 4 時間 |
 | `exp_b_merge.py` | Experiment B の結果の結合 | `exp_b_merged.json` | 1 秒未満 |
 | `exp_b_verify_constructions.py` | 構成した機構がちょうど k 台を選ぶかの検査 | `exp_b_constructions_verified.json` | 数十秒 |
 | `audit_bnb_incumbents.py` | 分枝限定法の暫定解 192 点の再評価 | `sc_bnb_incumbent_audit.json` | 約 10 秒 |
