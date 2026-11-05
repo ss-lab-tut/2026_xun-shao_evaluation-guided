@@ -16,6 +16,20 @@ Strengthening edition):
 Word and PDF versions, the worked examples and how to rebuild them are listed in
 [docs/tutorials/README.md](docs/tutorials/README.md).
 
+## Research code (Paper 1, November 2026)
+
+The code, tests and results of the November 2026 mathematical audit and additional experiments
+(P0, Experiments A, B, C) are in [research/paper1/](research/paper1/README.md): an independent
+exact evaluator, the realizability LP and explicit construction, branch-and-bound upper bounds,
+the Monte Carlo comparison, and the audits. It reuses `release/` without modifying it.
+
+```
+cd release && .venv/bin/python -m pytest -q                         # 22 tests (release/)
+cd ../research/paper1 && ../../release/.venv/bin/python -m pytest -q tests   # 12 tests
+```
+
+The submission-candidate manuscript and the research reports are not in this branch.
+
 ## This repository
 
 Lab-internal, private. One journal paper, written by Xun Shao, Ryoichi Inoue, Shinken Takekawa

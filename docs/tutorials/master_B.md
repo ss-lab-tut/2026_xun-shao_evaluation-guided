@@ -458,6 +458,8 @@ validation 環境で、6 つの乱数の種と 2 つの学習量で試しまし�
 - `results_step5.json`：**事前登録した test の判定**。各環境の UNI・手設計・学習した方式・ $U$ ・ $U_c$ 。予測と判定の一覧は `results/logs/step5_out.txt` の最後にあります。
 - `results_step7_scaling.json`：家庭数を増やしたときの結果。
 
+2026 年 11 月の追加実験（Experiment B・C）のコードと結果は [`research/paper1/`](../../research/paper1/) にあります（使い方は [README](../../research/paper1/README.md)）。実現可能なフロンティアは `experiments/exp_b_frontier.py` と `results/exp_b_merged.json`、アブレーションは `experiments/exp_c_ablation.py` と `results/exp_c.json` です。
+
 ### 10.5 W と p* の図表
 
 凍結原稿の図は [`manuscript/figures/`](../../manuscript/figures/) にあります。`fig1_test_frontier.png` は test 環境での各方式の $(W, p^{\ast})$ です。ただし凡例の「certified ceiling」「welfare ceiling」は古い呼び方で、どちらも緩和問題の最大を指します。 $k/N \approx 0.30$ の 2 環境の $U_c$ は、実際には作れない点です。新しい図（実現可能なフロンティア、アブレーション、厳密評価と MC の比較）は投稿候補原稿にあり、まだ GitHub には push していません。
@@ -588,7 +590,7 @@ $PY $EX/ex6_read_test_results.py
 | 第 8 章 Deep Sets | §V（Learning） |
 | 第 9 章 test の判定 | §VI-B、§VI-C、Table I、Table II |
 
-数値の出典は `journal_revision/reports/manuscript_number_trace.md` にあります（未 push のブランチ）。
+研究コードと結果は [`research/paper1/`](../../research/paper1/) にあります。数値の出典の一覧は `journal_revision/reports/manuscript_number_trace.md` にあります（未 push のブランチ）。
 
 **主な参考文献**：
 
