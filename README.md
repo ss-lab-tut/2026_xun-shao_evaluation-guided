@@ -5,6 +5,17 @@ The experimental programme is complete — preregistration frozen, test set open
 applied mechanically — and the manuscript is drafted. It is **not submitted**, and three items
 inside it are deliberately unfinished; see *Before submitting*.
 
+## Tutorials (for the master's students)
+
+Two self-contained tutorials in Japanese, updated in November 2026 (Paper 1 Journal
+Strengthening edition):
+
+- [修士A：分散エネルギー協調メカニズムの厳密評価と実現可能性解析](docs/tutorials/master_A.md)
+- [修士B：厳密評価に基づく分散エネルギー協調メカニズムの設計と学習](docs/tutorials/master_B.md)
+
+Word and PDF versions, the worked examples and how to rebuild them are listed in
+[docs/tutorials/README.md](docs/tutorials/README.md).
+
 ## This repository
 
 Lab-internal, private. One journal paper, written by Xun Shao, Ryoichi Inoue, Shinken Takekawa
