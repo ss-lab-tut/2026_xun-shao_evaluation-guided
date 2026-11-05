@@ -52,6 +52,17 @@ cd ../research/paper1
 
 順序の制約：`exp_b_merge.py` は `exp_b_frontier.py` の後、`exp_c_ablation.py`・`exp_a_mc.py`・`audit_*.py`・`report_tables_bc.py` は `exp_b_merged.json` の後です。保存済みの `exp_b_merged.json` があるので、Experiment B をやり直さなくても後の段は動きます。
 
+## 再現の確認（2026-11-05、GitHub からの新規 clone）
+
+- `release/` のテスト 22 本と、研究コードのテスト 12 本が通った。
+- 次の 11 本を実行し、出力を保存済みの結果と比べた。日付と CPU 時間を除くすべての数値が一致した（最大差 0）：`p0_1`、`p0_1b`、`p0_2`、`p0_2b`、`p0_4`、`exp_b_merge`、`exp_b_verify_constructions`、`audit_bnb_incumbents`、`audit_relaxed_grid_realizability`、`exp_c_ablation`、`report_tables_bc`。
+- `exp_b_frontier.py val 0 1`（validation の 1 環境 N = 10、k = 4、Δ = 0.03、12 水準、CPU 約 18 分）を実行し直し、`exp_b_merged.json` の同じ環境と照合した。
+  - 格子探索の値（緩和の格子値、格子上の達成値、その点の π と p*）は完全に一致した。
+  - 分枝限定法の値は、達成値（格子点と暫定解の良い方）が最大 0.0012 ポイント、上界が最大 0.0008 ポイント違った（手設計に対する %）。どの水準でも、新しい上界は保存済みの達成値以上、新しい達成値は保存済みの上界以下で、矛盾しない。
+  - 12 水準すべてで LP の距離は 0、構成した機構はちょうど k 台を選び、p* を決める誘惑（充電済み・HOLD 推薦）も同じだった。
+- 再実行していないもの：`p0_3_bounds.py`（約 40 分）、`exp_b_frontier.py` の残り 15 環境（約 4 時間）、`exp_a_mc.py`（約 6 時間）。コードと入力はすべてそろっているので実行はできるが、時間がかかるため、保存済みの結果を使う。
+- 分枝限定法（`p0_3_bounds.py`、`exp_b_frontier.py`）は CPU 時間の上限（60 秒）で止めるので、上界と暫定解の値はマシンの速さでわずかに変わる。どの値も上界として有効で、格子探索の値（緩和の格子値、格子上の達成値）は完全に再現する。
+
 ## 守ること
 
 - **test 環境は開封済みです。** 新しい実験の test として使いません。test の値は、報告値の数学的な監査（LP による実現可能性の確認など）にだけ使っています。封緘の仕組みは `release/src/seal.py` にあります。
