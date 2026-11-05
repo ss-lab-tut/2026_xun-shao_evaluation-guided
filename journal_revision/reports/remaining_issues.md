@@ -50,6 +50,7 @@
 | `proposition23_proofs.md` §2「(π_{g,0}, π_{g,1}) は (s, a) を通じてだけ w_g、p_g に入る」 | w_g については正しい。p_g は値が (s, a) で決まるが、どの情報集合が現れるかは π の各成分による | `final_mathematical_check.md` §2.3 |
 | `exp_b_c_report.md` の「達成値」 | 定義は「格子点と分枝限定法の暫定解の大きい方」で正しい。暫定解の検証（p* ≤ p̄、実現可能性、構成）は今回追加した | `results/sc_bnb_incumbent_audit.json` |
 | `final_report.md`「上界との幅の中央値 0.002pp」 | 同じ（単調包絡でも 0.002pp、最大 0.019pp） | `numbers.json` bGapMed・bGapMax |
+| `residual_risks_and_open_problems.md` O5 などの「16/16 環境で実現できなかった」 | 凍結原稿の $U$ の点（validation 8・test 8）についての数で、正しい（LP で再検証、16/16）。Experiment B の格子の最大点（validation 8・D70 8）では 14/16。範囲を明記した（2026-11-05） | `reports/note_2026-11-05_relaxed_maximizer_counts.md`、`results/audit_relaxed_grid_realizability.json` |
 
 ## 確認済み・問題なし
 
