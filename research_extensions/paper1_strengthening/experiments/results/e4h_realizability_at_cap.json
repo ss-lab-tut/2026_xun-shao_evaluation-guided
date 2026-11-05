@@ -1,0 +1,846 @@
+{
+ "n": 42,
+ "n_R_point_realizable": 0,
+ "rows": [
+  {
+   "src": "e3_grid.json",
+   "N": 20,
+   "k": 14,
+   "delta": 0.05,
+   "delta_y": 0.15,
+   "pz": [
+    [
+     0.8,
+     0.2
+    ],
+    [
+     0.35,
+     0.65
+    ]
+   ],
+   "rel_gap": 0.00028996340636437164,
+   "R_point_lp_distance": 0.0089751480875,
+   "R_point_realizable": false
+  },
+  {
+   "src": "e3_grid.json",
+   "N": 20,
+   "k": 14,
+   "delta": 0.075,
+   "delta_y": 0.125,
+   "pz": [
+    [
+     0.8,
+     0.2
+    ],
+    [
+     0.35,
+     0.65
+    ]
+   ],
+   "rel_gap": 0.00019805153771066143,
+   "R_point_lp_distance": 0.0022971881836420277,
+   "R_point_realizable": false
+  },
+  {
+   "src": "e3_grid.json",
+   "N": 20,
+   "k": 14,
+   "delta": 0.075,
+   "delta_y": 0.15,
+   "pz": [
+    [
+     0.8,
+     0.2
+    ],
+    [
+     0.35,
+     0.65
+    ]
+   ],
+   "rel_gap": 0.00026773083309052965,
+   "R_point_lp_distance": 0.0089751480875,
+   "R_point_realizable": false
+  },
+  {
+   "src": "e3_grid.json",
+   "N": 20,
+   "k": 14,
+   "delta": 0.1,
+   "delta_y": 0.1,
+   "pz": [
+    [
+     0.8,
+     0.2
+    ],
+    [
+     0.35,
+     0.65
+    ]
+   ],
+   "rel_gap": 0.00019868765075045408,
+   "R_point_lp_distance": 0.002473310810921704,
+   "R_point_realizable": false
+  },
+  {
+   "src": "e3_grid.json",
+   "N": 20,
+   "k": 14,
+   "delta": 0.1,
+   "delta_y": 0.125,
+   "pz": [
+    [
+     0.8,
+     0.2
+    ],
+    [
+     0.35,
+     0.65
+    ]
+   ],
+   "rel_gap": 0.00018332379344714451,
+   "R_point_lp_distance": 0.0023227917721468034,
+   "R_point_realizable": false
+  },
+  {
+   "src": "e3_grid.json",
+   "N": 20,
+   "k": 14,
+   "delta": 0.1,
+   "delta_y": 0.15,
+   "pz": [
+    [
+     0.8,
+     0.2
+    ],
+    [
+     0.35,
+     0.65
+    ]
+   ],
+   "rel_gap": 0.00027670670487238625,
+   "R_point_lp_distance": 0.0089751480875,
+   "R_point_realizable": false
+  },
+  {
+   "src": "e3_grid.json",
+   "N": 20,
+   "k": 14,
+   "delta": 0.125,
+   "delta_y": 0.075,
+   "pz": [
+    [
+     0.8,
+     0.2
+    ],
+    [
+     0.35,
+     0.65
+    ]
+   ],
+   "rel_gap": 0.00019492841767215896,
+   "R_point_lp_distance": 0.0026304026136777458,
+   "R_point_realizable": false
+  },
+  {
+   "src": "e3_grid.json",
+   "N": 20,
+   "k": 14,
+   "delta": 0.125,
+   "delta_y": 0.1,
+   "pz": [
+    [
+     0.8,
+     0.2
+    ],
+    [
+     0.35,
+     0.65
+    ]
+   ],
+   "rel_gap": 0.00018919463993685774,
+   "R_point_lp_distance": 0.00245271217781541,
+   "R_point_realizable": false
+  },
+  {
+   "src": "e3_grid.json",
+   "N": 20,
+   "k": 14,
+   "delta": 0.125,
+   "delta_y": 0.125,
+   "pz": [
+    [
+     0.8,
+     0.2
+    ],
+    [
+     0.35,
+     0.65
+    ]
+   ],
+   "rel_gap": 0.0002942422880058002,
+   "R_point_lp_distance": 0.01020536313056939,
+   "R_point_realizable": false
+  },
+  {
+   "src": "e3_grid.json",
+   "N": 20,
+   "k": 14,
+   "delta": 0.125,
+   "delta_y": 0.15,
+   "pz": [
+    [
+     0.8,
+     0.2
+    ],
+    [
+     0.35,
+     0.65
+    ]
+   ],
+   "rel_gap": 0.0002530586761248676,
+   "R_point_lp_distance": 0.0089751480875,
+   "R_point_realizable": false
+  },
+  {
+   "src": "e3_grid.json",
+   "N": 20,
+   "k": 14,
+   "delta": 0.15,
+   "delta_y": 0.025,
+   "pz": [
+    [
+     0.8,
+     0.2
+    ],
+    [
+     0.35,
+     0.65
+    ]
+   ],
+   "rel_gap": 0.00018180815522868293,
+   "R_point_lp_distance": 0.002791038757781367,
+   "R_point_realizable": false
+  },
+  {
+   "src": "e3_grid.json",
+   "N": 20,
+   "k": 14,
+   "delta": 0.15,
+   "delta_y": 0.05,
+   "pz": [
+    [
+     0.8,
+     0.2
+    ],
+    [
+     0.35,
+     0.65
+    ]
+   ],
+   "rel_gap": 0.00017768019887703118,
+   "R_point_lp_distance": 0.002730275736633143,
+   "R_point_realizable": false
+  },
+  {
+   "src": "e3_grid.json",
+   "N": 20,
+   "k": 14,
+   "delta": 0.15,
+   "delta_y": 0.075,
+   "pz": [
+    [
+     0.8,
+     0.2
+    ],
+    [
+     0.35,
+     0.65
+    ]
+   ],
+   "rel_gap": 0.00017944316738838435,
+   "R_point_lp_distance": 0.002630402613677707,
+   "R_point_realizable": false
+  },
+  {
+   "src": "e3_grid.json",
+   "N": 20,
+   "k": 14,
+   "delta": 0.15,
+   "delta_y": 0.1,
+   "pz": [
+    [
+     0.8,
+     0.2
+    ],
+    [
+     0.35,
+     0.65
+    ]
+   ],
+   "rel_gap": 0.0001866928652550423,
+   "R_point_lp_distance": 0.0024900320541170764,
+   "R_point_realizable": false
+  },
+  {
+   "src": "e3_grid.json",
+   "N": 20,
+   "k": 14,
+   "delta": 0.15,
+   "delta_y": 0.125,
+   "pz": [
+    [
+     0.8,
+     0.2
+    ],
+    [
+     0.35,
+     0.65
+    ]
+   ],
+   "rel_gap": 0.00035722370718049715,
+   "R_point_lp_distance": 0.01260536313056946,
+   "R_point_realizable": false
+  },
+  {
+   "src": "e3_grid.json",
+   "N": 20,
+   "k": 14,
+   "delta": 0.15,
+   "delta_y": 0.15,
+   "pz": [
+    [
+     0.8,
+     0.2
+    ],
+    [
+     0.35,
+     0.65
+    ]
+   ],
+   "rel_gap": 0.00025604275680748306,
+   "R_point_lp_distance": 0.0089751480875,
+   "R_point_realizable": false
+  },
+  {
+   "src": "e3_grid.json",
+   "N": 20,
+   "k": 14,
+   "delta": 0.075,
+   "delta_y": 0.15,
+   "pz": [
+    [
+     0.75,
+     0.25
+    ],
+    [
+     0.3,
+     0.7
+    ]
+   ],
+   "rel_gap": 0.0003743308913645104,
+   "R_point_lp_distance": 0.0089751480875,
+   "R_point_realizable": false
+  },
+  {
+   "src": "e3_grid.json",
+   "N": 20,
+   "k": 14,
+   "delta": 0.1,
+   "delta_y": 0.125,
+   "pz": [
+    [
+     0.75,
+     0.25
+    ],
+    [
+     0.3,
+     0.7
+    ]
+   ],
+   "rel_gap": 0.000159168314251545,
+   "R_point_lp_distance": 0.004662506234559083,
+   "R_point_realizable": false
+  },
+  {
+   "src": "e3_grid.json",
+   "N": 20,
+   "k": 14,
+   "delta": 0.1,
+   "delta_y": 0.15,
+   "pz": [
+    [
+     0.75,
+     0.25
+    ],
+    [
+     0.3,
+     0.7
+    ]
+   ],
+   "rel_gap": 0.0003528000608468977,
+   "R_point_lp_distance": 0.0089751480875,
+   "R_point_realizable": false
+  },
+  {
+   "src": "e3_grid.json",
+   "N": 20,
+   "k": 14,
+   "delta": 0.125,
+   "delta_y": 0.1,
+   "pz": [
+    [
+     0.75,
+     0.25
+    ],
+    [
+     0.3,
+     0.7
+    ]
+   ],
+   "rel_gap": 0.00010614664479247866,
+   "R_point_lp_distance": 0.0010807225349004092,
+   "R_point_realizable": false
+  },
+  {
+   "src": "e3_grid.json",
+   "N": 20,
+   "k": 14,
+   "delta": 0.125,
+   "delta_y": 0.125,
+   "pz": [
+    [
+     0.75,
+     0.25
+    ],
+    [
+     0.3,
+     0.7
+    ]
+   ],
+   "rel_gap": 0.0005027999307303492,
+   "R_point_lp_distance": 0.01260536313056946,
+   "R_point_realizable": false
+  },
+  {
+   "src": "e3_grid.json",
+   "N": 20,
+   "k": 14,
+   "delta": 0.125,
+   "delta_y": 0.15,
+   "pz": [
+    [
+     0.75,
+     0.25
+    ],
+    [
+     0.3,
+     0.7
+    ]
+   ],
+   "rel_gap": 0.00034319370563646754,
+   "R_point_lp_distance": 0.0089751480875,
+   "R_point_realizable": false
+  },
+  {
+   "src": "e3_grid.json",
+   "N": 20,
+   "k": 14,
+   "delta": 0.15,
+   "delta_y": 0.075,
+   "pz": [
+    [
+     0.75,
+     0.25
+    ],
+    [
+     0.3,
+     0.7
+    ]
+   ],
+   "rel_gap": 0.0002132889101973013,
+   "R_point_lp_distance": 0.0023140856490376513,
+   "R_point_realizable": false
+  },
+  {
+   "src": "e3_grid.json",
+   "N": 20,
+   "k": 14,
+   "delta": 0.15,
+   "delta_y": 0.1,
+   "pz": [
+    [
+     0.75,
+     0.25
+    ],
+    [
+     0.3,
+     0.7
+    ]
+   ],
+   "rel_gap": 0.00023968130143236979,
+   "R_point_lp_distance": 0.002433660885656277,
+   "R_point_realizable": false
+  },
+  {
+   "src": "e3_grid.json",
+   "N": 20,
+   "k": 14,
+   "delta": 0.15,
+   "delta_y": 0.125,
+   "pz": [
+    [
+     0.75,
+     0.25
+    ],
+    [
+     0.3,
+     0.7
+    ]
+   ],
+   "rel_gap": 0.0004772521017491802,
+   "R_point_lp_distance": 0.01260536313056946,
+   "R_point_realizable": false
+  },
+  {
+   "src": "e3_grid.json",
+   "N": 20,
+   "k": 14,
+   "delta": 0.15,
+   "delta_y": 0.15,
+   "pz": [
+    [
+     0.75,
+     0.25
+    ],
+    [
+     0.3,
+     0.7
+    ]
+   ],
+   "rel_gap": 0.0003372530398862755,
+   "R_point_lp_distance": 0.0089751480875,
+   "R_point_realizable": false
+  },
+  {
+   "src": "e3_kN.json",
+   "N": 20,
+   "k": 4,
+   "delta": 0.03,
+   "delta_y": 0.025,
+   "pz": [
+    [
+     0.8,
+     0.2
+    ],
+    [
+     0.35,
+     0.65
+    ]
+   ],
+   "rel_gap": 1.5478216701939552e-06,
+   "R_point_lp_distance": 0.00014912551401797728,
+   "R_point_realizable": false
+  },
+  {
+   "src": "e3_kN.json",
+   "N": 20,
+   "k": 4,
+   "delta": 0.1,
+   "delta_y": 0.075,
+   "pz": [
+    [
+     0.75,
+     0.25
+    ],
+    [
+     0.3,
+     0.7
+    ]
+   ],
+   "rel_gap": 1.8766001611221826e-06,
+   "R_point_lp_distance": 0.00013427203298086213,
+   "R_point_realizable": false
+  },
+  {
+   "src": "e3_kN.json",
+   "N": 20,
+   "k": 6,
+   "delta": 0.1,
+   "delta_y": 0.075,
+   "pz": [
+    [
+     0.75,
+     0.25
+    ],
+    [
+     0.3,
+     0.7
+    ]
+   ],
+   "rel_gap": 6.549094159516059e-05,
+   "R_point_lp_distance": 0.002630402613677264,
+   "R_point_realizable": false
+  },
+  {
+   "src": "e3_kN.json",
+   "N": 20,
+   "k": 8,
+   "delta": 0.1,
+   "delta_y": 0.075,
+   "pz": [
+    [
+     0.75,
+     0.25
+    ],
+    [
+     0.3,
+     0.7
+    ]
+   ],
+   "rel_gap": 8.886502110497228e-06,
+   "R_point_lp_distance": 0.00043794459437545923,
+   "R_point_realizable": false
+  },
+  {
+   "src": "e3_kN.json",
+   "N": 20,
+   "k": 4,
+   "delta": 0.1,
+   "delta_y": 0.075,
+   "pz": [
+    [
+     0.8,
+     0.2
+    ],
+    [
+     0.35,
+     0.65
+    ]
+   ],
+   "rel_gap": 1.2644678189390604e-06,
+   "R_point_lp_distance": 0.00013427203298086213,
+   "R_point_realizable": false
+  },
+  {
+   "src": "e3_kN.json",
+   "N": 20,
+   "k": 6,
+   "delta": 0.1,
+   "delta_y": 0.075,
+   "pz": [
+    [
+     0.8,
+     0.2
+    ],
+    [
+     0.35,
+     0.65
+    ]
+   ],
+   "rel_gap": 5.091833655881989e-05,
+   "R_point_lp_distance": 0.002630402613677264,
+   "R_point_realizable": false
+  },
+  {
+   "src": "e3_kN.json",
+   "N": 20,
+   "k": 8,
+   "delta": 0.1,
+   "delta_y": 0.075,
+   "pz": [
+    [
+     0.8,
+     0.2
+    ],
+    [
+     0.35,
+     0.65
+    ]
+   ],
+   "rel_gap": 8.307023828232041e-06,
+   "R_point_lp_distance": 0.0007025146348669776,
+   "R_point_realizable": false
+  },
+  {
+   "src": "e3_kN.json",
+   "N": 20,
+   "k": 16,
+   "delta": 0.1,
+   "delta_y": 0.075,
+   "pz": [
+    [
+     0.8,
+     0.2
+    ],
+    [
+     0.35,
+     0.65
+    ]
+   ],
+   "rel_gap": 1.119437712359848e-05,
+   "R_point_lp_distance": 9.980119410641005e-05,
+   "R_point_realizable": false
+  },
+  {
+   "src": "e3_pz.json",
+   "N": 20,
+   "k": 14,
+   "delta": 0.1,
+   "delta_y": 0.075,
+   "pz": [
+    [
+     0.9,
+     0.1
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "rel_gap": 7.040611096718034e-05,
+   "R_point_lp_distance": 0.0026304026136777544,
+   "R_point_realizable": false
+  },
+  {
+   "src": "e3_pz.json",
+   "N": 20,
+   "k": 14,
+   "delta": 0.1,
+   "delta_y": 0.075,
+   "pz": [
+    [
+     0.8,
+     0.2
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "rel_gap": 0.00011928585851541587,
+   "R_point_lp_distance": 0.0026304026136777544,
+   "R_point_realizable": false
+  },
+  {
+   "src": "e3_pz.json",
+   "N": 20,
+   "k": 14,
+   "delta": 0.1,
+   "delta_y": 0.075,
+   "pz": [
+    [
+     0.75,
+     0.25
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "rel_gap": 0.00014322431538846365,
+   "R_point_lp_distance": 0.0026304026136777458,
+   "R_point_realizable": false
+  },
+  {
+   "src": "e3_pz.json",
+   "N": 20,
+   "k": 14,
+   "delta": 0.1,
+   "delta_y": 0.075,
+   "pz": [
+    [
+     0.65,
+     0.35
+    ],
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "rel_gap": 0.00018247700221380128,
+   "R_point_lp_distance": 0.0026304026136777458,
+   "R_point_realizable": false
+  },
+  {
+   "src": "e3_pz.json",
+   "N": 20,
+   "k": 14,
+   "delta": 0.1,
+   "delta_y": 0.075,
+   "pz": [
+    [
+     0.9,
+     0.1
+    ],
+    [
+     0.4,
+     0.6
+    ]
+   ],
+   "rel_gap": 0.00010251099840603139,
+   "R_point_lp_distance": 0.00250059320763519,
+   "R_point_realizable": false
+  },
+  {
+   "src": "e3_pz.json",
+   "N": 20,
+   "k": 14,
+   "delta": 0.1,
+   "delta_y": 0.075,
+   "pz": [
+    [
+     0.8,
+     0.2
+    ],
+    [
+     0.4,
+     0.6
+    ]
+   ],
+   "rel_gap": 0.00017124295047169869,
+   "R_point_lp_distance": 0.0026304026136777544,
+   "R_point_realizable": false
+  },
+  {
+   "src": "e3_pz.json",
+   "N": 20,
+   "k": 14,
+   "delta": 0.1,
+   "delta_y": 0.075,
+   "pz": [
+    [
+     0.75,
+     0.25
+    ],
+    [
+     0.4,
+     0.6
+    ]
+   ],
+   "rel_gap": 0.00018704197369652105,
+   "R_point_lp_distance": 0.002630402613677707,
+   "R_point_realizable": false
+  },
+  {
+   "src": "e3_pz.json",
+   "N": 20,
+   "k": 14,
+   "delta": 0.1,
+   "delta_y": 0.075,
+   "pz": [
+    [
+     0.65,
+     0.35
+    ],
+    [
+     0.4,
+     0.6
+    ]
+   ],
+   "rel_gap": 0.00023716247882125794,
+   "R_point_lp_distance": 0.0026304026136777458,
+   "R_point_realizable": false
+  }
+ ]
+}

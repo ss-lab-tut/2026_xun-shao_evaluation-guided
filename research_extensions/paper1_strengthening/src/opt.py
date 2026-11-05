@@ -205,3 +205,36 @@ def realize(env, pi):
     return dict(lp_t=t, exactly_k=bool(ok), pi_induced=pind, induced_err=float(np.abs(pind - pi).max()),
                 W=ev["W"], p_exact=ev["p"], p_limit=evl["p"], binding=ev["binding"], mech=mech,
                 n_outcomes=sum(len(v) for v in mech.values()))
+
+
+def W_of_t(env, t, pbar, groups=None):
+    """Optimal relaxed welfare at a fixed split t (Proposition 5); -inf if infeasible."""
+    GL, GH = groups or E.env_groups(env)
+    sL, sH = t / env.nL, (env.k - t) / env.nH
+    W = 0.0
+    a_out = []
+    for Gr, s in ((GL, sL), (GH, sH)):
+        lo, hi, ok = Gr.a_interval(s, pbar - MARGIN)
+        if not ok[0]:
+            return -np.inf, None
+        a = min(E.a_range(Gr.p, s)[1], hi[0])
+        W += Gr.n * float(Gr.W(s, a))
+        a_out.append(a)
+    return W, a_out
+
+
+def solve_R_fine(env, pbar, nt=2001):
+    """solve_R followed by a bounded scalar refinement of t around the best grid point."""
+    from scipy.optimize import minimize_scalar
+    r = solve_R(env, pbar, nt=nt)
+    if r is None:
+        return None
+    t = r["curve"]["t"]
+    i = int(np.argmax(r["curve"]["W"]))
+    lo, hi = t[max(0, i - 1)], t[min(len(t) - 1, i + 1)]
+    groups = E.env_groups(env)
+    f = lambda x: -W_of_t(env, x, pbar, groups)[0]
+    res = minimize_scalar(f, bounds=(lo, hi), method="bounded", options=dict(xatol=1e-12))
+    ts = res.x if -res.fun >= r["W"] else r["t"]
+    W, (aL, aH) = W_of_t(env, ts, pbar, groups)
+    return dict(W=W, t=float(ts), sL=ts / env.nL, sH=(env.k - ts) / env.nH, aL=aL, aH=aH)

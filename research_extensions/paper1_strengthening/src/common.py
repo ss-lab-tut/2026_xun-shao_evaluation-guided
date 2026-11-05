@@ -54,7 +54,9 @@ def metrics(env, verify=True):
     R = O.Realizer(env)
     out = dict(N=env.N, k=env.k, kN=env.k / env.N, delta=env.delta, delta_y=env.delta_y,
                pz=np.asarray(env.pz).tolist(), hand=dict(W=eh["W"], p=eh["p"], which=which,
-                                                         pi=list(map(float, pi_h))), cap=cap)
+                                                         pi=list(map(float, pi_h))))
+    # note: results written before 2026-11-05 23:30 stored the level under "cap" and then
+    # overwrote it with the record below; the level is cap_of(hand.p) and now sits in cap.pbar
     (sLh, aLh), (sHh, aHh) = sa_from_pi(env, pi_h)
     out["hand"]["groups"] = [group_state(env, 0, sLh, aLh, cap), group_state(env, 1, sHh, aHh, cap)]
     uni = J.evaluate(env, np.full(4, env.k / env.N))
@@ -72,6 +74,7 @@ def metrics(env, verify=True):
                                    lp_t=rz["lp_t"], exactly_k=rz["exactly_k"],
                                    induced_err=rz["induced_err"], n_outcomes=rz["n_outcomes"],
                                    meets=bool(rz["p_exact"] <= pb + 1e-9))
+        rec["pbar"] = float(pb)
         out[lab] = rec
     out["G_cap"] = out["cap"]["U_F"] / eh["W"] - 1
     out["G_inf"] = out["inf"]["U_F"] / eh["W"] - 1
