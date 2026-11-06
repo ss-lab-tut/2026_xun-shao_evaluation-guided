@@ -1,0 +1,5 @@
+iid limit: max dW 3.35e-01 max dp 6.80e-02 max gain err 2.47e-01, time median 0.20s
+HAND W exact 5.9583 sim 5.9798 ± 0.0240 charged 0.644/0.649 empty-sell 0.502/0.501 gains n=48 max|z| 3.17 max|diff| 0.0273
+M3 W exact 5.7833 sim 5.7800 ± 0.0272 charged 0.694/0.694 empty-sell 0.529/0.530 gains n=32 max|z| 2.66 max|diff| 0.0165
+M3+H1 W exact 6.0093 sim 6.0342 ± 0.0198 charged 0.693/0.694 empty-sell 0.495/0.493 gains n=31 max|z| 2.60 max|diff| 0.0109
+prio:yp=1>y=0>g=0 W exact 5.9246 sim 5.9132 ± 0.0238 charged 0.619/0.620 empty-sell 0.507/0.509 gains n=34 max|z| 3.40 max|diff| 0.0107

@@ -1,0 +1,315 @@
+all real kN=0.3 UNI W/day 7.173 (A 7.611) soc 0.75 sells L/H 62/38 empty-sell 0.42 p_model 0.952 p_emp 1.066 p_emp_season 1.143 pbar 0.949
+all real kN=0.3 HAND W/day 7.153 (A 7.614) soc 0.75 sells L/H 62/38 empty-sell 0.43 p_model 0.944 p_emp 1.069 p_emp_season 1.132 pbar 0.949
+all real kN=0.3 M2 W/day 6.977 (A 7.795) soc 0.78 sells L/H 74/26 empty-sell 0.48 p_model 0.882 p_emp 0.934 p_emp_season 1.017 pbar 0.949
+all real kN=0.3 M3 W/day 6.977 (A 7.795) soc 0.78 sells L/H 74/26 empty-sell 0.48 p_model 0.888 p_emp 0.935 p_emp_season 1.018 pbar 0.949
+all real kN=0.3 F W/day 6.971 (A 7.795) soc 0.78 sells L/H 73/27 empty-sell 0.48 p_model 0.874 p_emp 0.934 p_emp_season 1.022 pbar 0.949
+all real kN=0.5 UNI W/day 5.426 (A 6.123) soc 0.64 sells L/H 64/102 empty-sell 0.61 p_model 1.227 p_emp 1.288 p_emp_season 1.375 pbar 1.225
+all real kN=0.5 HAND W/day 5.714 (A 6.125) soc 0.65 sells L/H 104/63 empty-sell 0.56 p_model 1.220 p_emp 1.306 p_emp_season 1.436 pbar 1.225
+all real kN=0.5 M2 W/day 5.544 (A 6.570) soc 0.69 sells L/H 123/43 empty-sell 0.59 p_model 1.132 p_emp 1.211 p_emp_season 1.294 pbar 1.225
+all real kN=0.5 M3 W/day 5.522 (A 6.572) soc 0.69 sells L/H 124/42 empty-sell 0.59 p_model 1.146 p_emp 1.217 p_emp_season 1.294 pbar 1.225
+all real kN=0.5 F W/day 5.501 (A 6.573) soc 0.69 sells L/H 128/39 empty-sell 0.60 p_model 1.147 p_emp 1.214 p_emp_season 1.295 pbar 1.225
+all real kN=0.7 UNI W/day 3.501 (A 3.320) soc 0.59 sells L/H 125/109 empty-sell 0.64 p_model 1.470 p_emp 1.356 p_emp_season 1.520 pbar 1.470
+all real kN=0.7 HAND W/day 3.504 (A 3.319) soc 0.59 sells L/H 125/109 empty-sell 0.64 p_model 1.465 p_emp 1.360 p_emp_season 1.526 pbar 1.470
+all real kN=0.7 M2 W/day 3.640 (A 3.820) soc 0.60 sells L/H 133/101 empty-sell 0.62 p_model 1.399 p_emp 1.324 p_emp_season 1.378 pbar 1.470
+all real kN=0.7 M3 W/day 3.558 (A 3.822) soc 0.60 sells L/H 141/93 empty-sell 0.63 p_model 1.414 p_emp 1.354 p_emp_season 1.400 pbar 1.470
+all real kN=0.7 F W/day 3.652 (A 3.822) soc 0.60 sells L/H 131/102 empty-sell 0.62 p_model 1.414 p_emp 1.312 p_emp_season 1.378 pbar 1.470
+all y_iid kN=0.3 UNI W/day 7.592 (A 7.611) soc 0.81 sells L/H 51/49 empty-sell 0.30 p_model 0.952 p_emp 0.936 p_emp_season 0.971 pbar 0.949
+all y_iid kN=0.3 HAND W/day 7.590 (A 7.614) soc 0.81 sells L/H 52/48 empty-sell 0.30 p_model 0.944 p_emp 0.924 p_emp_season 0.968 pbar 0.949
+all y_iid kN=0.3 M2 W/day 7.756 (A 7.795) soc 0.83 sells L/H 53/47 empty-sell 0.25 p_model 0.882 p_emp 0.561 p_emp_season 0.561 pbar 0.949
+all y_iid kN=0.3 M3 W/day 7.754 (A 7.795) soc 0.83 sells L/H 52/48 empty-sell 0.25 p_model 0.888 p_emp 0.561 p_emp_season 0.563 pbar 0.949
+all y_iid kN=0.3 F W/day 7.756 (A 7.795) soc 0.83 sells L/H 52/48 empty-sell 0.25 p_model 0.874 p_emp 0.561 p_emp_season 0.564 pbar 0.949
+all y_iid kN=0.5 UNI W/day 6.277 (A 6.123) soc 0.70 sells L/H 84/83 empty-sell 0.46 p_model 1.227 p_emp 1.186 p_emp_season 1.247 pbar 1.225
+all y_iid kN=0.5 HAND W/day 6.267 (A 6.125) soc 0.70 sells L/H 85/82 empty-sell 0.46 p_model 1.220 p_emp 1.193 p_emp_season 1.266 pbar 1.225
+all y_iid kN=0.5 M2 W/day 6.692 (A 6.570) soc 0.74 sells L/H 83/84 empty-sell 0.39 p_model 1.132 p_emp 1.129 p_emp_season 1.126 pbar 1.225
+all y_iid kN=0.5 M3 W/day 6.671 (A 6.572) soc 0.74 sells L/H 85/81 empty-sell 0.40 p_model 1.146 p_emp 1.102 p_emp_season 1.168 pbar 1.225
+all y_iid kN=0.5 F W/day 6.680 (A 6.573) soc 0.74 sells L/H 85/81 empty-sell 0.39 p_model 1.147 p_emp 1.102 p_emp_season 1.142 pbar 1.225
+all y_iid kN=0.7 UNI W/day 3.785 (A 3.320) soc 0.61 sells L/H 117/116 empty-sell 0.60 p_model 1.470 p_emp 1.398 p_emp_season 1.462 pbar 1.470
+all y_iid kN=0.7 HAND W/day 3.790 (A 3.319) soc 0.61 sells L/H 118/116 empty-sell 0.60 p_model 1.465 p_emp 1.410 p_emp_season 1.458 pbar 1.470
+all y_iid kN=0.7 M2 W/day 4.242 (A 3.820) soc 0.64 sells L/H 115/119 empty-sell 0.55 p_model 1.399 p_emp 1.341 p_emp_season 1.380 pbar 1.470
+all y_iid kN=0.7 M3 W/day 4.246 (A 3.822) soc 0.64 sells L/H 117/116 empty-sell 0.55 p_model 1.414 p_emp 1.340 p_emp_season 1.375 pbar 1.470
+all y_iid kN=0.7 F W/day 4.245 (A 3.822) soc 0.64 sells L/H 117/116 empty-sell 0.55 p_model 1.414 p_emp 1.344 p_emp_season 1.394 pbar 1.470
+all y_shift kN=0.3 UNI W/day 7.355 (A 7.611) soc 0.73 sells L/H 51/49 empty-sell 0.37 p_model 0.952 p_emp 0.880 p_emp_season 0.923 pbar 0.949
+all y_shift kN=0.3 HAND W/day 7.350 (A 7.614) soc 0.73 sells L/H 51/50 empty-sell 0.37 p_model 0.944 p_emp 0.869 p_emp_season 0.912 pbar 0.949
+all y_shift kN=0.3 M2 W/day 6.853 (A 7.795) soc 0.76 sells L/H 53/47 empty-sell 0.51 p_model 0.882 p_emp 0.561 p_emp_season 0.620 pbar 0.949
+all y_shift kN=0.3 M3 W/day 6.837 (A 7.795) soc 0.77 sells L/H 52/48 empty-sell 0.51 p_model 0.888 p_emp 0.566 p_emp_season 0.625 pbar 0.949
+all y_shift kN=0.3 F W/day 6.836 (A 7.795) soc 0.77 sells L/H 52/48 empty-sell 0.51 p_model 0.874 p_emp 0.572 p_emp_season 0.626 pbar 0.949
+all y_shift kN=0.5 UNI W/day 5.965 (A 6.123) soc 0.63 sells L/H 84/83 empty-sell 0.52 p_model 1.227 p_emp 1.165 p_emp_season 1.210 pbar 1.225
+all y_shift kN=0.5 HAND W/day 6.004 (A 6.125) soc 0.63 sells L/H 86/81 empty-sell 0.51 p_model 1.220 p_emp 1.137 p_emp_season 1.193 pbar 1.225
+all y_shift kN=0.5 M2 W/day 5.802 (A 6.570) soc 0.68 sells L/H 82/84 empty-sell 0.54 p_model 1.132 p_emp 1.034 p_emp_season 1.079 pbar 1.225
+all y_shift kN=0.5 M3 W/day 5.772 (A 6.572) soc 0.69 sells L/H 85/82 empty-sell 0.55 p_model 1.146 p_emp 1.064 p_emp_season 1.103 pbar 1.225
+all y_shift kN=0.5 F W/day 5.759 (A 6.573) soc 0.69 sells L/H 85/82 empty-sell 0.55 p_model 1.147 p_emp 1.074 p_emp_season 1.114 pbar 1.225
+all y_shift kN=0.7 UNI W/day 3.520 (A 3.320) soc 0.55 sells L/H 117/117 empty-sell 0.64 p_model 1.470 p_emp 1.365 p_emp_season 1.453 pbar 1.470
+all y_shift kN=0.7 HAND W/day 3.476 (A 3.319) soc 0.55 sells L/H 119/115 empty-sell 0.64 p_model 1.465 p_emp 1.369 p_emp_season 1.447 pbar 1.470
+all y_shift kN=0.7 M2 W/day 3.702 (A 3.820) soc 0.59 sells L/H 114/119 empty-sell 0.62 p_model 1.399 p_emp 1.283 p_emp_season 1.341 pbar 1.470
+all y_shift kN=0.7 M3 W/day 3.714 (A 3.822) soc 0.59 sells L/H 117/116 empty-sell 0.61 p_model 1.414 p_emp 1.290 p_emp_season 1.363 pbar 1.470
+all y_shift kN=0.7 F W/day 3.702 (A 3.822) soc 0.59 sells L/H 117/116 empty-sell 0.62 p_model 1.414 p_emp 1.287 p_emp_season 1.339 pbar 1.470
+all real kN=0.3 UNI W/day 7.554 (A 7.917) soc 0.75 sells L/H 62/38 empty-sell 0.42 p_model 0.518 p_emp 0.603 p_emp_season 0.660 pbar 0.518
+all real kN=0.3 HAND W/day 7.540 (A 7.919) soc 0.75 sells L/H 62/38 empty-sell 0.43 p_model 0.513 p_emp 0.605 p_emp_season 0.652 pbar 0.518
+all real kN=0.3 M2 W/day 7.427 (A 8.053) soc 0.77 sells L/H 67/33 empty-sell 0.47 p_model 0.518 p_emp 0.644 p_emp_season 0.669 pbar 0.518
+all real kN=0.3 M3 W/day 7.540 (A 7.919) soc 0.75 sells L/H 62/38 empty-sell 0.43 p_model 0.513 p_emp 0.605 p_emp_season 0.652 pbar 0.518
+all real kN=0.3 F W/day 7.410 (A 8.055) soc 0.78 sells L/H 74/26 empty-sell 0.48 p_model 0.514 p_emp 0.656 p_emp_season 0.669 pbar 0.518
+all real kN=0.5 UNI W/day 6.343 (A 6.913) soc 0.64 sells L/H 64/102 empty-sell 0.61 p_model 0.740 p_emp 0.785 p_emp_season 0.849 pbar 0.739
+all real kN=0.5 HAND W/day 6.563 (A 6.914) soc 0.65 sells L/H 104/63 empty-sell 0.56 p_model 0.734 p_emp 0.798 p_emp_season 0.894 pbar 0.739
+all real kN=0.5 M2 W/day 6.441 (A 7.243) soc 0.69 sells L/H 123/44 empty-sell 0.59 p_model 0.672 p_emp 0.732 p_emp_season 0.795 pbar 0.739
+all real kN=0.5 M3 W/day 6.421 (A 7.246) soc 0.69 sells L/H 124/42 empty-sell 0.60 p_model 0.687 p_emp 0.739 p_emp_season 0.797 pbar 0.739
+all real kN=0.5 F W/day 6.409 (A 7.247) soc 0.69 sells L/H 128/39 empty-sell 0.60 p_model 0.687 p_emp 0.737 p_emp_season 0.798 pbar 0.739
+all real kN=0.7 UNI W/day 4.858 (A 4.764) soc 0.59 sells L/H 125/109 empty-sell 0.64 p_model 0.938 p_emp 0.853 p_emp_season 0.974 pbar 0.946
+all real kN=0.7 HAND W/day 4.860 (A 4.764) soc 0.59 sells L/H 125/109 empty-sell 0.64 p_model 0.941 p_emp 0.856 p_emp_season 0.979 pbar 0.946
+all real kN=0.7 M2 W/day 4.961 (A 5.135) soc 0.60 sells L/H 134/100 empty-sell 0.62 p_model 0.889 p_emp 0.841 p_emp_season 0.887 pbar 0.946
+all real kN=0.7 M3 W/day 4.966 (A 5.138) soc 0.60 sells L/H 131/102 empty-sell 0.62 p_model 0.904 p_emp 0.832 p_emp_season 0.866 pbar 0.946
+all real kN=0.7 F W/day 4.974 (A 5.138) soc 0.60 sells L/H 133/101 empty-sell 0.62 p_model 0.904 p_emp 0.838 p_emp_season 0.880 pbar 0.946
+all y_iid kN=0.3 UNI W/day 7.863 (A 7.917) soc 0.81 sells L/H 51/49 empty-sell 0.30 p_model 0.518 p_emp 0.537 p_emp_season 0.625 pbar 0.518
+all y_iid kN=0.3 HAND W/day 7.862 (A 7.919) soc 0.81 sells L/H 52/48 empty-sell 0.30 p_model 0.513 p_emp 0.542 p_emp_season 0.620 pbar 0.518
+all y_iid kN=0.3 M2 W/day 7.979 (A 8.053) soc 0.83 sells L/H 51/49 empty-sell 0.25 p_model 0.518 p_emp 0.561 p_emp_season 0.633 pbar 0.518
+all y_iid kN=0.3 M3 W/day 7.862 (A 7.919) soc 0.81 sells L/H 52/48 empty-sell 0.30 p_model 0.513 p_emp 0.542 p_emp_season 0.620 pbar 0.518
+all y_iid kN=0.3 F W/day 7.978 (A 8.055) soc 0.83 sells L/H 52/48 empty-sell 0.26 p_model 0.514 p_emp 0.556 p_emp_season 0.631 pbar 0.518
+all y_iid kN=0.5 UNI W/day 6.978 (A 6.913) soc 0.70 sells L/H 84/83 empty-sell 0.46 p_model 0.740 p_emp 0.710 p_emp_season 0.755 pbar 0.739
+all y_iid kN=0.5 HAND W/day 6.971 (A 6.914) soc 0.70 sells L/H 85/82 empty-sell 0.46 p_model 0.734 p_emp 0.714 p_emp_season 0.769 pbar 0.739
+all y_iid kN=0.5 M2 W/day 7.274 (A 7.243) soc 0.74 sells L/H 82/85 empty-sell 0.40 p_model 0.672 p_emp 0.648 p_emp_season 0.657 pbar 0.739
+all y_iid kN=0.5 M3 W/day 7.277 (A 7.246) soc 0.74 sells L/H 85/82 empty-sell 0.39 p_model 0.687 p_emp 0.632 p_emp_season 0.656 pbar 0.739
+all y_iid kN=0.5 F W/day 7.284 (A 7.247) soc 0.74 sells L/H 85/82 empty-sell 0.39 p_model 0.687 p_emp 0.637 p_emp_season 0.672 pbar 0.739
+all y_iid kN=0.7 UNI W/day 5.067 (A 4.764) soc 0.61 sells L/H 117/116 empty-sell 0.60 p_model 0.938 p_emp 0.885 p_emp_season 0.935 pbar 0.946
+all y_iid kN=0.7 HAND W/day 5.071 (A 4.764) soc 0.61 sells L/H 118/116 empty-sell 0.60 p_model 0.941 p_emp 0.894 p_emp_season 0.929 pbar 0.946
+all y_iid kN=0.7 M2 W/day 5.403 (A 5.135) soc 0.64 sells L/H 114/119 empty-sell 0.55 p_model 0.889 p_emp 0.857 p_emp_season 0.878 pbar 0.946
+all y_iid kN=0.7 M3 W/day 5.398 (A 5.138) soc 0.64 sells L/H 117/116 empty-sell 0.55 p_model 0.904 p_emp 0.839 p_emp_season 0.891 pbar 0.946
+all y_iid kN=0.7 F W/day 5.409 (A 5.138) soc 0.64 sells L/H 117/116 empty-sell 0.55 p_model 0.904 p_emp 0.852 p_emp_season 0.891 pbar 0.946
+all y_shift kN=0.3 UNI W/day 7.687 (A 7.917) soc 0.73 sells L/H 51/49 empty-sell 0.37 p_model 0.518 p_emp 0.543 p_emp_season 0.618 pbar 0.518
+all y_shift kN=0.3 HAND W/day 7.683 (A 7.919) soc 0.73 sells L/H 51/50 empty-sell 0.37 p_model 0.513 p_emp 0.552 p_emp_season 0.647 pbar 0.518
+all y_shift kN=0.3 M2 W/day 7.325 (A 8.053) soc 0.76 sells L/H 52/48 empty-sell 0.50 p_model 0.518 p_emp 0.605 p_emp_season 0.645 pbar 0.518
+all y_shift kN=0.3 M3 W/day 7.683 (A 7.919) soc 0.73 sells L/H 51/50 empty-sell 0.37 p_model 0.513 p_emp 0.552 p_emp_season 0.647 pbar 0.518
+all y_shift kN=0.3 F W/day 7.301 (A 8.055) soc 0.76 sells L/H 53/47 empty-sell 0.51 p_model 0.514 p_emp 0.609 p_emp_season 0.655 pbar 0.518
+all y_shift kN=0.5 UNI W/day 6.747 (A 6.913) soc 0.63 sells L/H 84/83 empty-sell 0.52 p_model 0.740 p_emp 0.700 p_emp_season 0.734 pbar 0.739
+all y_shift kN=0.5 HAND W/day 6.775 (A 6.914) soc 0.63 sells L/H 86/81 empty-sell 0.51 p_model 0.734 p_emp 0.680 p_emp_season 0.721 pbar 0.739
+all y_shift kN=0.5 M2 W/day 6.632 (A 7.243) soc 0.68 sells L/H 83/84 empty-sell 0.54 p_model 0.672 p_emp 0.620 p_emp_season 0.645 pbar 0.739
+all y_shift kN=0.5 M3 W/day 6.597 (A 7.246) soc 0.69 sells L/H 85/82 empty-sell 0.55 p_model 0.687 p_emp 0.620 p_emp_season 0.673 pbar 0.739
+all y_shift kN=0.5 F W/day 6.617 (A 7.247) soc 0.69 sells L/H 85/82 empty-sell 0.55 p_model 0.687 p_emp 0.611 p_emp_season 0.649 pbar 0.739
+all y_shift kN=0.7 UNI W/day 4.871 (A 4.764) soc 0.55 sells L/H 117/117 empty-sell 0.64 p_model 0.938 p_emp 0.860 p_emp_season 0.925 pbar 0.946
+all y_shift kN=0.7 HAND W/day 4.838 (A 4.764) soc 0.55 sells L/H 119/115 empty-sell 0.64 p_model 0.941 p_emp 0.871 p_emp_season 0.929 pbar 0.946
+all y_shift kN=0.7 M2 W/day 5.017 (A 5.135) soc 0.59 sells L/H 115/118 empty-sell 0.61 p_model 0.889 p_emp 0.813 p_emp_season 0.865 pbar 0.946
+all y_shift kN=0.7 M3 W/day 5.010 (A 5.138) soc 0.59 sells L/H 117/116 empty-sell 0.61 p_model 0.904 p_emp 0.821 p_emp_season 0.863 pbar 0.946
+all y_shift kN=0.7 F W/day 4.986 (A 5.138) soc 0.59 sells L/H 117/116 empty-sell 0.62 p_model 0.904 p_emp 0.828 p_emp_season 0.875 pbar 0.946
+all real kN=0.3 UNI W/day 10.755 (A 11.532) soc 0.75 sells L/H 62/38 empty-sell 0.42 p_model 1.703 p_emp 1.870 p_emp_season 1.944 pbar 1.701
+all real kN=0.3 HAND W/day 10.735 (A 11.536) soc 0.75 sells L/H 62/38 empty-sell 0.43 p_model 1.696 p_emp 1.875 p_emp_season 1.945 pbar 1.701
+all real kN=0.3 M2 W/day 10.587 (A 11.687) soc 0.77 sells L/H 66/34 empty-sell 0.47 p_model 1.701 p_emp 1.928 p_emp_season 1.965 pbar 1.701
+all real kN=0.3 M3 W/day 10.587 (A 11.687) soc 0.77 sells L/H 66/34 empty-sell 0.47 p_model 1.701 p_emp 1.928 p_emp_season 1.965 pbar 1.701
+all real kN=0.3 F W/day 10.581 (A 11.687) soc 0.77 sells L/H 67/33 empty-sell 0.47 p_model 1.701 p_emp 1.934 p_emp_season 1.969 pbar 1.701
+all real kN=0.5 UNI W/day 11.397 (A 12.660) soc 0.64 sells L/H 64/102 empty-sell 0.61 p_model 1.424 p_emp 1.812 p_emp_season 1.937 pbar 1.421
+all real kN=0.5 HAND W/day 11.685 (A 12.662) soc 0.65 sells L/H 104/63 empty-sell 0.56 p_model 1.416 p_emp 1.728 p_emp_season 1.823 pbar 1.421
+all real kN=0.5 M2 W/day 11.192 (A 12.901) soc 0.66 sells L/H 136/31 empty-sell 0.64 p_model 1.421 p_emp 1.834 p_emp_season 1.926 pbar 1.421
+all real kN=0.5 M3 W/day 11.192 (A 12.901) soc 0.66 sells L/H 136/31 empty-sell 0.64 p_model 1.421 p_emp 1.834 p_emp_season 1.926 pbar 1.421
+all real kN=0.5 F W/day 11.204 (A 12.901) soc 0.66 sells L/H 136/31 empty-sell 0.64 p_model 1.421 p_emp 1.832 p_emp_season 1.925 pbar 1.421
+all real kN=0.7 UNI W/day 11.860 (A 12.471) soc 0.59 sells L/H 125/109 empty-sell 0.64 p_model 1.163 p_emp 1.519 p_emp_season 1.646 pbar 1.162
+all real kN=0.7 HAND W/day 11.863 (A 12.470) soc 0.59 sells L/H 125/109 empty-sell 0.64 p_model 1.157 p_emp 1.513 p_emp_season 1.632 pbar 1.162
+all real kN=0.7 M2 W/day 11.825 (A 12.752) soc 0.59 sells L/H 140/93 empty-sell 0.64 p_model 1.162 p_emp 1.530 p_emp_season 1.637 pbar 1.162
+all real kN=0.7 M3 W/day 11.825 (A 12.752) soc 0.59 sells L/H 140/93 empty-sell 0.64 p_model 1.162 p_emp 1.530 p_emp_season 1.637 pbar 1.162
+all real kN=0.7 F W/day 11.847 (A 12.752) soc 0.59 sells L/H 139/95 empty-sell 0.64 p_model 1.162 p_emp 1.526 p_emp_season 1.629 pbar 1.162
+all y_iid kN=0.3 UNI W/day 11.174 (A 11.532) soc 0.81 sells L/H 51/49 empty-sell 0.30 p_model 1.703 p_emp 1.773 p_emp_season 1.890 pbar 1.701
+all y_iid kN=0.3 HAND W/day 11.172 (A 11.536) soc 0.81 sells L/H 52/48 empty-sell 0.30 p_model 1.696 p_emp 1.780 p_emp_season 1.883 pbar 1.701
+all y_iid kN=0.3 M2 W/day 11.312 (A 11.687) soc 0.83 sells L/H 58/42 empty-sell 0.26 p_model 1.701 p_emp 1.763 p_emp_season 1.869 pbar 1.701
+all y_iid kN=0.3 M3 W/day 11.312 (A 11.687) soc 0.83 sells L/H 58/42 empty-sell 0.26 p_model 1.701 p_emp 1.763 p_emp_season 1.869 pbar 1.701
+all y_iid kN=0.3 F W/day 11.319 (A 11.687) soc 0.83 sells L/H 57/43 empty-sell 0.26 p_model 1.701 p_emp 1.770 p_emp_season 1.870 pbar 1.701
+all y_iid kN=0.5 UNI W/day 12.248 (A 12.660) soc 0.70 sells L/H 84/83 empty-sell 0.46 p_model 1.424 p_emp 1.554 p_emp_season 1.658 pbar 1.421
+all y_iid kN=0.5 HAND W/day 12.238 (A 12.662) soc 0.70 sells L/H 85/82 empty-sell 0.46 p_model 1.416 p_emp 1.554 p_emp_season 1.703 pbar 1.421
+all y_iid kN=0.5 M2 W/day 12.470 (A 12.901) soc 0.72 sells L/H 87/80 empty-sell 0.43 p_model 1.421 p_emp 1.564 p_emp_season 1.700 pbar 1.421
+all y_iid kN=0.5 M3 W/day 12.470 (A 12.901) soc 0.72 sells L/H 87/80 empty-sell 0.43 p_model 1.421 p_emp 1.564 p_emp_season 1.700 pbar 1.421
+all y_iid kN=0.5 F W/day 12.470 (A 12.901) soc 0.72 sells L/H 88/79 empty-sell 0.43 p_model 1.421 p_emp 1.550 p_emp_season 1.702 pbar 1.421
+all y_iid kN=0.7 UNI W/day 12.144 (A 12.471) soc 0.61 sells L/H 117/116 empty-sell 0.60 p_model 1.163 p_emp 1.367 p_emp_season 1.556 pbar 1.162
+all y_iid kN=0.7 HAND W/day 12.149 (A 12.470) soc 0.61 sells L/H 118/116 empty-sell 0.60 p_model 1.157 p_emp 1.312 p_emp_season 1.484 pbar 1.162
+all y_iid kN=0.7 M2 W/day 12.395 (A 12.752) soc 0.63 sells L/H 120/113 empty-sell 0.57 p_model 1.162 p_emp 1.373 p_emp_season 1.511 pbar 1.162
+all y_iid kN=0.7 M3 W/day 12.395 (A 12.752) soc 0.63 sells L/H 120/113 empty-sell 0.57 p_model 1.162 p_emp 1.373 p_emp_season 1.511 pbar 1.162
+all y_iid kN=0.7 F W/day 12.401 (A 12.752) soc 0.62 sells L/H 120/113 empty-sell 0.57 p_model 1.162 p_emp 1.345 p_emp_season 1.516 pbar 1.162
+all y_shift kN=0.3 UNI W/day 10.938 (A 11.532) soc 0.73 sells L/H 51/49 empty-sell 0.37 p_model 1.703 p_emp 1.781 p_emp_season 1.881 pbar 1.701
+all y_shift kN=0.3 HAND W/day 10.932 (A 11.536) soc 0.73 sells L/H 51/50 empty-sell 0.37 p_model 1.696 p_emp 1.793 p_emp_season 1.919 pbar 1.701
+all y_shift kN=0.3 M2 W/day 10.583 (A 11.687) soc 0.76 sells L/H 58/42 empty-sell 0.47 p_model 1.701 p_emp 1.857 p_emp_season 1.915 pbar 1.701
+all y_shift kN=0.3 M3 W/day 10.583 (A 11.687) soc 0.76 sells L/H 58/42 empty-sell 0.47 p_model 1.701 p_emp 1.857 p_emp_season 1.915 pbar 1.701
+all y_shift kN=0.3 F W/day 10.576 (A 11.687) soc 0.75 sells L/H 58/42 empty-sell 0.47 p_model 1.701 p_emp 1.864 p_emp_season 1.915 pbar 1.701
+all y_shift kN=0.5 UNI W/day 11.936 (A 12.660) soc 0.63 sells L/H 84/83 empty-sell 0.52 p_model 1.424 p_emp 1.577 p_emp_season 1.718 pbar 1.421
+all y_shift kN=0.5 HAND W/day 11.974 (A 12.662) soc 0.63 sells L/H 86/81 empty-sell 0.51 p_model 1.416 p_emp 1.545 p_emp_season 1.641 pbar 1.421
+all y_shift kN=0.5 M2 W/day 11.876 (A 12.901) soc 0.66 sells L/H 88/79 empty-sell 0.53 p_model 1.421 p_emp 1.635 p_emp_season 1.738 pbar 1.421
+all y_shift kN=0.5 M3 W/day 11.876 (A 12.901) soc 0.66 sells L/H 88/79 empty-sell 0.53 p_model 1.421 p_emp 1.635 p_emp_season 1.738 pbar 1.421
+all y_shift kN=0.5 F W/day 11.882 (A 12.901) soc 0.66 sells L/H 88/78 empty-sell 0.53 p_model 1.421 p_emp 1.629 p_emp_season 1.754 pbar 1.421
+all y_shift kN=0.7 UNI W/day 11.879 (A 12.471) soc 0.55 sells L/H 117/117 empty-sell 0.64 p_model 1.163 p_emp 1.325 p_emp_season 1.525 pbar 1.162
+all y_shift kN=0.7 HAND W/day 11.835 (A 12.470) soc 0.55 sells L/H 119/115 empty-sell 0.64 p_model 1.157 p_emp 1.343 p_emp_season 1.535 pbar 1.162
+all y_shift kN=0.7 M2 W/day 11.970 (A 12.752) soc 0.57 sells L/H 121/112 empty-sell 0.63 p_model 1.162 p_emp 1.401 p_emp_season 1.560 pbar 1.162
+all y_shift kN=0.7 M3 W/day 11.970 (A 12.752) soc 0.57 sells L/H 121/112 empty-sell 0.63 p_model 1.162 p_emp 1.401 p_emp_season 1.560 pbar 1.162
+all y_shift kN=0.7 F W/day 11.950 (A 12.752) soc 0.57 sells L/H 121/113 empty-sell 0.63 p_model 1.162 p_emp 1.392 p_emp_season 1.559 pbar 1.162
+{
+ "unit": "A$/MWh (AEMO RRP, 30-minute trading intervals)",
+ "evening_ratio_hi_lo": 1.292735574628163,
+ "evening_ratio_median_hi_lo": 1.1782316080393822,
+ "daily_ratio_on_same_z": 1.1601897006718418,
+ "evening_over_midday_mean": 1.073321882458286,
+ "evening_p90_over_p10": 1.4384463319448288,
+ "frozen": {
+  "PI": [
+   1.0,
+   2.6
+  ],
+  "C_BUY": 1.4,
+  "V_HOLD": 0.35,
+  "KAPPA": 0.15,
+  "GAMMA_N": 0.5,
+  "DEGR": 0.1
+ },
+ "conditions_vs_price_ratio": {
+  "0.3": {
+   "min_ratio_for": {
+    "C1p": 1.78,
+    "C2p": 2.22
+   },
+   "terms_at_real_ratio": {
+    "c11H": 0.7514856650911084,
+    "c10H": 0.5637500000000001,
+    "c011S": 0.5610143349088916,
+    "gamma_cb_minus_d": 1.2634999999999998
+   }
+  },
+  "0.5": {
+   "min_ratio_for": {
+    "C1p": 1.86,
+    "C2p": 2.3
+   },
+   "terms_at_real_ratio": {
+    "c11H": 0.6814856650911083,
+    "c10H": 0.5637500000000001,
+    "c011S": 0.6310143349088915,
+    "gamma_cb_minus_d": 1.2634999999999998
+   }
+  },
+  "0.7": {
+   "min_ratio_for": {
+    "C1p": 1.92,
+    "C2p": 2.36
+   },
+   "terms_at_real_ratio": {
+    "c11H": 0.6114856650911082,
+    "c10H": 0.5637500000000001,
+    "c011S": 0.7010143349088915,
+    "gamma_cb_minus_d": 1.2634999999999998
+   }
+  }
+ }
+}
+{
+ "L": {
+  "none": {
+   "effect": 0.3110384826941936,
+   "coverage": 1.0,
+   "n_cells": 1
+  },
+  "month": {
+   "effect": 0.15605323089988585,
+   "coverage": 1.0,
+   "n_cells": 12
+  },
+  "z": {
+   "effect": 0.29743056323292777,
+   "coverage": 1.0,
+   "n_cells": 2
+  },
+  "common": {
+   "effect": 0.09003746523907163,
+   "coverage": 1.0,
+   "n_cells": 3
+  },
+  "month_common": {
+   "effect": 0.07371891969153416,
+   "coverage": 0.9624542124542125,
+   "n_cells": 28
+  },
+  "month_z_common": {
+   "effect": 0.07250055254036711,
+   "coverage": 0.8736263736263736,
+   "n_cells": 37
+  },
+  "share_var_day": 0.7090378737561445,
+  "pairwise_corr_raw": 0.7160022416491651,
+  "pairwise_corr_after_day": -0.004958916896379089
+ },
+ "H": {
+  "none": {
+   "effect": 0.45653884667054345,
+   "coverage": 1.0,
+   "n_cells": 1
+  },
+  "month": {
+   "effect": 0.28537543032124113,
+   "coverage": 1.0,
+   "n_cells": 12
+  },
+  "z": {
+   "effect": 0.43838523392591017,
+   "coverage": 1.0,
+   "n_cells": 2
+  },
+  "common": {
+   "effect": 0.2316869048994941,
+   "coverage": 1.0,
+   "n_cells": 3
+  },
+  "month_common": {
+   "effect": 0.25939722087762124,
+   "coverage": 0.9917582417582418,
+   "n_cells": 29
+  },
+  "month_z_common": {
+   "effect": 0.26644599114573225,
+   "coverage": 0.9587912087912088,
+   "n_cells": 41
+  },
+  "share_var_day": 0.5572851554832788,
+  "pairwise_corr_raw": 0.5814459333351395,
+  "pairwise_corr_after_day": -0.004465049752118874
+ }
+}
+{
+ "HAND|real": {
+  "P_x1_given_y1": 0.7314281829306984,
+  "P_x1_given_y0": 0.4700538061215489,
+  "P_x1_given_yprev1": 0.762437444804239,
+  "P_x1_given_yprev0": 0.40916118203100843,
+  "P_x1_given_y0_z1": 0.2756189821182944,
+  "P_empty_given_SELL": 0.5586184210526316,
+  "P_empty_given_SELL_y0": 0.699535472972973
+ },
+ "HAND|y_iid": {
+  "P_x1_given_y1": 0.7018696430253367,
+  "P_x1_given_y0": 0.6982574387637679,
+  "P_x1_given_yprev1": 0.7715126545026486,
+  "P_x1_given_yprev0": 0.5766495375128469,
+  "P_x1_given_y0_z1": 0.5338142470694319,
+  "P_empty_given_SELL": 0.4596710526315789,
+  "P_empty_given_SELL_y0": 0.4612037708484409
+ },
+ "M3|real": {
+  "P_x1_given_y1": 0.7747024821489289,
+  "P_x1_given_y0": 0.5147013445007714,
+  "P_x1_given_yprev1": 0.8356359847798515,
+  "P_x1_given_yprev0": 0.39548746026139175,
+  "P_x1_given_y0_z1": 0.3443323645067533,
+  "P_empty_given_SELL": 0.5952631578947368,
+  "P_empty_given_SELL_y0": 0.6546644844517184
+ },
+ "M3|y_iid": {
+  "P_x1_given_y1": 0.7424285243276341,
+  "P_x1_given_y0": 0.7436108143643685,
+  "P_x1_given_yprev1": 0.8983018912362515,
+  "P_x1_given_yprev0": 0.47171439135614807,
+  "P_x1_given_y0_z1": 0.6084004707160315,
+  "P_empty_given_SELL": 0.39026315789473687,
+  "P_empty_given_SELL_y0": 0.39187574671445635
+ }
+}
+phase4 {'kN=0.3': (False, False, False, ['H', '0', '1', '1', '1']), 'kN=0.5': (False, False, False, ['H', '0', '1', '1', '1']), 'kN=0.7': (False, False, False, ['H', '0', '1', '1', '1'])}
+   real {'kN=0.3': {'M2': '-0.0088±0.0007', 'M3': '-0.0088±0.0007', 'F': '-0.0091±0.0007'}, 'kN=0.5': {'M2': '-0.0085±0.0010', 'M3': '-0.0096±0.0009', 'F': '-0.0106±0.0010'}, 'kN=0.7': {'M2': '+0.0068±0.0005', 'M3': '+0.0027±0.0007', 'F': '+0.0074±0.0005'}}
+   y_iid {'kN=0.3': {'M2': '+0.0083±0.0006', 'M3': '+0.0082±0.0006', 'F': '+0.0083±0.0006'}, 'kN=0.5': {'M2': '+0.0212±0.0007', 'M3': '+0.0202±0.0008', 'F': '+0.0207±0.0008'}, 'kN=0.7': {'M2': '+0.0226±0.0008', 'M3': '+0.0228±0.0008', 'F': '+0.0227±0.0007'}}
+   y_shift {'kN=0.3': {'M2': '-0.0248±0.0009', 'M3': '-0.0256±0.0009', 'F': '-0.0257±0.0010'}, 'kN=0.5': {'M2': '-0.0101±0.0011', 'M3': '-0.0116±0.0011', 'F': '-0.0122±0.0011'}, 'kN=0.7': {'M2': '+0.0113±0.0007', 'M3': '+0.0119±0.0010', 'F': '+0.0113±0.0009'}}
+cb_wholesale {'kN=0.3': (True, False, False, ['H', '0', '1', '1', '1']), 'kN=0.5': (False, False, False, ['H', '0', '1', '1', '1']), 'kN=0.7': (False, False, False, ['L', '0', '1', '1', '1'])}
+   real {'kN=0.3': {'M2': '-0.0056±0.0006', 'M3': '+0.0000±0.0000', 'F': '-0.0065±0.0005'}, 'kN=0.5': {'M2': '-0.0061±0.0007', 'M3': '-0.0071±0.0007', 'F': '-0.0077±0.0007'}, 'kN=0.7': {'M2': '+0.0051±0.0004', 'M3': '+0.0053±0.0004', 'F': '+0.0057±0.0004'}}
+   y_iid {'kN=0.3': {'M2': '+0.0059±0.0004', 'M3': '+0.0000±0.0000', 'F': '+0.0058±0.0004'}, 'kN=0.5': {'M2': '+0.0151±0.0006', 'M3': '+0.0153±0.0006', 'F': '+0.0156±0.0006'}, 'kN=0.7': {'M2': '+0.0166±0.0005', 'M3': '+0.0163±0.0005', 'F': '+0.0169±0.0006'}}
+   y_shift {'kN=0.3': {'M2': '-0.0179±0.0008', 'M3': '+0.0000±0.0000', 'F': '-0.0191±0.0007'}, 'kN=0.5': {'M2': '-0.0072±0.0007', 'M3': '-0.0089±0.0006', 'F': '-0.0079±0.0008'}, 'kN=0.7': {'M2': '+0.0089±0.0007', 'M3': '+0.0086±0.0006', 'F': '+0.0074±0.0008'}}
+model_prices {'kN=0.3': (True, True, True, ['L', '1', '1', '0', '0']), 'kN=0.5': (True, True, True, ['L', '1', '1', '0', '0']), 'kN=0.7': (True, True, True, ['L', '1', '1', '0', '0'])}
+   real {'kN=0.3': {'M2': '-0.0074±0.0007', 'M3': '-0.0074±0.0007', 'F': '-0.0077±0.0008'}, 'kN=0.5': {'M2': '-0.0246±0.0010', 'M3': '-0.0246±0.0010', 'F': '-0.0240±0.0011'}, 'kN=0.7': {'M2': '-0.0019±0.0007', 'M3': '-0.0019±0.0007', 'F': '-0.0008±0.0006'}}
+   y_iid {'kN=0.3': {'M2': '+0.0070±0.0006', 'M3': '+0.0070±0.0006', 'F': '+0.0073±0.0006'}, 'kN=0.5': {'M2': '+0.0116±0.0011', 'M3': '+0.0116±0.0011', 'F': '+0.0116±0.0007'}, 'kN=0.7': {'M2': '+0.0123±0.0009', 'M3': '+0.0123±0.0009', 'F': '+0.0126±0.0009'}}
+   y_shift {'kN=0.3': {'M2': '-0.0175±0.0009', 'M3': '-0.0175±0.0009', 'F': '-0.0178±0.0008'}, 'kN=0.5': {'M2': '-0.0049±0.0011', 'M3': '-0.0049±0.0011', 'F': '-0.0046±0.0010'}, 'kN=0.7': {'M2': '+0.0067±0.0007', 'M3': '+0.0067±0.0007', 'F': '+0.0058±0.0008'}}
+cpu 239.351983
