@@ -1,0 +1,4 @@
+# The research code reuses release/ (its evaluator, saved models and frozen hand design).
+-r ../../release/requirements.txt
+# Closed forms for the branch-and-bound upper bounds (src/jr_bounds.py)
+sympy>=1.12

@@ -1,55 +1,77 @@
 # Paper 1 — Evaluation-Guided Design of Coordination Mechanisms for Distributed Energy Resources
 
-**STATUS: SUBMISSION PENDING.** IEEE Trans. Smart Grid, 6 pages, single author (Xun Shao).
-The experimental programme is complete — preregistration frozen, test set opened once, judgment
-applied mechanically — and the manuscript is drafted. It is **not submitted**, and three items
-inside it are deliberately unfinished; see *Before submitting*.
+Lab-internal, private. One joint journal paper (Xun Shao, Ryoichi Inoue, Shinken Takekawa,
+Go Hasegawa; the author list in `manuscript/main.tex`). Two master's theses are written from it,
+one per student, and each needs its own contribution.
 
-## This repository
+The question: can a coordination mechanism for household batteries (DERs) be designed by
+evaluating candidates exactly — social welfare W and the smallest penalty p* that makes
+every household follow its recommendation — rather than by learning one?
 
-Lab-internal, private. One journal paper, written by Xun Shao, Ryoichi Inoue, Shinken Takekawa
-and Go Hasegawa (the author list in `manuscript/main.tex`; the "single author" line above
-predates it). Two master's theses are written from it, one per student, and each needs its own
-contribution.
+## はじめに（学生向け）
 
-| | |
-|---|---|
-| everything outside `thesis_*/` | **shared.** The paper, the evaluator, the stored evidence. Do not overwrite canonical results — a new experiment writes to a new path |
-| `thesis_inoue/` | Inoue's thesis: drafts, own experiments, own results |
-| `thesis_takekawa/` | Takekawa's thesis: drafts, own experiments, own results |
+1. **研究の概要を読む**：この README と、教材の第 0 章。
+2. **教材を選ぶ**（どちらも単独で読めます。Word 版と PDF 版もあります）
+   - [修士A：分散エネルギー協調メカニズムの厳密評価と実現可能性解析](docs/tutorials/master_A.md)
+   - [修士B：厳密評価に基づく分散エネルギー協調メカニズムの設計と学習](docs/tutorials/master_B.md)
+   - Word・PDF・例題の一覧と作り方：[docs/tutorials/README.md](docs/tutorials/README.md)
+3. **コードを取得して準備する**
+   ```bash
+   git clone https://github.com/ss-lab-tut/2026_xun-shao_evaluation-guided.git
+   cd 2026_xun-shao_evaluation-guided/release
+   python -m venv .venv
+   .venv/bin/pip install -r ../research/paper1/requirements.txt   # release/ の依存 + sympy
+   .venv/bin/python -m pytest -q                                 # 22 passed
+   cd ..
+   ```
+4. **例題を実行する**（7 本。数値は教材の本文と一致します）
+   ```bash
+   release/.venv/bin/python docs/tutorials/examples/ex0_two_homes.py
+   ```
+5. **最新の研究結果を見る**：[research/paper1/](research/paper1/README.md)（2026 年 11 月の数学監査と Experiment A・B・C のコード、テスト 12 本、結果）
 
-Keeping each student's own work under their own directory is what lets a thesis committee see,
-from the tree alone, which results are whose.
+自分の実験の出力は `thesis_inoue/` または `thesis_takekawa/` に書いてください。共有の `results/` と `research/paper1/results/` は上書きしません。
 
-The local directory `paper1_evaluation_guided/` this was built from is the frozen record as of
-2026-08; work continues here.
+## Status of the paper
 
-## What this project is
-
-Whether a coordination mechanism for distributed energy resources can be designed by evaluating
-candidates exactly rather than by learning one. The conclusion is an **honest null** for the
-learned mediator as specified, with one preregistered prediction refuted on test. Both are
-reported in `manuscript/main.pdf` §VI — the null is the result, not a failure to get one.
+- `manuscript/` is the **frozen record of the preregistered study** (IEEEtran, 6 pages, written
+  for IEEE Trans. Smart Grid, never submitted). Its result is an honest null for the learned
+  mediator as specified (0 of 8 test environments), with one preregistered prediction refuted on
+  test. It is evidence, not a draft: do not edit it.
+- The November 2026 audit found that the original U and U_c are relaxed values, not exact
+  class ceilings, and added the realizability analysis and Experiments A–C. The code and results
+  are in `research/paper1/`; the tutorials explain them.
+- The journal revision of the manuscript is prepared on a separate branch that is not on GitHub
+  (it is unsubmitted). Ask the supervisor if you need it.
 
 ## Where things are
 
 | | |
 |---|---|
-| `manuscript/` | **the current manuscript.** `main.tex`, `main.pdf` (6 pages, IEEEtran), `figures/`, and `draft.md` — the prose source of record, which carries the number trace and a self-check |
-| `release/` | **the public repository.** Clean, tested, self-contained, with its own `CITATION.cff`, `LICENSE` and git history (merged into this repository unchanged). This is what gets published and archived at Zenodo on acceptance. |
-| `code_as_run/analysis/` | the code exactly as it ran when the reported results were produced. Superseded by `release/` for *use*, kept because `results/` came from these files |
-| `results/` | the reported result files and `logs/` — the raw run logs every number traces back to |
+| `docs/tutorials/` | **the current tutorials** (master's A and B): Markdown source, Word, PDF, the seven worked examples, figures, and the build and link-check scripts |
+| `research/paper1/` | **the current research code**: independent exact evaluator, realizability LP and explicit construction, branch-and-bound upper bounds, Monte Carlo comparison, audits, tests, results, reproduction steps |
+| `release/` | **the citable release of the preregistered study.** Clean, tested, self-contained, with its own `CITATION.cff`, `LICENSE` and git history (merged in unchanged). `research/paper1/` imports its evaluator |
+| `manuscript/` | the frozen manuscript: `main.tex`, `main.pdf`, `figures/`, and `draft.md` (prose source of record, with the number trace) |
+| `results/` | the reported result files and `logs/` — the raw run logs every number of the frozen study traces back to |
+| `code_as_run/analysis/` | the code exactly as it ran when `results/` was produced. Superseded by `release/` for use |
 | `protocol/` | preregistration and audit trail: the frozen specification, the execution protocol with its pre-unsealing predictions, and the dated change log |
-| `provenance/` | the current-state hash manifest for this paper |
-| `vendor/` | the original supplied asset tarball, its README, and `unused_assets/` — provided code this study did not use |
-| `tutorial/` | supplied background documents |
+| `provenance/` | the freeze record and its 54-file hash manifest, the citation audit, and the pre-submission fix note |
+| `vendor/` | the code assets supplied at the start of the study, as received (`der_code_assets.tar.gz` and its README) |
+| `thesis_inoue/`, `thesis_takekawa/` | each student's own drafts, experiments and results |
+
+The two model checkpoints and `frozen_hand_design.json` exist in both `results/` and
+`release/artifacts/` with identical bytes: the first copy is hashed in the freeze manifest, the
+second belongs to the citable release.
 
 ## Reproduction
 
-Use `release/`, **not** `code_as_run/`. See `release/docs/reproduction.md`.
+- The preregistered study: use `release/`, **not** `code_as_run/`. See `release/docs/reproduction.md`.
+- The November 2026 results: see `research/paper1/README.md` (which scripts to run, CPU times,
+  and what was re-run from a fresh clone).
 
-```
-cd release && python -m pytest -q          # 22 tests
+```bash
+cd release && .venv/bin/python -m pytest -q                                   # 22 tests (release/)
+cd ../research/paper1 && ../../release/.venv/bin/python -m pytest -q tests    # 12 tests
 ```
 
 `release/` puts its own `src/` on the path and resolves every file from `__file__`, so it runs
@@ -62,31 +84,22 @@ Three records, in increasing depth:
 
 1. `provenance/PAPER1_SUBMISSION_SHA256.txt` — 54 files hashed: the manuscript, its figures, the
    evidence the number trace names, the raw logs, the code as run, and the protocol.
-   `shasum -a 256 -c` it from this directory.
-2. `manuscript/draft.md` §*Number trace* — every claim in the text against the file it comes
-   from.
+   `shasum -a 256 -c provenance/PAPER1_SUBMISSION_SHA256.txt` from this directory.
+2. `manuscript/draft.md` §*Number trace* — every claim in the frozen text against the file it
+   comes from.
 3. `release/docs/provenance.md` — the release commit, both specification versions with git blob
    and SHA-256, and the four evaluator assets certified byte-identical to the versions that
    produced the reported results.
 
-## Before submitting
-
-Three items are open **in the manuscript text** and need author input, not editing help:
-
-- `main.tex:17` — author affiliation and funding
-- `main.tex:80` — the §II citation set
-- `main.tex:491` — the repository URL in the Reproducibility paragraph
-
-Also outstanding, from the original working notes: `release/LICENSE` is MIT by default and needs
-confirmation; `CITATION.cff` wants an ORCID and a DOI; the README badge URL is unset.
-
-Once those are closed, freeze the state the way paper 3 was frozen — tag it, hash it, and record
-what was sent.
+Files removed in the November 2026 clean-up (the 2026-07 Word tutorials and the loose copies of
+the supplied scripts) remain in the git history; see the clean-up pull request for the list.
 
 ## Do not
 
 - Restructure `release/` internally. It is a citation artifact with its own history; tidying it
   would break the thing it exists to be.
+- Edit or move anything listed in the freeze manifest (`manuscript/`, `results/`,
+  `code_as_run/analysis/`, `protocol/`).
 - Treat `code_as_run/` as runnable. It is the record of what ran, not a way to run it.
-- Re-run experiments to "check" a number. Every reported figure traces to a stored file, and
-  `results/logs/` holds the raw output it came from.
+- Use the test environments of the preregistered study for a new experiment. They were opened
+  once; see `research/paper1/README.md`.
