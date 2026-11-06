@@ -277,3 +277,229 @@ $$
 - 命題 7 は、Method 2（`reports/phase3_methods.md`）が「両群が拘束する範囲が空でなければ、必ずその範囲に入る」ことを保証する。
 - 範囲 $\mathcal B$ の上で厚生がほぼ一定であること（観察 7）と、最適な配分が $\mathcal B$ に入ること（観察 8）は**証明していない**。補題 3 は部分的な説明である。範囲の上では、両群の遵守の価値が $\bar p$ だけで決まり、配分を動かしても誘惑の構造は変わらない。
 - 誘惑を等しくすること自体は、最適性の条件ではない。$\mathcal B = \emptyset$ の環境では、均衡配分は最適から離れる（`counterexamples.md` §8）。
+
+## 11. 拘束の軌跡の上の厚生（Phase 3.5。観察 7 の説明）
+
+（2026-11-06 に追加。実装は `src/locus.py`、検証は `experiments/p35_locus_theory.py`。）
+
+### 11.1 記号
+
+群を一つ固定する。$b = 1 - s - a = (1-p)(1-\pi_0)$ は「高価格期に HOLD を推薦され、発電もない（空のまま残る）」確率である。
+
+- $\zeta_1 = P_{01}/(P_{01} + P_{10})$：高価格の定常確率。
+- $e = P_{11} + P_{10}\rho$、$\rho = \dfrac{(1-p)\gamma P_{01}}{1 - (1-p)\gamma P_{00}}$（系 2 と同じ）。
+- $\varepsilon = P_{11} + P_{10}\dfrac{(1-p) P_{01}}{1 - (1-p) P_{00}}$：$e$ の式で $\gamma = 1$ としたもの。$\gamma e < e \le \varepsilon < 1$ である。
+- $\chi = 1 - \dfrac{\varepsilon}{\gamma e}$：割引の差。$\chi \le 1 - 1/\gamma < 0$ で、$\gamma \to 1$ のとき $\chi \to 0$。凍結した定数（$\gamma = 0.95$）では、96 環境のすべての群で $\chi \in [-0.068, -0.055]$、$\chi^2 \in [0.0030, 0.0046]$。
+- $r_{\mathrm S0}(C)$：$C$ 台が売るときに空の家庭が売る報酬（$x$ によらない部分）。$r_{\mathrm H}$：HOLD の報酬。原稿の価格影響の係数 $\kappa$ と区別するため、割引の差は $\chi$ と書く（コードでは `kappa`）。
+
+### 11.2 補題 4（定常状態の「空」の確率は、$\varphi(1)$ の割引なし版である）
+
+**主張。** 推薦を守る家庭の定常分布で
+
+$$
+P(x = 1,\ z = 1) = \zeta_1\Bigl[1 - \frac{\varepsilon s}{1 - \varepsilon b}\Bigr],
+\qquad\text{一方}\qquad
+\varphi(1) = \frac{s}{1 - \gamma e b}.
+$$
+
+すなわち、高価格期に空でいる条件付き確率は $\varepsilon\cdot\varphi(1)|_{\gamma = 1}$ に等しい。厚生は割引なしの結合で、執行は割引ありの結合で決まる。
+
+**証明。** 期首の状態 $(x, z)$ の定常確率を $m_z = P(x = 1, z)$ とする。第 0 節の表から、高価格期の終わりに充電済みである質量は $X = m_1 b + \zeta_1 a$、低価格期の終わりでは $Y = m_0(1 - p) + \zeta_0 p$（$\zeta_0 = 1 - \zeta_1$）である。価格の遷移により $m_1 = P_{11}X + P_{01}Y$、$m_0 = P_{10}X + P_{00}Y$。第 2 式から $m_0$ を消すと
+
+$$
+Y = \frac{(1-p)P_{10}X + \zeta_0 p}{1 - (1-p)P_{00}},\qquad m_1 = \varepsilon X + c_0,\quad c_0 = \frac{P_{01}\zeta_0 p}{1 - (1-p)P_{00}} .
+$$
+
+定常性 $\zeta_0 P_{01} = \zeta_1 P_{10}$ と $1 - \varepsilon = \dfrac{P_{10}p}{1 - (1-p)P_{00}}$ から $c_0 = \zeta_1(1 - \varepsilon)$。$X$ を代入すると $m_1(1 - \varepsilon b) = \zeta_1\bigl(1 - \varepsilon(1 - a)\bigr) = \zeta_1\bigl(1 - \varepsilon(s + b)\bigr)$。$\varphi(1)$ の式は命題 3 (a) の第 1 式に $\varphi(0) = \rho\varphi(1)$ を代入したもの（系 2 の証明と同じ）。$\square$
+
+**系（厚生の単調性の別証）。** 補題 2 より $w = A(s) + (c_{\mathrm b} - d)\, s\, m_1$ で、$\partial m_1/\partial b = -\zeta_1\varepsilon^2 s/(1 - \varepsilon b)^2 \le 0$。$b$ を下げる（$a$ を上げる）と厚生は上がる（原稿の Lemma 1）。この式は $b \le 1$ のすべての実数 $b$ で定義され、符号は変わらない。
+
+### 11.3 命題 8（拘束の軌跡の上の厚生は、共通の傾きの一次式と $O(\chi^2)$ の項の和）
+
+**主張。** 群の点 $(s, a)$、$s > 0$ で $h_1(s, a) = \bar p$ とする。$\Psi_1^* = c_{11H} - \bar p$（補題 3 より、軌跡の上での $z = 1$ の遵守価値）と書く。このとき $b = b(s) := \dfrac{1}{\gamma e} - \dfrac{s}{\gamma\theta}$ は $s$ の一次式で、
+
+$$
+w(s) = K + \sigma s - H(s),\qquad
+\sigma = \zeta_1\bigl[\bar p + r_{\mathrm S0}(k) - r_{\mathrm S0}(k+1)\bigr],\qquad
+H(s) = \frac{\zeta_1 (\Psi_1^*)^2\,\chi^2}{(c_{\mathrm b} - d)\,\varepsilon\,\bigl(1 - \varepsilon b(s)\bigr)},
+$$
+
+$K = A(0) + \zeta_1\Psi_1^*\gamma\theta\chi/\varepsilon$。
+
+- $\sigma$ は $d_g$・$p_g$ を含まない。**二つの群で同じ値**である（$\bar p$、$N$、$k$、$P_Z$ だけで決まる）。
+- $H > 0$、$H'(s) = -\zeta_1\Psi_1^*\chi^2/(1 - \varepsilon b(s))^2 < 0$。$H$ は $s$ について凸。
+- $\chi = 0$（$\gamma = 1$ の極限）なら $H \equiv 0$ で、$w$ は $s$ の一次式になる。
+
+**証明。** 系 2 の証明から、$h_1 = \bar p$ は $e\varphi(1) = \theta$、すなわち $1 - \gamma e b = e s/\theta$ と同値で、$b(s)$ の式が出る。これを $1 - \varepsilon b$ に代入すると $1 - \varepsilon b = \chi + \dfrac{\varepsilon}{\gamma\theta}s$。補題 4 と補題 2 から
+
+$$
+w = A(s) + (c_{\mathrm b} - d)\zeta_1 s - (c_{\mathrm b} - d)\zeta_1\frac{\varepsilon s^2}{\chi + \varepsilon s/(\gamma\theta)} .
+$$
+
+最後の分数を $s$ について割り算すると $\dfrac{\varepsilon s^2}{\chi + \varepsilon s/(\gamma\theta)} = \gamma\theta\Bigl[s - \dfrac{\gamma\theta\chi}{\varepsilon} + \dfrac{\gamma\theta\chi^2}{\varepsilon(1 - \varepsilon b)}\Bigr]$。$(c_{\mathrm b} - d)\gamma\theta = \Psi_1^*$ を使うと $H$ と $K$ の式になり、$s$ の係数は $\zeta_1\bigl[r_{\mathrm S0}(k) - r_{\mathrm H} + (c_{\mathrm b} - d) - \Psi_1^*\bigr]$ になる。$c_{11H} = r_{\mathrm S0}(k+1) + (c_{\mathrm b} - d) - r_{\mathrm H}$（充電済みの家庭が 1 台余分に売る今期の差）なので、この係数は $\zeta_1[\bar p + r_{\mathrm S0}(k) - r_{\mathrm S0}(k+1)]$ に等しい。$H'$ は $b'(s) = -1/(\gamma\theta)$ から直接計算する。$\square$
+
+**解釈。** 拘束の軌跡の上では、遵守の価値が許容値で固定される（補題 3）。そのため、売却を 1 単位増やしたときの厚生の増分は、「許容値 + 1 台余分に売ることの価格影響」に高価格の頻度を掛けたもので、群の性質（劣化費用・発電確率）によらない。群の違いは、割引ありと割引なしの結合のずれ $\chi$ を通じて、2 次の項 $H$ にだけ現れる。
+
+**数値の確認**（`p35_locus_theory.json`）：
+
+- 分解の式と評価器 `Group.W` の差は最大 $2\times10^{-16}$、分解の恒等式の誤差は $2\times10^{-14}$。
+- 二つの群の $\sigma$ の差は最大 $3\times10^{-16}$。
+
+### 11.4 両群が拘束する範囲での厚生の変動（観察 7 の説明）
+
+**条件 (L)（軌跡の条件）。** 軌跡の上の他の二つの誘惑 $h_0^* = c_{10H} - \gamma(c_{\mathrm b} - d)(P_{00}\rho + P_{01})\theta/e$ と $\ell_1^* = c_{011S} + \Psi_1^*$ が $\bar p$ 以下である。補題 3 により、どちらも $(s, a)$ によらない定数なので、環境ごとに一度の比較で判定できる。下の (C1')・(C2') が成り立てば (L) も成り立つ。
+
+**系 5。** 両群が (L) を満たし、配分 $t$ で両群が拘束する（$t \in \mathcal B$）とき、緩和問題の配分固定の最適値は
+
+$$
+F(t) = \text{定数} - n_L H_L\bigl(s_L(t)\bigr) - n_H H_H\bigl(s_H(t)\bigr),
+\qquad
+\frac{dF}{dt} = \zeta_1\Bigl[\frac{\Psi_{1,L}^*\chi_L^2}{(1 - \varepsilon_L b_L)^2} - \frac{\Psi_{1,H}^*\chi_H^2}{(1 - \varepsilon_H b_H)^2}\Bigr].
+$$
+
+したがって次が言える。
+
+- **$\mathcal B$ の上の厚生は厳密には一定ではない。** 一定になるのは、二つの項が恒等的に等しいとき（$\gamma \to 1$ の極限など）だけである。
+- 変動は 2 次の量 $\chi^2 = O\bigl((1-\gamma)^2\bigr)$ に比例する。
+- 上界：$|F(t_1) - F(t_2)| \le |t_1 - t_2|\,\zeta_1 \max_g \Psi_{1,g}^*\chi_g^2/(1 - \varepsilon_g \bar b_g)^2$（$\bar b_g$ は区間の上の $b_g$ の最大で、1 以下）。
+
+**証明。** (L) のもとで、命題 5 の $a_{\mathrm{hi}}$ は $h_1$ の根で決まる。$h_0$ は $a$ について増加し、軌跡の上で $h_0^* \le \bar p$ なので、$h_1$ より先に許容値に達することはない。$\ell_1^* \le \bar p$ なので、その点は実行可能である。$\sigma$ の項は $n_L s_L + n_H s_H = k$ により定数になる。$\square$
+
+**数値の確認**（$\mathcal B$ が空でない 82 環境）：
+
+- 公式と $F(t)$ の差は最大 $6\times10^{-16}$（手設計の厚生に対する比）。
+- 変動の実測は最大 $4.0\times10^{-5}$。公式（区間 $[\tau_H, \tau_L]$ の全体）では最大 $5.6\times10^{-5}$。後者が大きい 2 環境（C の $N = 18$・$k = 5$、D の $N = 26$・$k = 9$）では、区間の一部が実行不可能（$a_{\mathrm{hi}} < a_{\min}$）。
+- 上の上界は $2.9\times10^{-6}$〜$2.4\times10^{-4}$ で、すべての環境で実測を上回る。
+- $H$ そのものの大きさは手設計の厚生の $1.5\times10^{-4}$〜$8.5\times10^{-4}$ で、変動はさらに小さい。
+
+### 11.5 (C1)・(C2) より鋭い一様条件 (C1')・(C2')
+
+命題 4 の (C1)・(C2) は、$\varphi \le 1$ だけを使っていた。$\varphi(0) = \rho\varphi(1)$ が常に成り立つ（$z = 0$ の式は機構を含まない）ことを使うと、次の (C1')・(C2') が、すべての $(s, a)$ で $h_1 \ge h_0$、$h_1 \ge \ell_1$ を保証する。
+
+$$
+\text{(C1')}\ \ c_{11H} - c_{10H} \ \ge\ \gamma(c_{\mathrm b} - d)\max(0, P_{11} - P_{01})(1 - \rho),
+\qquad
+\text{(C2')}\ \ c_{11H} - c_{011S} \ \ge\ 2\gamma(c_{\mathrm b} - d)\,e .
+$$
+
+**証明。** $\Psi_1 = \gamma(c_{\mathrm b} - d)e\varphi(1)$、$\Psi_0 = \gamma(c_{\mathrm b} - d)(P_{00}\rho + P_{01})\varphi(1)$ である。差は $\Psi_1 - \Psi_0 = \gamma(c_{\mathrm b} - d)(P_{11} - P_{01})(1 - \rho)\varphi(1)$（$P_{10} - P_{00} = -(P_{11} - P_{01})$ を使う）。$0 \le \varphi(1) \le 1$、$0 \le \rho < 1$ から主張が出る（(C1') の右辺が 0 のときは $c_{11H} - c_{10H} \ge 0$ を使う。凍結した定数では 1.05 以上）。$\square$
+
+**判定の性質。** (C1')・(C2') は機構によらない定数の不等式なので、環境ごとに一度の計算で判定できる。これは**その環境についての証明**になる（$(s, a)$ の格子での確認ではない）。
+
+- 開発・C・D の 96 環境では、すべての群で成り立つ。余裕の最小は 0.60（C1'）・0.36（C2'）で、浮動小数点の誤差より十分大きい。
+- 元の (C2) は 192 群のうち 69 群で成り立たなかった。したがって Phase 3 の命題 7 は、96 環境のうち 35 環境でしか前提が証明されておらず、残りは格子での確認（`p3_check_h1.json`）だった。
+- (C1')・(C2') により、**命題 7 の前提は 96 環境すべてで証明された**ことになる。ただし、一般の環境について成り立つわけではない（反例 4：乱数の環境の 0.15% で $\ell_1$ が最大）。
+
+## 12. 命題 9（上からの包絡）と、均衡配分の誤差の保証
+
+**記号。** $w_g^{\text{ext}}(s) = w_g\bigl(s, b_g(s)\bigr)$ は、命題 8 の軌跡の式を、$b_g(s) \le 1$ のすべての $s$ に延長したものである（$a = 1 - s - b_g(s)$ は $[a_{\min}, a_{\max}]$ の外でもよい）。$W_{\text{ext}}(t) = n_L w_L^{\text{ext}}(s_L(t)) + n_H w_H^{\text{ext}}(s_H(t))$ と書く。
+
+**命題 9。** 緩和問題の配分固定の最適値 $F(t)$ は、実行可能なすべての $t$ で $F(t) \le W_{\text{ext}}(t)$ を満たす。等号は、両群が $h_1$ で拘束する $t$ で成り立つ。この命題に (C1)・(C2) は要らない。
+
+**証明。** 実行可能な点では $p_g \le \bar p$ なので、$h_1 \le \bar p$ である。$s > 0$ で、$h_1 = c_{11H} - \gamma(c_{\mathrm b} - d)e\,s/(1 - \gamma e b)$ は $b < 1/(\gamma e)$ の範囲で $b$ について狭義減少する。したがって実際の $b_g \ge b_g(s_g)$ であり、$b_g(s_g) \le b_g \le 1$ となる。補題 4 の系から $w$ は $b$ について非増加なので、$w_g(s_g, b_g) \le w_g^{\text{ext}}(s_g)$ が成り立つ。$s_g = 0$ では両辺とも $A(0)$ である。$\square$
+
+**系 6（均衡配分の誤差の事前保証）。** $q = p^{\text{full}}(t_b) > \bar p$ で、(L) が成り立ち、$t_b$ が実行可能だとする。このとき
+
+$$
+U_{\mathcal R}(\bar p) - F(t_b) \ \le\ \Gamma := \max_{t \in T^*} W_{\text{ext}}(t) - W_{\text{ext}}(t_b),
+\qquad T^* = \{t : b_L(s_L(t)) \le 1,\ b_H(s_H(t)) \le 1\}.
+$$
+
+$W_{\text{ext}}$ は $t$ について凹である（$H_g$ が凸だから）。停留点 $t_{\text{ext}}$ は、次の **$t$ の一次方程式**の解として閉形式で求まる。
+
+$$
+\sqrt{\Psi_{1,L}^*}\,|\chi_L|\,\bigl(1 - \varepsilon_H b_H\bigr) = \sqrt{\Psi_{1,H}^*}\,|\chi_H|\,\bigl(1 - \varepsilon_L b_L\bigr)
+$$
+
+$\mathcal F \subset \mathcal R$ なので、Method 2 の点が LP で実現可能なら、$U_{\mathcal F} - W(\text{Method 2}) \le \Gamma$ も成り立つ。
+
+**証明。** $t_b \in \mathcal B$ で (L) が成り立つので $F(t_b) = W_{\text{ext}}(t_b)$（系 5）。命題 9 から $U_{\mathcal R} = \max_t F(t) \le \max_{T^*} W_{\text{ext}}$。凹性は、$1 - \varepsilon b_g(s)$ が $s$ の正の一次式であることから従う。停留条件は $H_L'(s_L) = H_H'(s_H)$ の両辺の平方根をとったもので、$1 - \varepsilon_g b_g$ が $t$ の一次式なので一次方程式になる。$\square$
+
+**数値の確認**（$\mathcal B$ が空でない 82 環境）：
+
+- $\Gamma$ は最大 $8.3\times10^{-6}$（手設計の厚生に対する比）で、実際の差（`solve_R_fine` との差）は最大 $8.1\times10^{-6}$。保証は 82/82 で成り立った。
+- 閉形式の $t_{\text{ext}}$ と、数値で求めた最大点の差は $4\times10^{-6}$ 以下だった。差がこの程度残るのは、関数が平らで、数値の最大点の位置が定まりにくいためである。
+
+## 13. 定理 2（両群が拘束する場合の、緩和問題の最適な配分）
+
+**条件 (S)（境界での傾き）。** 余裕のある枝 $w_g^{\text{free}}(s) = w_g(s, a_{\max}(s))$ の傾きが、境界で共通の傾き $\sigma$ を超えない。
+
+$$
+\sigma \ \ge\ w_L^{\text{free}\,\prime}\bigl(s_L(\tau_L)\bigr)\ \ (\tau_L < t_{\text{hi}}\ \text{のとき}),
+\qquad
+\sigma \ \ge\ w_H^{\text{free}\,\prime}\bigl(s_H(\tau_H)\bigr)\ \ (\tau_H > t_{\text{lo}}\ \text{のとき}).
+$$
+
+- $\tau_L$：L 群が完全優先でちょうど許容値に達する配分。$t < \tau_L$ で L 群が拘束する。
+- $\tau_H$：同じく H 群の配分。$t > \tau_H$ で H 群が拘束する。$\mathcal B = (\tau_H, \tau_L)$。
+
+$w^{\text{free}}$ は閉形式で書ける。$u = 1 - \varepsilon(1-p)$ として、$s \le 1 - p$ では $w^{\text{free}} = A(s) + (c_{\mathrm b} - d)\zeta_1 u s/(u + \varepsilon s)$、$s \ge 1 - p$ では $w^{\text{free}} = A(s) + (c_{\mathrm b} - d)\zeta_1 s(1 - \varepsilon s)$ である。どちらの区間でも凹で、$s = 1 - p$ で傾きは下に跳ぶ（$u^2 \ge 1 - 2\varepsilon(1-p)$）。したがって $w^{\text{free}}$ は凹である。
+
+**定理 2。** 両群で (C1')・(C2')・(L) が成り立ち、実行可能な $t$ の集合が区間で、$\mathcal B \ne \emptyset$ で、(S) が成り立つとする。このとき、緩和問題の最適な配分は
+
+$$
+t^* = \operatorname{clip}\bigl(t_{\text{ext}},\ \overline{\mathcal B} \cap \text{実行可能な区間}\bigr)
+$$
+
+であり、最適値は $W_{\text{ext}}(t^*)$ に等しい。
+
+**証明。**
+
+- **$t \ge \tau_L$ の範囲。** L 群は余裕があり、H 群は拘束する。(L) により H 群の点は軌跡の上にある。命題 8 から $F'(t) = w_L^{\text{free}\,\prime}(s_L) - \sigma + H_H'(s_H)$ である。$H_H' < 0$ で、$w^{\text{free}}$ の凹性から $w_L^{\text{free}\,\prime}(s_L) \le w_L^{\text{free}\,\prime}(s_L(\tau_L))$ なので、(S) により $F' \le 0$ となる。
+- **$t \le \tau_H$ の範囲。** 同様に $F' = \sigma - H_L'(s_L) - w_H^{\text{free}\,\prime}(s_H) \ge 0$。
+- **$\overline{\mathcal B}$ の上。** $F = W_{\text{ext}}$ で、これは凹である。
+- $F$ は実行可能な区間の上で連続なので、最大点は $\overline{\mathcal B}$ の中にあり、$W_{\text{ext}}$ の凹性から $t^*$ になる。$\square$
+
+**含意。**
+
+- 観察 8（最適な配分は $\mathcal B$ にある）は、(S) のもとで証明された。
+- **均衡配分 $t_b$ は、最適な配分 $t^*$ そのものではない。** 両者は一般に異なる（82 環境で $|t_b - t^*|$ は最大 0.52）。厚生の差は $\Gamma$ 以下である。
+- $\mathcal B$ の中の点はどれも、最適から $O(\chi^2)$ しか離れない。均衡は、その中の一点を、パラメータを使わずに選ぶ規則である。
+
+**数値の確認**（82 環境）：
+
+- (S) の余裕の最小は 0.091 で、違反は 0。
+- $F(t^*)$ と `solve_R_fine` の最適値の差は $-4\times10^{-16}$〜$+1.6\times10^{-12}$（手設計の厚生に対する比）。閉形式の $t^*$ が数値探索と同じ最適値を与えた。
+- 実行可能な $t$ の集合は、96 環境すべてで区間だった（4001 点の格子で確認）。
+
+## 14. 命題 11（両群が拘束する範囲が空の場合）
+
+**主張。** 両群で (C1')・(C2')・(L) が成り立ち、$q = p^{\text{full}}(t_b) \le \bar p$（$\mathcal B = \emptyset$）とする。
+
+- 命題 7 より $\tau_L \le \tau_H$ で、余裕の区間 $[\tau_L, \tau_H]$ では両群とも完全優先が実行可能である。
+- $F_{\text{free}}(t) = \sum_g n_g w_g^{\text{free}}(s_g(t))$（執行の制約なしの配分固定の厚生）は $t$ について凹である。その最大点を $t_\infty$ とする。
+
+このとき次が成り立つ。
+
+- (a) すべての実行可能な $t$ で $F(t) \le F_{\text{free}}(t)$。等号は余裕の区間で成り立つ。
+- (b) $t_\infty \in [\tau_L, \tau_H]$ なら、$t_\infty$ が緩和問題の最適である。最適点で執行の制約は効かない（制約なしの最適がそのまま実行できる）。
+- (c) $t_\infty < \tau_L$ で、$\sigma \ge w_H^{\text{free}\,\prime}\bigl(s_H(\tau_L)\bigr)$ なら、$\tau_L$ が最適である。$t_\infty > \tau_H$ の場合も、$\sigma \ge w_L^{\text{free}\,\prime}\bigl(s_L(\tau_H)\bigr)$ なら $\tau_H$ が最適である。
+
+したがって、条件のもとで最適な配分は $t^* = \operatorname{clip}(t_\infty, [\tau_L, \tau_H])$ である。
+
+**証明。**
+
+- (a)：制約は $a_g$ を下げるだけで、$w$ は $a$ について非減少（Lemma 1）。
+- (b)：(a) と、$t_\infty$ が $F_{\text{free}}$ の最大点であることから従う。
+- (c)：$t \ge \tau_L$ では、$F(t) \le F_{\text{free}}(t) \le F_{\text{free}}(\tau_L) = F(\tau_L)$（$F_{\text{free}}$ は $t > t_\infty$ で減少する）。$t < \tau_L$ では L 群が拘束し、H 群には余裕があるので、$F' = \sigma - H_L'(s_L) - w_H^{\text{free}\,\prime}(s_H) \ge \sigma - w_H^{\text{free}\,\prime}(s_H(\tau_L)) \ge 0$（$s_H(t) > s_H(\tau_L)$ と凹性）。$\square$
+
+**なぜ均衡配分が最適でなくなるか。** $\mathcal B = \emptyset$ のとき、$t_b$ は余裕の区間の中の一点にすぎない（14 環境すべてで $t_b \in [\tau_L, \tau_H]$）。そこでは執行の制約が効いておらず、厚生の微分 $F_{\text{free}}'(t) = 0$（すなわち $w_L^{\text{free}\,\prime}(s_L) = w_H^{\text{free}\,\prime}(s_H)$）が配分を決める。誘惑が等しいことは、この条件と関係がない。
+
+**数値の確認**（14 環境）：
+
+- (b) が 2 環境、(c) の $t_\infty < \tau_L$ が 12 環境だった。(c) の条件の余裕の最小は 0.078 以上。
+- $\operatorname{clip}(t_\infty, [\tau_L, \tau_H])$ の厚生と `solve_R_fine` の差は $-6\times10^{-10}$〜$0$（手設計の厚生に対する比。負は 1 次元探索より良いことを意味する）。一方、均衡配分の差は $3\times10^{-6}$〜$3.4\times10^{-3}$ だった。
+- $t_\infty$ は、$F_{\text{free}}'$（閉形式）の根を Brent 法で求める。$s \le 1 - p$ の範囲では、停留条件 $\sqrt{c_{\mathrm b} - d_L}\,u_L(u_H + \varepsilon_H s_H) = \sqrt{c_{\mathrm b} - d_H}\,u_H(u_L + \varepsilon_L s_L)$ は $t$ の一次方程式である。
+
+## 15. まとめ：何が厳密で、何が近似か
+
+| 主張 | 種類 | 前提 |
+|---|---|---|
+| 軌跡の上の厚生の式（命題 8）、傾き $\sigma$ が群によらないこと | 証明（一般） | $h_1 = \bar p$ の点 |
+| $\mathcal B$ の上で厚生は厳密には一定でなく、変動は $O(\chi^2)$（系 5） | 証明 | (L) |
+| $F \le W_{\text{ext}}$（命題 9）と、均衡配分の誤差の事前保証 $\Gamma$（系 6） | 証明 | 命題 9 は前提なし。系 6 は $q > \bar p$ と (L) |
+| 最適な配分は $\overline{\mathcal B}$ にあり、閉形式の $t^*$ で与えられる（定理 2） | 条件つきの証明 | (C1')・(C2')・(L)・(S)・実行可能な区間 |
+| $\mathcal B = \emptyset$ のときの最適な配分 $\operatorname{clip}(t_\infty, \cdot)$（命題 11） | 条件つきの証明 | (C1')・(C2')・(L)・(c) の傾きの条件 |
+| 96 環境での (C1')・(C2')・(L)・(S) の成立 | 環境ごとの定数の不等式の評価（各環境については証明。一般の環境では保証しない） | — |
+| 実行可能な $t$ の集合が区間であること | 格子での数値確認だけ | — |
+| 緩和問題 $\mathcal R$ の結果を実現可能な集合 $\mathcal F$ に移すこと | LP による環境ごとの確認だけ | — |
