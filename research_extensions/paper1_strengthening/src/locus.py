@@ -159,3 +159,23 @@ def F_free(env, LL, LH, t):
     return float(env.nL * LL.w_free(t / env.nL) + env.nH * LH.w_free((env.k - t) / env.nH))
 
 
+
+
+def W_ext(env, LL, LH, t):
+    return float(env.nL * LL.w(t / env.nL) + env.nH * LH.w((env.k - t) / env.nH))
+
+
+def gamma_bound(env, LL, LH, tb, n=200001):
+    """Gamma of Corollary 6: max over T* of W_ext minus W_ext(t_b) (absolute, not normalised).
+    W_ext is concave on T*; dense grid plus bounded refinement around the best grid point."""
+    from scipy.optimize import minimize_scalar
+    tlo, thi = O.t_range(env)
+    tt = np.linspace(tlo, thi, n)
+    ok = (LL.b(tt / env.nL) <= 1) & (LH.b((env.k - tt) / env.nH) <= 1)
+    tt = tt[ok]
+    We = env.nL * LL.w(tt / env.nL) + env.nH * LH.w((env.k - tt) / env.nH)
+    i = int(np.argmax(We))
+    res = minimize_scalar(lambda x: -W_ext(env, LL, LH, x), bounds=(tt[max(0, i - 1)], tt[min(tt.size - 1, i + 1)]),
+                          method="bounded", options=dict(xatol=1e-13))
+    Wmax = max(-res.fun, float(We[i]))
+    return Wmax - W_ext(env, LL, LH, tb)

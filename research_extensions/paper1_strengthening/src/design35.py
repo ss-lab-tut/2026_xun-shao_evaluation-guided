@@ -126,7 +126,7 @@ def verify(env, pi, pbar, hp=True):
     return out
 
 
-def finish_v2(env, pi, pi_h, pbar, hp=True):
+def finish_v2(env, pi, pi_h, pbar, hp=True, keep_mech=False):
     """Version-2 common stage. `pi` must already be designed at pbar - margin. Returns the record of
     the accepted stage ('rule', 'repair', 'hand') and every attempt."""
     t0 = _now()
@@ -148,11 +148,12 @@ def finish_v2(env, pi, pi_h, pbar, hp=True):
     final = None
     for stage, lam, p_ in stage_pis:
         v = verify(env, p_, pbar, hp=hp)
-        v.pop("_mech")
+        mech = v.pop("_mech")
         v.update(stage=stage, **{"lambda": float(lam)})
         attempts.append(v)
         if v["accepted"]:
             final = v
+            final_mech = mech
             break
     out = dict(lp_t_rule=float(tlp), attempts=attempts, cpu_s=_now() - t0)
     if final is None:
@@ -163,4 +164,6 @@ def finish_v2(env, pi, pi_h, pbar, hp=True):
             "induced_err", "lambda")})
         if hp:
             out.update(hp_p_exact=final["hp_p_exact"], hp_margin=final["hp_margin"], hp_W=final["hp_W"])
+        if keep_mech:
+            out["_mech"] = final_mech
     return out
