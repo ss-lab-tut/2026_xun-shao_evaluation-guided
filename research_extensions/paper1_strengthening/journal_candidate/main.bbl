@@ -247,4 +247,9 @@ E.~Budish, Y.-K. Che, F.~Kojima, and P.~Milgrom, ``Designing random allocation
   mechanisms: Theory and applications,'' \emph{Amer. Econ. Rev.}, vol. 103,
   no.~2, pp. 585--623, 2013.
 
+\bibitem{zaheer2017}
+M.~Zaheer, S.~Kottur, S.~Ravanbakhsh, B.~P\'oczos, R.~Salakhutdinov, and A.~J.
+  Smola, ``Deep {S}ets,'' in \emph{Adv. Neural Inf. Process. Syst.}, vol.~30,
+  2017, pp. 3391--3401.
+
 \end{thebibliography}

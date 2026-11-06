@@ -267,6 +267,49 @@ with open(JC / "numbers.tex", "a") as f:
         val = str(v) if isinstance(v, int) else "%.2f" % v
         f.write(f"\\newcommand{{\\n{k}}}{{\\ensuremath{{{val}}}}}\n")
         NUM[k] = val
-        SRC[k] = "pool d_L>0 (M3 p*/rho_1) or p3_compare_sens.json (d_L>0)"
+        SRC[k] = ("p35_numerics.json, pool d_L>0 (57): Method 3 p*_exact / rho_1 (rho_1 = 2.6, gross high-regime price)"
+                  if k.startswith("pbarOverRho") else
+                  "p3_compare_sens.json, d_L>0 (17): mean gain over hand at p*_hand + level")
+
+
+# ------------------------------------------------------------------ Method 3 version 3 (p37_method3_v3.json)
+def _v3():
+    d = load("p37_method3_v3.json")
+    out = {}
+    same = d["pool"] + d["timing"] + d["E"]
+    out["vthreeSameN"] = len(same)
+    out["vthreeSameMaxDiff"] = float(max(abs(r["dW_v3_minus_v2"]) for r in same))
+    p4 = d["phase4"]
+    out["vthreeFourN"] = len(p4)
+    out["vthreeFourApplicable"] = sum(bool(r["applicable"]) for r in p4)
+    out["vthreeFourHandVtwo"] = sum(r["v2"]["stage"] == "hand" for r in p4)
+    out["vthreeFourHandVthree"] = sum(r.get("method") == "HAND" for r in p4)
+    out["vthreeFourCert"] = sum(r["status"] == "ok" for r in p4)
+    out["vthreeFourGapVtwo"] = float(max((r["W_F"] - r["v2"]["W"]) / r["W_hand"] for r in p4))
+    out["vthreeFourGapVthree"] = float(max((r["W_F"] - r["W"]) / r["W_hand"] for r in p4))
+    out["vthreeFourGainMax"] = float(max(r["dW_v3_minus_v2"] / r["W_hand"] for r in p4))
+    st = d["stress"]
+    below = [r for r in st if r["case"] == "below_hand"]
+    out["vthreeStressN"] = len(below)
+    out["vthreeStressHandRejected"] = sum(not r["hand_certified"] for r in below)
+    out["vthreeStressCert"] = sum(r["status"] == "ok" for r in below)
+    out["vthreeZeroNone"] = sum(r["status"] == "no_certified_mechanism" for r in st if r["case"] == "zero")
+    out["vthreeWallPool"] = float(np.mean([r["wall_s"] for r in d["pool"]]))
+    out["vthreeWallFour"] = float(np.mean([r["wall_s"] for r in p4]))
+    return out
+
+
+with open(JC / "numbers.tex", "a") as f:
+    for k, v in _v3().items():
+        if isinstance(v, (int, np.integer)):
+            val = str(int(v))
+        elif "Gap" in k or "Diff" in k or "Gain" in k:
+            mant, ex = ("%.1e" % v).split("e") if v != 0 else ("0", "0")
+            val = "0" if v == 0 else f"{mant}\\times10^{{{int(ex)}}}"
+        else:
+            val = "%.2f" % v
+        f.write(f"\\newcommand{{\\n{k}}}{{\\ensuremath{{{val}}}}}\n")
+        NUM[k] = val
+        SRC[k] = "p37_method3_v3.json (Method 3 version 3 regression and fallback check, 2026-11-07)"
 json.dump(dict(values={k: (v if isinstance(v, (str, int)) else float(v)) for k, v in NUM.items()}, sources=SRC),
           open(JC / "numbers.json", "w"), indent=1, default=float)

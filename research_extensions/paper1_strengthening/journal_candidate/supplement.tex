@@ -1,0 +1,612 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\sell}{\textup{\textsc{sell}}}
+\newcommand{\hold}{\textup{\textsc{hold}}}
+\newcommand{\cb}{c_{\mathrm b}}
+\newcommand{\vh}{v_{\mathrm h}}
+\newcommand{\Wext}{W_{\mathrm{ext}}}
+\newcommand{\free}{\mathrm{free}}
+\newcommand{\plim}{p^{\lim}}
+
+\theoremstyle{plain}
+\newtheorem*{claim}{Claim}
+\newtheorem{slemma}{Lemma}
+\renewcommand{\theslemma}{S\arabic{slemma}}
+\newtheorem{sprop}{Proposition}
+\renewcommand{\thesprop}{S\arabic{sprop}}
+\theoremstyle{remark}
+\newtheorem*{rem}{Remark}
+
+\title{Complete proofs for\\ ``Enforcement-Constrained Recommendation for Distributed Energy
+Resources: Exact Evaluation, Structure of the Optimal Split, and Verified Mechanism Construction''}
+\author{Companion document to the manuscript (draft of 2026-11-07)}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent This document gives complete proofs of every mathematical statement of the manuscript, with
+the manuscript's numbering (Propositions 1--8, Lemmas 1--4, Theorems 1--2, Corollary 1,
+Conditions 1--3). Auxiliary lemmas are numbered S1, S2, \dots{} Section~\ref{s:status} lists
+what is proved in general, what is proved per environment by evaluating an inequality between
+constants, and what is only checked numerically. Equation numbers such as (1) refer to the
+manuscript.
+
+\tableofcontents
+
+% =====================================================================
+\section{Setting, notation and standing assumptions}\label{s:setting}
+
+\paragraph{Model.} $N$ batteries in two groups $g\in\{L,H\}$, $n_L+n_H=N$; price regime
+$z\in\{0,1\}$, a Markov chain with transition matrix $P=(P_{zz'})$, $0<P_{01},P_{10}<1$, stationary
+probabilities $\zeta_1=P_{01}/(P_{01}+P_{10})$, $\zeta_0=1-\zeta_1$. Private state of charge
+$x_i\in\{0,1\}$; public shock $y_i\sim\mathrm{Bern}(p_g)$, $0<p_g<1$, independent across batteries,
+periods and of $z$. With $C$ sellers the stage reward is (1):
+$r^{S}(x;C)=\rho_z-2\kappa C/N-c(x)-\eta C^2/N^2$ with $c(1)=d_g$, $c(0)=\cb$, for \sell, and
+$r^{H}(C)=\vh-\eta C^2/N^2$ for \hold. Throughout $d_g<\cb$ and $\gamma\in(0,1)$. Dynamics: \sell{}
+empties the battery; \hold{} leaves $x'=\mathbf 1\{x=1\vee y=1\}$.
+
+\paragraph{Mechanisms.} Class $\cM$ (Definition~1): the recommendation profile is a function of
+the group labels, $z$, $y=(y_i)$ and a fresh shared signal $w$; it never uses $x$ or the
+history; it is equivariant under permutations within a group; at $z=1$ exactly $k$ batteries
+($1\le k\le N-1$) receive \sell, at $z=0$ none. Per group, $\pi_{g,y}=P(\mathrm{rec}_i=\sell\mid
+g_i=g,y_i=y,z=1)$, $s=(1-p)\pi_0+p\pi_1$, $a=p(1-\pi_1)$, $b=1-s-a=(1-p)(1-\pi_0)\ge0$. The map
+$(\pi_0,\pi_1)\mapsto(s,a)$ is a bijection from $[0,1]^2$ onto
+$D=\{(s,a):0\le s\le1,\ a_{\min}(s)\le a\le a_{\max}(s)\}$ with $a_{\min}(s)=\max(0,p-s)$,
+$a_{\max}(s)=\min(p,1-s)$; its inverse is $\pi_1=1-a/p$, $\pi_0=(s-p+a)/(1-p)$.
+
+\paragraph{Assumptions (A1)--(A5)} as in Section IV of the manuscript: unilateral deviations,
+memoryless mechanisms, i.i.d.\ $w$ and $y$, every deviation observed and penalized, battery $i$
+knows $(g_i,x_i,y_i,z)$ before its recommendation.
+
+\paragraph{Information sets and deviation gains.} An information set is $I=(x,z,y,\mathrm{rec})$
+(within a group); \sell{} is never recommended at $z=0$, so there are 12. Let $V(x,z)$ be the
+compliant value of a battery at the start of a period (before $y$ and the recommendation), and
+$Q(I,\alpha)$ the value of taking action $\alpha$ at $I$ and complying afterwards. The one-shot
+deviation gain is $\Lambda(I)=Q(I,\neg\mathrm{rec})-Q(I,\mathrm{rec})$. Define
+\[
+p^*=\max\{\Lambda(I)^+ : P(I)>0\},\qquad \plim=\max\{\Lambda(I)^+ : \text{all 12 } I\}.
+\]
+$p^*\le\plim$, with equality whenever every information set has positive probability (all
+$\pi_{g,y}\in(0,1)$). \emph{Convention.} The structural results (Sections~\ref{s:temptations}--\ref{s:split})
+are stated for $\plim$; the relaxed and realizable values $U_\cR(\bar p)$, $U_\cF(\bar p)$ and every
+design in the manuscript use the constraint $\plim\le\bar p$, which implies $p^*\le\bar p$. The
+constructed mechanisms are accepted only if $p^*\le\bar p$ in two evaluators.
+
+% =====================================================================
+\section{Exact evaluation}\label{s:exact}
+
+\subsection*{Proposition 1 (Reduction)}
+\begin{claim}
+Under (A1)--(A5), for every $M\in\cM$, $W(M)=\sum_gn_gw_g(s_g,a_g)$ and $p^*(M)=\max_g\hat p_g(s_g,a_g)$,
+where $w_g$ and $\hat p_g$ depend only on the environment and on the group's $(s_g,a_g)$ (and, for
+$\hat p_g$, on which of $\pi_{g,y}$ equal $0$ or $1$).
+\end{claim}
+\begin{proof}
+\emph{Step 1: stage rewards.} Fix battery $i$ and let the others comply. At $z=1$ the number of
+other sellers is $k-\mathbf 1\{\mathrm{rec}_i=\sell\}$, at $z=0$ it is $0$; with $i$'s action
+$\alpha$ the aggregate is $C=C_{-i}+\mathbf 1\{\alpha=\sell\}$. Hence $i$'s stage reward is a fixed
+function $R(z,\mathrm{rec}_i,x_i,\alpha)$, independent of the mechanism and of what $\mathrm{rec}_i$
+reveals about the others.
+
+\emph{Step 2: the battery's decision problem.} By (A2)--(A3) the next recommendation depends only on
+$(z',y',w')$, which are independent of the current period. From $i$'s viewpoint,
+$P(\mathrm{rec}'_i=\sell\mid g_i,y'_i,z')=\pi_{g_i,y'_i}\mathbf 1\{z'=1\}$. So, under compliance,
+$i$ faces a finite discounted Markov decision problem with state $(x,z)$ and i.i.d.\ exogenous
+$(y,\mathrm{rec})$ whose joint law at $z=1$ is $P(y,\sell)=p_y\pi_{g,y}$, $P(y,\hold)=p_y(1-\pi_{g,y})$
+($p_1=p$, $p_0=1-p$). The transition of $x$ at $z=1$ is: $x=1\to0$ with probability $s$, $x=0\to1$
+with probability $a$ (\hold{} and $y=1$); at $z=0$: $x=0\to1$ with probability $p$. The expected
+stage reward under compliance at $z=1$ is $sR(1,\sell,x,\sell)+(1-s)R(1,\hold,x,\hold)$. Hence the
+compliant chain and its rewards depend on $\pi_g$ only through $(s_g,a_g)$.
+
+\emph{Step 3: welfare.} $W$ is the sum over batteries of stationary average stage rewards (the
+congestion charge is levied on every battery, so the sum of stage rewards is the social welfare).
+By Step 2 each summand is a function $w_{g_i}(s_{g_i},a_{g_i})$; correlation across batteries does
+not enter a sum of expectations.
+
+\emph{Step 4: deviation gains.} $Q(I,\alpha)=R(z,\mathrm{rec},x,\alpha)+\gamma\sum_{z'}P_{zz'}
+V(x'(\alpha,x,y),z')$ with $x'(\sell,\cdot)=0$, $x'(\hold,x,y)=\mathbf 1\{x\vee y\}$. Information
+in $\mathrm{rec}_i$ about the others does not enter $R$ (Step 1) or the continuation (Step 2). So
+$\Lambda(I)$ depends on $I$ and $(s_g,a_g)$ only, and $P(I)>0$ is decided by $\pi_g$.
+
+\emph{Step 5: one-shot deviation principle.} The battery's problem is a finite MDP with bounded
+rewards and $\gamma<1$; with a penalty $p$ per observed deviation (A4), compliance is optimal iff
+$\Lambda(I)\le p$ at every information set reached with positive probability. Hence
+$p^*(M)=\max_g\max\{\Lambda(I)^+:P(I)>0\}=\max_g\hat p_g$. Here $P(I)>0$ means that $(y,\mathrm{rec})$ has positive probability at $z$; both values of $x$ are included. This covers every state the battery can reach, including after its own deviations: a deviation changes only the battery\'s own $x$, and the principle requires optimality of compliance from every $(x,z)$.
+\end{proof}
+
+\subsection*{Lemma 1 (Charge monotonicity)}
+\begin{claim}
+If $\cb\ge d_g$, then $w_g(s,a)$ is nondecreasing in $a$ for fixed $s$.
+\end{claim}
+\begin{proof}
+Take $a<a'$ with $(s,a),(s,a')\in D$. Couple the two compliant chains with the same price path and,
+at each $z=1$ period, one uniform $U$: \sell{} iff $U<s$; an empty battery charges iff $s\le U<s+a$
+(resp.\ $s+a'$); at $z=0$, an empty battery charges iff an independent uniform is $<p$ (common to
+both). This reproduces both transition laws of Step 2. If $x_t\le x'_t$ then $x_{t+1}\le x'_{t+1}$:
+after \sell{} both are $0$; otherwise a charged battery stays charged, and an empty one charges on a
+subset of the event on which the primed one charges. Starting both chains charged, $x_t\le x'_t$ for
+all $t$. The stage reward is $R(1,\sell,x,\sell)$, increasing in $x$ by $\cb-d_g\ge0$, or a
+\hold{} reward independent of $x$. So the expected reward at each $t$ is not smaller in the primed
+chain; both chains are finite with a unique stationary law (Lemma~3 gives it explicitly), and the
+Ces\`aro averages converge to $w_g(s,a)\le w_g(s,a')$.
+\end{proof}
+
+\subsection*{Proposition 2 (Realizable marginals)}
+Let $m=(m_L,m_H)$ be the numbers of batteries with $y=1$ per group, $n_\omega(m)$ the number of type
+$\omega\in\{L0,L1,H0,H1\}$ and $P(m\mid\omega)$ the law of $m$ seen by a battery of type $\omega$ (its own
+type plus independent binomials for the others).
+\begin{claim}
+$\pi$ is induced by some $M\in\cM$ iff there are $r_\omega(m)\in[0,1]$ with
+$\sum_\omega n_\omega(m)r_\omega(m)=k$ for every $m$ and $\pi_\omega=\sum_mP(m\mid\omega)r_\omega(m)$. The set
+$\cF$ of such $\pi$ is a polytope contained in
+$\cR=\{\pi\in[0,1]^4:\sum_g n_g[(1-p_g)\pi_{g,0}+p_g\pi_{g,1}]=k\}$, in general strictly.
+\end{claim}
+\begin{proof}
+\emph{Necessity.} Given $M$, average over $w$: the probability that battery $i$ is recommended \sell{}
+at $(z=1,y)$ is, by within-group equivariance, a function $r_\omega(m)$ of $i$'s type and the profile
+counts. Exactly $k$ sellers in every realization gives $\sum_\omega n_\omega(m)r_\omega(m)=k$. By (A3) the
+profile seen by a type-$\omega$ battery has law $P(m\mid\omega)$, so $\pi_\omega=\sum_mP(m\mid\omega)r_\omega(m)$.
+
+\emph{Sufficiency (construction).} For each $m$ let $e_\omega=n_\omega(m)r_\omega(m)$ and cumulative sums
+$E_0=0\le E_1\le\dots\le E_4=k$. Draw one $u\sim U[0,1)$ (part of $w$) and set
+$c_\omega=\#\{j\in\mathbb Z:E_{\omega-1}\le j+u<E_\omega\}$. Then $c_\omega\in\{\lfloor e_\omega\rfloor,\lceil
+e_\omega\rceil\}\subseteq\{0,\dots,n_\omega(m)\}$, $\sum_\omega c_\omega=\#\{j:0\le j+u<k\}=k$ because $k$ is an
+integer, and $E[c_\omega]=e_\omega$ since the number of points of $u+\mathbb Z$ in an interval of length
+$\ell$ has mean $\ell$. Select $c_\omega$ batteries of type $\omega$ uniformly without replacement
+(another part of $w$). Each type-$\omega$ battery is selected with probability $E[c_\omega]/n_\omega(m)=
+r_\omega(m)$. The rule uses only $(m,w)$ and the labels, is memoryless and equivariant, so it is in
+$\cM$ and induces $\pi$.
+
+\emph{Polytope and inclusion.} $\cF$ is the image of a polytope (bounded linear constraints on $r$)
+under a linear map. Taking expectations of $\sum_\omega n_\omega(m)r_\omega(m)=k$ gives $\pi\in\cR$.
+Strictness: $n_L=n_H=1$, $k=1$, $p_L=p_H=\tfrac12$, $\pi=(\pi_{L0},\pi_{L1},\pi_{H0},\pi_{H1})=(0,1,1,0)$
+lies in $\cR$, but at the profile $(y_L,y_H)=(1,0)$ it would require both batteries to be selected
+with probability one, contradicting $k=1$.
+\end{proof}
+\begin{rem}
+The manuscript tests membership with the LP $\delta^*_{\mathrm{LP}}=\min\delta$ s.t.\ the exactly-$k$ rows,
+$|\sum_mP(m\mid\omega)r_\omega(m)-\pi_\omega|\le\delta$, $0\le r\le1$. The LP is solved in floating point and
+accepted at $\delta^*_{\mathrm{LP}}\le10^{-7}$; this is a numerical decision, not part of the proof.
+\end{rem}
+
+\begin{sprop}[Full $y$-priority in both groups is not realizable]\label{l:corner}
+Let both groups use full $y$-priority, $a_g=a_{\max}(s_g)$, so that for each group either
+$\pi_{g,1}=0$ (if $s_g\le1-p_g$) or $\pi_{g,0}=1$ (if $s_g>1-p_g$). Then $\pi\notin\cF$, except when
+exactly one group, say $g$, has $\pi_{g,0}=1$, the other has $\pi_{g',1}=0$, and $n_g=k$.
+\end{sprop}
+\begin{proof}
+If $\pi_{\omega}=0$ (resp.\ $1$) then $r_\omega(m)=0$ (resp.\ $1$) for every $m$ with $P(m\mid\omega)>0$,
+which under (A3) is every $m$ with $n_\omega(m)>0$. If $\pi_{L1}=\pi_{H1}=0$, the profile in which every
+battery has $y=1$ has positive probability and admits no seller, contradicting $k\ge1$. If
+$\pi_{L0}=\pi_{H0}=1$, the profile with every $y=0$ forces $N>k$ sellers. In the mixed case, with
+$\pi_{g,0}=1$ and $\pi_{g',1}=0$, the profile with $y=0$ in group $g$ and $y=1$ in group $g'$ forces
+exactly $n_g$ sellers, so $n_g=k$ is necessary.
+\end{proof}
+\begin{rem}
+The relaxed optimum of Proposition 8 always has both groups at full $y$-priority (both are slack at
+$t_\infty\in[\tau_L,\tau_H]$, and at $\tau_L$ or $\tau_H$ the bound group meets $\bar p$ exactly at
+$a_{\max}$). By Proposition~\ref{l:corner} it is therefore not realizable outside the edge case, which is why
+every $\cB=\emptyset$ environment of the confirmation set required the repair stage. The size of the
+resulting loss is not bounded here.
+\end{rem}
+
+% =====================================================================
+\section{Compliance value and temptations}\label{s:temptations}
+
+Fix a group and drop $g$. Write $D(z)=V(1,z)-V(0,z)$, $\Psi(z)=\gamma\sum_{z'}P_{zz'}D(z')$,
+$\varrho=\dfrac{(1-p)\gamma P_{01}}{1-(1-p)\gamma P_{00}}$, $e=P_{11}+P_{10}\varrho$. Note
+$0\le\varrho<1$ (because $(1-p)\gamma(P_{00}+P_{01})<1$) and $0<e\le1$.
+
+\subsection*{Proposition 3 (Coupling representation)}
+\begin{claim}
+(a) $D(z)=(\cb-d)\varphi(z)$ where $\varphi$ is the unique solution of (3); explicitly
+\begin{equation}\label{e:phi}
+\varphi(0)=\varrho\,\varphi(1),\qquad \varphi(1)=\frac{s}{1-\gamma e b},\qquad 0\le\varphi(z)\le1.
+\end{equation}
+(b) $\Lambda(I)=c_I-\mathbf 1\{x\vee y\}\Psi(z)$ if $\mathrm{rec}=\hold$ and
+$\Lambda(I)=c_I+\mathbf 1\{x\vee y\}\Psi(z)$ if $\mathrm{rec}=\sell$, where
+$c_I=R(z,\mathrm{rec},x,\neg\mathrm{rec})-R(z,\mathrm{rec},x,\mathrm{rec})$ is independent of the mechanism.
+(c) $\varphi(1)$, $\varphi(0)$, $\Psi(1)$, $\Psi(0)$ are nonincreasing in $a$ at fixed $s$ and
+nondecreasing in $s$ at fixed $a$; strictly when $s>0$.
+\end{claim}
+\begin{proof}
+(a) Run a charged and an empty battery on the same prices, shocks and recommendations; their joint
+law does not depend on $x$ (Definition 1), so each marginal is the compliant process. By the
+transition table of Step 2 their stage rewards differ only at a $z=1$ period with \sell{} while
+their states differ, by $R(1,\sell,1,\sell)-R(1,\sell,0,\sell)=\cb-d$; after it both are empty. If
+\hold{} meets $y=1$ (at either $z$), both are charged and they merge with no reward difference;
+otherwise the states are kept. With $\nu$ the merging time,
+$D(z)=(\cb-d)E[\gamma^\nu\mathbf 1\{\text{merge by \sell}\}\mid z_0=z]=:(\cb-d)\varphi(z)$.
+Conditioning on the first period gives (3). The right side of (3) is affine with nonnegative
+coefficients summing to at most $\gamma$ in each row, hence a sup-norm contraction; the solution is
+unique. The second equation of (3) does not involve the mechanism and gives $\varphi(0)=\varrho
+\varphi(1)$; substituting in the first gives $\varphi(1)=s+b\gamma e\varphi(1)$, i.e.\ (\ref{e:phi}).
+Since $s+b\le1$ and $\gamma e\le1$, $s\le1-\gamma eb$, so $\varphi(1)\le1$, and $\varphi(0)\le
+\varphi(1)$.
+
+(b) From Step 4 of Proposition 1, $\Lambda(I)=c_I+\gamma\sum_{z'}P_{zz'}[V(x'(\neg\mathrm{rec}),z')-
+V(x'(\mathrm{rec}),z')]$. Under \hold{} the next state is $\mathbf 1\{x\vee y\}$, under \sell{} it is
+$0$; the difference of continuation values is $\pm\mathbf 1\{x\vee y\}\Psi(z)$ with the sign stated.
+
+(c) By (\ref{e:phi}) with $b=1-s-a$: at fixed $s$, increasing $a$ decreases $b$ and so decreases
+$\varphi(1)$ (strictly if $s>0$); at fixed $a$, increasing $s$ increases the numerator and decreases
+$b$, so $\varphi(1)$ increases strictly. $\varphi(0)=\varrho\varphi(1)$, and $\Psi(z)=\gamma(\cb-d)
+\sum_{z'}P_{zz'}\varphi(z')$ is a positive combination ($\cb>d$).
+\end{proof}
+
+\subsection*{Proposition 4 (Binding temptation) and Condition 1}
+Write $c_{1zH}$ for $c_I$ at $(x=1,z,\cdot,\hold)$ and $c_{011S}$ at $(0,1,1,\sell)$. From (1),
+$c_{11H}=r^S(1;k+1)-r^H(k)$, $c_{10H}=r^S(1;1)|_{z=0}-\vh$, $c_{011S}=r^H(k-1)-r^S(0;k)$. Define
+$h_1=c_{11H}-\Psi(1)$, $h_0=c_{10H}-\Psi(0)$, $\ell_1=c_{011S}+\Psi(1)$.
+\begin{claim}
+$\plim=\max\{0,h_1,h_0,\ell_1\}$. If Condition~1 holds,
+\[
+\text{(C1$'$)}\ \ c_{11H}-c_{10H}\ge\gamma(\cb-d)\max(0,P_{11}-P_{01})(1-\varrho),\qquad
+\text{(C2$'$)}\ \ c_{11H}-c_{011S}\ge2\gamma(\cb-d)e,
+\]
+then $\plim=\max\{0,h_1\}$ for every $(s,a)\in D$, and $\plim$ is nondecreasing in $a$ (strictly
+increasing in $a$ where positive and $s>0$).
+\end{claim}
+\begin{proof}
+Enumerate the 12 information sets with Proposition 3(b). The current-period part of $c_I$ does
+not depend on $y$.
+
+\emph{\hold{} recommended at $z$} (deviation: sell, $C$ goes from $C_{-i}$ to $C_{-i}+1$).
+$x=1$: $\Delta=c_{1zH}-\Psi(z)=h_z$ for both $y$. $x=0$, $y=1$: the current gain is smaller by
+$\cb-d$ (the energy is bought), $\Delta=h_z-(\cb-d)<h_z$. $x=0$, $y=0$: $\Delta=c_{1zH}-(\cb-d)$
+with no continuation term; since $\Psi(z)\le\gamma(\cb-d)<\cb-d$, $\Delta<h_z$.
+
+\emph{\sell{} recommended} ($z=1$; deviation: hold, $C$ goes from $k$ to $k-1$). $x=0$, $y=1$:
+$\Delta=c_{011S}+\Psi(1)=\ell_1$. $x=1$: current gain smaller by $\cb-d$ (a charged battery avoids
+only $d$), $\Delta=\ell_1-(\cb-d)$. $x=0$, $y=0$: $\Delta=c_{011S}\le\ell_1$ since $\Psi(1)\ge0$.
+
+Hence $\plim=\max\{0,h_1,h_0,\ell_1\}$. By (\ref{e:phi}),
+$\Psi(1)=\gamma(\cb-d)e\varphi(1)$ and $\Psi(0)=\gamma(\cb-d)(P_{00}\varrho+P_{01})\varphi(1)$, so,
+using $P_{10}-P_{00}=P_{01}-P_{11}$,
+$\Psi(1)-\Psi(0)=\gamma(\cb-d)(P_{11}-P_{01})(1-\varrho)\varphi(1)\le\gamma(\cb-d)\max(0,P_{11}-P_{01})
+(1-\varrho)$ because $0\le\varphi(1)\le1$. (C1$'$) then gives $h_1-h_0=(c_{11H}-c_{10H})-(\Psi(1)-
+\Psi(0))\ge0$. Similarly $h_1-\ell_1=c_{11H}-c_{011S}-2\Psi(1)\ge c_{11H}-c_{011S}-2\gamma(\cb-d)e
+\ge0$ by (C2$'$). Monotonicity: $h_1=c_{11H}-\gamma(\cb-d)e\,s/(1-\gamma eb)$ is nondecreasing in
+$a$ by Proposition 3(c).
+\end{proof}
+\begin{rem}
+Condition~1 compares constants that do not depend on the mechanism. Evaluating it for a given
+environment proves the conclusion \emph{for that environment}; it is not a general guarantee (it
+fails, for example, when the price ratio $\rho_1/\rho_0$ is small relative to $\cb$).
+\end{rem}
+
+\subsection*{Proposition 5 (Optimal conditioning at a fixed split)}
+\begin{claim}
+Fix $(s_L,s_H)$ with $n_Ls_L+n_Hs_H=k$. For each group the set $A_g(s_g)=\{a:(s_g,a)\in D,
+\plim_g(s_g,a)\le\bar p\}$ is a closed interval $[a_{\mathrm{lo}},a_{\mathrm{hi}}]$ (possibly empty).
+If both are nonempty, the relaxed optimum with $\plim\le\bar p$ is $a_g^*=\min\{a_{\max}(s_g),
+a_{\mathrm{hi},g}\}=a_{\mathrm{hi},g}$, and when $h_1$ determines $a_{\mathrm{hi}}$,
+$a_{\mathrm{hi}}=1-s-\frac1{\gamma e}\bigl(1-\frac{es}{\theta}\bigr)$, $\theta=\dfrac{c_{11H}-\bar p}{\gamma(\cb-d)}$.
+\end{claim}
+\begin{proof}
+By Proposition 1, $W=\sum_gn_gw_g$ and $\plim=\max_g\plim_g$, so at fixed $(s_L,s_H)$ the problem
+separates by group. By Proposition 3(b)--(c) every \hold-temptation is nondecreasing in $a$, every
+\sell-temptation nonincreasing, the others constant; each is continuous. The set where a
+nondecreasing continuous function is $\le\bar p$ is a closed left part of $[a_{\min},a_{\max}]$, for
+a nonincreasing one a closed right part; the intersection is a closed interval. By Lemma 1, $w_g$
+is nondecreasing in $a$, so the right end is optimal. If $h_1$ determines it, $h_1=\bar p$ means
+$e\varphi(1)=\theta$, i.e.\ $1-\gamma eb=es/\theta$ by (\ref{e:phi}); solving for $a=1-s-b$ gives the
+formula.
+\end{proof}
+
+% =====================================================================
+\section{The binding locus}\label{s:locus}
+
+Let $\varepsilon=e|_{\gamma=1}=P_{11}+P_{10}\dfrac{(1-p)P_{01}}{1-(1-p)P_{00}}$ and
+$\chi=1-\varepsilon/(\gamma e)$.
+
+\begin{slemma}[properties of $\varepsilon$ and $\chi$]\label{l:chi}
+$\gamma e<e\le\varepsilon<1$, hence $\chi\le1-1/\gamma<0$. Moreover
+$|\chi|\le\dfrac{1-\gamma}{\gamma e}\Bigl[\varepsilon+\dfrac{\gamma P_{10}P_{01}(1-p)}{p^2}\Bigr]$, so
+$\chi=O(1-\gamma)$ and $\chi\to0$ as $\gamma\to1$.
+\end{slemma}
+\begin{proof}
+$\varrho(\gamma)$ is increasing in $\gamma$, so $e(\gamma)\le e(1)=\varepsilon$; $\varepsilon<1$ because
+$1-\varepsilon=P_{10}p/(1-(1-p)P_{00})>0$. Then $\varepsilon/(\gamma e)\ge1/\gamma$. For the bound,
+$\varepsilon-\gamma e=(1-\gamma)\varepsilon+\gamma(\varepsilon-e)$ and
+$\varepsilon-e=P_{10}(\varrho(1)-\varrho(\gamma))\le P_{10}(1-\gamma)\sup_{\gamma'}\varrho'(\gamma')$ with
+$\varrho'(\gamma')=(1-p)P_{01}/(1-\gamma'(1-p)P_{00})^2\le(1-p)P_{01}/p^2$; divide by $\gamma e$.
+\end{proof}
+
+\subsection*{Lemma 2 (Pinned compliance value)}
+\begin{claim}
+If $h_1(s,a)=\bar p$ then $\varphi(1)=\theta/e$ and $\varphi(0)=\varrho\theta/e$, independent of
+$(s,a)$; hence $\Psi(1)=\Psi_1^*:=c_{11H}-\bar p$, $\Psi(0)$ and every temptation $c_I\pm\Psi(z_I)$ are
+constant along the locus $\{h_1=\bar p\}$.
+\end{claim}
+\begin{proof}
+$h_1=c_{11H}-\gamma(\cb-d)e\varphi(1)=\bar p$ fixes $\varphi(1)$; $\varphi(0)=\varrho\varphi(1)$ and
+$\Psi$, $\Lambda(I)$ are affine in $\varphi$ with mechanism-independent coefficients.
+\end{proof}
+
+\begin{slemma}[Welfare decomposition]\label{l:decomp}
+With $m_1=P(x=1,z=1)$ under the stationary compliant law,
+$w(s,a)=A(s)+s(\cb-d)m_1$, where $A(s)=\zeta_0\vh+\zeta_1[s\,r^S(0;k)+(1-s)r^H(k)]$ is affine in
+$s$ and does not involve $a$ or $d$.
+\end{slemma}
+\begin{proof}
+At $z=0$ every battery holds, reward $\vh$. At $z=1$ the recommendation is independent of $x$ given
+$z$ (it depends on the current $y$ and $w$, independent of the current state by (A3)); \sell{} has
+probability $s$ and reward $r^S(0;k)+x(\cb-d)$, \hold{} has reward $r^H(k)$. Taking the stationary
+expectation gives the formula; the stationary law of $z$ is $(\zeta_0,\zeta_1)$.
+\end{proof}
+
+\subsection*{Lemma 3 (Stationary charge)}
+\begin{claim}
+$m_1=\zeta_1\Bigl[1-\dfrac{\varepsilon s}{1-\varepsilon b}\Bigr]$, whereas $\varphi(1)=\dfrac{s}{1-\gamma eb}$.
+\end{claim}
+\begin{proof}
+Let $m_z=P(x=1,z)$ at the start of a period. The charged mass at the end of a high period is
+$X=m_1(1-s)+(\zeta_1-m_1)a=m_1b+\zeta_1a$, at the end of a low period $Y=m_0+(\zeta_0-m_0)p=
+m_0(1-p)+\zeta_0p$. Stationarity: $m_1=P_{11}X+P_{01}Y$, $m_0=P_{10}X+P_{00}Y$. Eliminating $m_0$
+from the second equation and the definition of $Y$ gives $Y=[(1-p)P_{10}X+\zeta_0p]/(1-(1-p)P_{00})$,
+so $m_1=\varepsilon X+c_0$, $c_0=P_{01}\zeta_0p/(1-(1-p)P_{00})$. Since $\zeta_0P_{01}=\zeta_1P_{10}$
+and $1-\varepsilon=P_{10}p/(1-(1-p)P_{00})$, $c_0=\zeta_1(1-\varepsilon)$. Then
+$m_1(1-\varepsilon b)=\zeta_1(1-\varepsilon+\varepsilon a)=\zeta_1(1-\varepsilon(s+b))$, which is the
+claim ($1-\varepsilon b\ge1-\varepsilon>0$). The linear system has this unique solution, so the
+stationary law is unique. The formula for $\varphi(1)$ is (\ref{e:phi}).
+\end{proof}
+
+\subsection*{Theorem 1 (Welfare on the binding locus)}
+\begin{claim}
+Let $s>0$ and $(s,a)\in D$ with $h_1(s,a)=\bar p<c_{11H}$. Then $b=b(s):=\dfrac1{\gamma e}-
+\dfrac{s}{\gamma\theta}$, $1-\varepsilon b(s)=\chi+\dfrac{\varepsilon s}{\gamma\theta}>0$, and
+\[
+w=K+\sigma s-H(s),\quad
+\sigma=\zeta_1\Bigl[\bar p+\frac{2\kappa}N+\frac{\eta(2k+1)}{N^2}\Bigr],\quad
+H(s)=\frac{\zeta_1(\Psi_1^*)^2\chi^2}{(\cb-d)\,\varepsilon\,(1-\varepsilon b(s))},
+\]
+$K=A(0)+\zeta_1\Psi_1^*\gamma\theta\chi/\varepsilon$. $\sigma$ depends on neither $d$ nor $p$.
+$H$ is positive, decreasing and convex in $s$ with $H'(s)=-\zeta_1\Psi_1^*\chi^2/(1-\varepsilon
+b(s))^2$, and $0<H(s)\le\bar H:=\dfrac{\zeta_1(\Psi_1^*)^2\chi^2}{(\cb-d)\varepsilon(1-\varepsilon)}$, so
+$H=O(\chi^2)=O((1-\gamma)^2)$ uniformly on the locus.
+\end{claim}
+\begin{proof}
+$b(s)$ is the closed form of Proposition 5. Substituting, $1-\varepsilon b=1-\varepsilon/(\gamma e)+
+\varepsilon s/(\gamma\theta)=\chi+\varepsilon s/(\gamma\theta)$; it is positive because $b\le1$ and
+$\varepsilon<1$. By Lemmas~\ref{l:decomp} and 3,
+\[
+w=A(s)+(\cb-d)\zeta_1s-(\cb-d)\zeta_1\frac{\varepsilon s^2}{\chi+\varepsilon s/(\gamma\theta)}.
+\]
+With $u=\varepsilon s/(\gamma\theta)$, $\varepsilon s^2=(\gamma\theta)^2u^2/\varepsilon$ and
+$u^2/(\chi+u)=u-\chi+\chi^2/(\chi+u)$, so
+\[
+\frac{\varepsilon s^2}{\chi+u}=\gamma\theta\Bigl[s-\frac{\gamma\theta\chi}{\varepsilon}+
+\frac{\gamma\theta\chi^2}{\varepsilon(1-\varepsilon b)}\Bigr].
+\]
+Multiply by $(\cb-d)\zeta_1$ and use $(\cb-d)\gamma\theta=\Psi_1^*$: the last term is $H(s)$, the
+constant is the extra term of $K$, and the coefficient of $s$ in $w$ is
+$\zeta_1[r^S(0;k)-r^H(k)+(\cb-d)-\Psi_1^*]$ ($A$ contributes $\zeta_1(r^S(0;k)-r^H(k))$). Since
+$c_{11H}=r^S(1;k+1)-r^H(k)=r^S(0;k+1)+(\cb-d)-r^H(k)$ and $\Psi_1^*=c_{11H}-\bar p$, the coefficient
+is $\zeta_1[\bar p+r^S(0;k)-r^S(0;k+1)]=\zeta_1[\bar p+2\kappa/N+\eta(2k+1)/N^2]$, which contains no
+group constant. $H>0$ because every factor is positive; $1-\varepsilon b(s)$ is affine increasing in
+$s$ with slope $\varepsilon/(\gamma\theta)$, which gives $H'$ and convexity; $1-\varepsilon b\ge
+1-\varepsilon$ gives $\bar H$; Lemma~\ref{l:chi} gives the order in $1-\gamma$.
+\end{proof}
+\begin{rem}[Relation to the equimarginal principle]
+The first-order part of Theorem 1 has a familiar reading: $\sigma/\zeta_1$ is the binding deviation
+gain $\bar p$ of a charged battery plus the price-impact and congestion externality of one more seller,
+which the deviator does not internalize; it is common to the groups because $\bar p$, $k$ and $N$ are.
+This is close to an envelope or complementary-slackness identity, and we do not claim it as new in
+itself. What the explicit computation adds is that the identity holds along the whole locus, not only
+at an optimum, and that the remainder is exactly second order in the discount gap with the closed
+form $H$; this is what gives the a-priori bound of Corollary 1 and the closed forms of Theorem 2.
+\end{rem}
+
+% =====================================================================
+\section{The both-bind region and the balanced split}\label{s:balance}
+
+For a split $t\in[t_{\mathrm{lo}},t_{\mathrm{hi}}]=[\max(0,k-n_H),\min(k,n_L)]$ let $s_L(t)=t/n_L$,
+$s_H(t)=(k-t)/n_H$, $\hat p_g^{\free}(t)=\plim_g(s_g(t),a_{\max}(s_g(t)))$,
+$\cB=\{t:\hat p_L^{\free}(t)>\bar p,\ \hat p_H^{\free}(t)>\bar p\}$, $\tau_g$ the crossing of $\hat p_g^{\free}$ with
+$\bar p$, $t_b$ a root of $\hat p_L^{\free}-\hat p_H^{\free}$ and $q=\hat p_L^{\free}(t_b)$. A split $t$ is
+\emph{feasible} if $A_L(s_L(t))$ and $A_H(s_H(t))$ are nonempty.
+
+\subsection*{Lemma 4 (Feasible splits form an interval)}
+\begin{claim}
+Under Condition 1 for both groups, the set of feasible splits is a closed interval (possibly empty).
+\end{claim}
+\begin{proof}
+Under Condition 1, $\plim_g=\max\{0,h_{1,g}\}$ is nondecreasing in $a$, so $A_g(s)\ne\emptyset$ iff
+$h_{1,g}(s,a_{\min}(s))\le\bar p$. Along $a=a_{\min}(s)$: for $s\le p$, $b=1-s-(p-s)=1-p$ and
+$\varphi(1)=s/(1-\gamma e(1-p))$; for $s\ge p$, $b=1-s$ and $\varphi(1)=s/(1-\gamma e(1-s))$, whose
+derivative is $(1-\gamma e)/(1-\gamma e(1-s))^2>0$. So $\varphi(1)$ is continuous and increasing along
+$a_{\min}$ and $h_{1,g}(s,a_{\min}(s))$ is continuous and decreasing in $s$. Hence $\{s:A_g(s)\ne
+\emptyset\}$ is a closed up-set $[\underline s_g,1]$ (or empty). $s_L(t)$ increases and $s_H(t)$
+decreases in $t$, so the feasible splits are $\{t:t\ge n_L\underline s_L\}\cap\{t:t\le k-n_H
+\underline s_H\}\cap[t_{\mathrm{lo}},t_{\mathrm{hi}}]$, a closed interval.
+\end{proof}
+\begin{rem}
+This replaces the assumption ``the feasible splits form an interval'', which an earlier draft of
+Theorem 2 carried and which had been checked only on a grid.
+\end{rem}
+
+\subsection*{Proposition 6 (A-priori test)}
+\begin{claim}
+Under Condition 1, $\hat p_L^{\free}$ is nonincreasing and $\hat p_H^{\free}$ nondecreasing in $t$,
+$\cB=(\tau_H,\tau_L)$, and if $t_b$ exists: $q>\bar p\Rightarrow t_b\in\cB$; $q\le\bar p\Rightarrow
+\cB=\emptyset$.
+\end{claim}
+\begin{proof}
+Along $a=a_{\max}(s)$, $b=\max(0,1-s-p)$ is nonincreasing in $s$, so $\varphi(1)=s/(1-\gamma eb)$ is
+increasing in $s$, $h_1$ decreasing, and $p^{\free}=\max\{0,h_1\}$ nonincreasing in $s$ (Condition 1
+is used here). Composition with $s_L(t)$ (increasing) and $s_H(t)$ (decreasing) gives the
+monotonicity, and the level sets give $\cB=(\tau_H,\tau_L)$ (with the conventions for no crossing).
+If $q>\bar p$, $t_b\in\cB$ by definition. If $q\le\bar p$: for $t\le t_b$, $\hat p_H^{\free}(t)\le
+\hat p_H^{\free}(t_b)=q\le\bar p$; for $t\ge t_b$, $\hat p_L^{\free}(t)\le q\le\bar p$; so no $t$ has both
+groups bound.
+\end{proof}
+
+Throughout the rest of this section $\bar p<c_{11H}$ for both groups (so $\theta>0$ and the loci exist). Let $F(t)$ be the value of Proposition 5 at split $t$ ($-\infty$ if infeasible), $U_\cR(\bar p)=
+\max_tF(t)$, $w_g^{\mathrm{ext}}(s)=K_g+\sigma s-H_g(s)$ for every $s$ with $b_g(s)\le1$, and
+$\Wext(t)=n_Lw_L^{\mathrm{ext}}(s_L(t))+n_Hw_H^{\mathrm{ext}}(s_H(t))$. Condition 2 (L): on each
+group's locus the constant temptations $h_0^*=c_{10H}-\Psi(0)|_{\text{locus}}$ and
+$\ell_1^*=c_{011S}+\Psi_1^*$ are $\le\bar p$.
+
+\subsection*{Proposition 7 (Upper envelope)}
+\begin{claim}
+(a) For every feasible $t$, $F(t)\le\Wext(t)$; no condition is needed. (b) Under Condition 2, for
+feasible $t\in\cB$ at which, for both groups, $h_1(s_g,a_{\max}(s_g))>\bar p$ (true for every $t\in\cB$ under Condition 1), $F(t)=\Wext(t)=\mathrm{const}-n_LH_L(s_L)-n_HH_H(s_H)$ and
+$F'(t)=\zeta_1\bigl[\Psi^*_{1,L}\chi_L^2/(1-\varepsilon_Lb_L)^2-\Psi^*_{1,H}\chi_H^2/(1-\varepsilon_Hb_H)^2\bigr]$.
+\end{claim}
+\begin{proof}
+(a) Let $(s,a)$ be the optimal point of a group at a feasible $t$, $s>0$. Feasibility gives
+$h_1(s,a)\le\bar p$. As a function of $b$, $h_1=c_{11H}-\gamma(\cb-d)e\,s/(1-\gamma eb)$ is strictly
+decreasing on $b<1/(\gamma e)$, and $h_1(s,b(s))=\bar p$; hence $b\ge b(s)$. By Lemmas~\ref{l:decomp}
+and 3, $w=A(s)+(\cb-d)\zeta_1s[1-\varepsilon s/(1-\varepsilon b)]$, which is nonincreasing in $b$ on
+$b\le1$. Since $b(s)\le b\le1$, $w(s,b)\le w(s,b(s))=w^{\mathrm{ext}}(s)$. At $s=0$ both sides equal
+$A(0)$. Sum over groups.
+
+(b) By assumption $h_1(s_g,a_{\max})>\bar p$, and $h_1(s_g,a_{\min})\le\bar p$ by feasibility ($h_1$ is nondecreasing in $a$), so the $h_1$-root lies in $(a_{\min},a_{\max})$.
+Under Condition 2, $h_0$ and $\ell_1$ do not exceed $\bar p$ at the $h_1$-root (they are the
+constants $h_0^*$, $\ell_1^*$ there by Lemma 2), and $h_0$ is nondecreasing in $a$, so $a_{\mathrm{hi}}$
+is the $h_1$-root and the point is on the locus: $F(t)=\Wext(t)$. The $\sigma$ terms sum to
+$\sigma(n_Ls_L+n_Hs_H)=\sigma k$; differentiate using Theorem 1 and $ds_L/dt=1/n_L$,
+$ds_H/dt=-1/n_H$.
+\end{proof}
+
+\subsection*{Corollary 1 (A-priori bound for the balanced split)}
+\begin{claim}
+Suppose $q>\bar p$ with $h_1(s_g(t_b),a_{\max})>\bar p$ for both groups (automatic under Condition 1), Condition 2 holds and $t_b$ is feasible. Then
+\[
+\begin{aligned}
+U_\cR(\bar p)-F(t_b)\ \le\ \Gamma&:=\max_{t\in T^*}\Wext(t)-\Wext(t_b)\ \le\ \sum_gn_gH_g(s_g(t_b))
+\ \le\ \sum_gn_g\bar H_g,\\
+T^*&=\{t\in[t_{\mathrm{lo}},t_{\mathrm{hi}}]:b_L(s_L(t))\le1,\ b_H(s_H(t))\le1\}.
+\end{aligned}
+\]
+$\Wext$ is concave on $T^*$ and its stationary point $t_{\mathrm{ext}}$ solves the linear equation
+$\sqrt{\Psi^*_{1,L}}|\chi_L|(1-\varepsilon_Hb_H)=\sqrt{\Psi^*_{1,H}}|\chi_H|(1-\varepsilon_Lb_L)$.
+\end{claim}
+\begin{proof}
+$t_b\in\cB$ and Condition 2 give $F(t_b)=\Wext(t_b)$ (Proposition 7(b)). Every feasible $t$ lies in
+$T^*$ (in the proof of 7(a), $b_g(s_g)\le b_g\le1$), so $U_\cR=\max F\le\max_{T^*}\Wext$. Since
+$\Wext=\mathrm{const}-\sum_gn_gH_g(s_g(t))$ and $H_g>0$, $\max\Wext-\Wext(t_b)\le\sum_gn_gH_g(s_g(t_b))$;
+Theorem 1 bounds each $H_g$ by $\bar H_g$. Concavity: each $H_g(s_g(t))$ is convex in $t$ (convex
+function of an affine map). Stationarity: $\Wext'(t)=-H_L'(s_L)+H_H'(s_H)=0$, i.e.\
+$\Psi^*_{1,L}\chi_L^2/(1-\varepsilon_Lb_L)^2=\Psi^*_{1,H}\chi_H^2/(1-\varepsilon_Hb_H)^2$; take
+positive square roots; $1-\varepsilon_gb_g$ is affine in $t$.
+\end{proof}
+
+\paragraph{Transfer to constructed mechanisms.} The bound concerns the relaxed problem with
+$\plim\le\bar p$. Let $M$ be a mechanism built by Algorithm 1 at the design level $\bar p_d=\bar
+p-\epsilon_{\mathrm m}$ and accepted at the rule stage (no repair). Then, because $\cF\subseteq\cR$,
+\[
+U_\cF(\bar p)-W(M)\ \le\ \Gamma(\bar p_d)\ +\ \bigl[U_\cR(\bar p)-U_\cR(\bar p_d)\bigr]\ +\
+\bigl|W(M)-F_{\bar p_d}(t_b)\bigr|.
+\]
+The first term is a priori. The second, the value of the margin $\epsilon_{\mathrm m}$, is not bounded in this
+document; it is measured in the experiments. The third is the floating-point difference between the
+designed and the induced marginals (LP and construction), also measured. If the rule point is not
+realizable and the repair stage is used, no bound is claimed.
+
+% =====================================================================
+\section{The optimal split}\label{s:split}
+
+$w_g^{\free}(s)=w_g(s,a_{\max}(s))$. With $u=1-\varepsilon(1-p)$: for $s\le1-p$, $b=1-p-s$ and
+Lemma 3 gives $w^{\free}=A(s)+(\cb-d)\zeta_1us/(u+\varepsilon s)$; for $s\ge1-p$, $b=0$ and
+$w^{\free}=A(s)+(\cb-d)\zeta_1s(1-\varepsilon s)$.
+
+\begin{slemma}\label{l:wfree}
+$w^{\free}$ is concave on $[0,1]$.
+\end{slemma}
+\begin{proof}
+On each piece the nonaffine part is concave ($us/(u+\varepsilon s)=(u/\varepsilon)(1-u/(u+\varepsilon
+s))$ and $s(1-\varepsilon s)$). At $s_0=1-p$, $u+\varepsilon s_0=1$; the left derivative of the
+bracket is $u^2$, the right one $1-2\varepsilon(1-p)$, and $u^2=1-2\varepsilon(1-p)+\varepsilon^2(1-p)^2$
+is not smaller. A continuous function that is concave on two adjacent intervals with a downward
+jump of the derivative at the junction is concave.
+\end{proof}
+Derivatives below are one-sided where $w^{\free}$ has its kink; all inequalities hold for both
+one-sided derivatives.
+
+Condition 3 (S): $\sigma\ge w_L^{\free\prime}(s_L(\tau_L))$ if $\tau_L<t_{\mathrm{hi}}$, and $\sigma\ge
+w_H^{\free\prime}(s_H(\tau_H))$ if $\tau_H>t_{\mathrm{lo}}$.
+
+\subsection*{Theorem 2 (Optimal split, $\cB\ne\emptyset$)}
+\begin{claim}
+Under Conditions 1 and 3 (Condition 2 is implied by Condition 1), if $\cB\ne\emptyset$ and
+$\bar\cB\cap\mathcal T\ne\emptyset$, the relaxed optimum is $t^*=\mathrm{clip}(t_{\mathrm{ext}},\bar\cB\cap
+\mathcal T)$, where $\mathcal T$ is the feasible interval (Lemma 4), and $U_\cR=\Wext(t^*)$.
+\end{claim}
+\begin{proof}
+Condition 1 implies Condition 2: on the locus $h_0^*\le h_1=\bar p$ by (C1$'$) and $\ell_1^*\le
+h_1=\bar p$ by (C2$'$) (Proposition 4). $\mathcal T$ is an interval (Lemma 4) and $F$ is continuous on
+it (the $h_1$-root $a_{\mathrm{hi}}(s)$ is continuous where it lies in $[a_{\min},a_{\max}]$, and
+$\min\{a_{\max},a_{\mathrm{hi}}\}$ is continuous). By Proposition 6, $\cB=(\tau_H,\tau_L)$ with
+$\tau_H<\tau_L$.
+For feasible $t\ge\tau_L$: $L$ is slack, $H$ is bound ($t>\tau_H$) and on its locus, so
+$F'(t)=w_L^{\free\prime}(s_L)-\sigma+H_H'(s_H)\le w_L^{\free\prime}(s_L(\tau_L))-\sigma\le0$, using
+$H_H'<0$, Lemma~\ref{l:wfree} ($s_L\ge s_L(\tau_L)$) and Condition 3. For feasible $t\le\tau_H$,
+symmetrically $F'(t)=\sigma-H_L'(s_L)-w_H^{\free\prime}(s_H)\ge\sigma-w_H^{\free\prime}(s_H(\tau_H))\ge0$.
+On $\bar\cB\cap\mathcal T$, $F=\Wext$ (Proposition 7(b), extended to the closure by continuity), which is
+concave. Hence a maximizer of $F$ over $\mathcal T$ lies in $\bar\cB\cap\mathcal T$ and is the
+maximizer of the concave $\Wext$ over that interval, $\mathrm{clip}(t_{\mathrm{ext}},\cdot)$.
+\end{proof}
+The balanced split $t_b$ is a point of $\cB$ and in general differs from $t^*$; Theorem 2 does not
+say that equal temptations are optimal.
+
+\subsection*{Proposition 8 (Optimal split, $\cB=\emptyset$)}
+\begin{claim}
+Under Condition 1, if $q\le\bar p$, then $\tau_L\le\tau_H$, both groups are slack on
+$[\tau_L,\tau_H]$, $F\le F^{\free}:=\sum_gn_gw_g^{\free}(s_g(t))$ with equality on $[\tau_L,\tau_H]$, and
+$F^{\free}$ is concave with maximizer $t_\infty$. (a) If $t_\infty\in[\tau_L,\tau_H]$, $t_\infty$ is the
+relaxed optimum. (b) If $t_\infty<\tau_L$ and $\sigma\ge w_H^{\free\prime}(s_H(\tau_L))$, $\tau_L$ is
+optimal; symmetrically, if $t_\infty>\tau_H$ and $\sigma\ge w_L^{\free\prime}(s_L(\tau_H))$, $\tau_H$
+is optimal. In both cases $t^*=\mathrm{clip}(t_\infty,[\tau_L,\tau_H])$.
+\end{claim}
+\begin{proof}
+By Proposition 6, $\cB=\emptyset$; with the monotonicity of $\hat p_g^{\free}$, $L$ binds exactly for
+$t<\tau_L$ and $H$ exactly for $t>\tau_H$, so $\tau_L\le\tau_H$ and both are slack between.
+$F\le F^{\free}$ because constraints only lower $a$ and $w$ is nondecreasing in $a$ (Lemma 1);
+equality holds where $a_{\max}$ is feasible for both. $F^{\free}$ is concave by Lemma~\ref{l:wfree}.
+(a) follows. (b) For $t\ge\tau_L$: $F(t)\le F^{\free}(t)\le F^{\free}(\tau_L)=F(\tau_L)$, since $F^{\free}$
+is nonincreasing right of $t_\infty$. For feasible $t<\tau_L$: $L$ is bound and on its locus (Condition 1
+implies Condition 2), $H$ is slack ($t<\tau_L\le\tau_H$), so $F'(t)=\sigma-H_L'(s_L)-w_H^{\free\prime}(s_H)
+\ge\sigma-w_H^{\free\prime}(s_H(\tau_L))\ge0$ (concavity, $s_H(t)>s_H(\tau_L)$). With Lemma 4, $F$ is
+nondecreasing up to $\tau_L$. The other case is symmetric.
+\end{proof}
+\begin{rem}
+When $\cB=\emptyset$ the enforcement constraint is slack at the optimum (case (a)) or only one group
+binds (case (b)); equality of temptations plays no role, and $t_b$ is merely a point of the slack
+interval.
+\end{rem}
+
+% =====================================================================
+\section{What is proved, what is checked per environment, what is numerical}\label{s:status}
+
+\begin{center}\small
+\begin{tabular}{p{5.6cm}p{3.6cm}p{6.0cm}}
+\toprule
+Statement & Status & Remark\\
+\midrule
+Props.\ 1--3, 5, Lemmas 1--3, Theorem 1, Prop.\ S1, Prop.\ 7(a) & proved in general & any $\gamma\in(0,1)$, any $n_L,n_H$; (A1)--(A5)\\
+Prop.\ 4 (second part), Prop.\ 6, Lemma 4 & proved under Condition 1 & \\
+Prop.\ 7(b), Corollary 1 & proved under Condition 2, $q>\bar p$, $t_b$ feasible & relaxed problem; transfer to a constructed mechanism only up to two measured terms (not bounded)\\
+Theorem 2, Prop.\ 8 & proved under Conditions 1 and 3 (Prop.\ 8: its slope condition) & relaxed problem\\
+Conditions 1--3 in a given environment & per-environment evaluation of inequalities between constants & a proof for that environment in exact arithmetic; evaluated in floating point with slacks far above round-off\\
+Realizability of a designed point & LP in floating point, accepted at $10^{-7}$ & no structural result for $\cF$\\
+Compliance of a constructed mechanism & checked in a double-precision and an independent 50-digit evaluator & not a formal (interval or rational) proof\\
+Optimality of the numerical search \texttt{solve\_F} & not proved & used only as a reference\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}

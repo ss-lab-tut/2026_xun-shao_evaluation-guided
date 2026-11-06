@@ -1,6 +1,6 @@
-# Paper 1 の研究コード（2026年11月 Journal Strengthening）
+# Paper 1 の研究コード：評価器・実現可能性・上界（2026年11月前半）
 
-Paper 1（"Evaluation-Guided Design of Coordination Mechanisms for Distributed Energy Resources"）の 2026 年 11 月の数学監査と追加実験（P0、Experiment A・B・C）のコード、テスト、結果です。修士A・B の研究と、Paper 1 の再現に使います。
+Paper 1 の 2026 年 11 月前半の数学監査と追加実験（P0、Experiment A・B・C）のコード、テスト、結果です。現在の投稿候補原稿の第 IV 章（厳密評価と実現可能性）を支え、`research_extensions/paper1_strengthening/` のコードもここの `src/jr_core.py` を使います。
 
 - 学生向けの説明は [修士A の教材](../../docs/tutorials/master_A.md)（実現可能性・上界・Experiment A）と [修士B の教材](../../docs/tutorials/master_B.md)（Experiment B・C）にあります。
 - 元の研究（事前登録した研究）のコードは [`release/`](../../release/) です。このコードは `release/src/` の評価器と、`release/artifacts/` の保存済みのモデル・手設計を読み込んで使います。`release/` は変更していません。
@@ -13,7 +13,7 @@ Paper 1（"Evaluation-Guided Design of Coordination Mechanisms for Distributed E
 | `src/jr_bounds.py` | 分枝限定法による上界（記号計算した閉形式と区間の囲い込み。倍精度で、外向き丸めはしない） |
 | `src/jr_sim.py` | Monte Carlo のための、家庭 N 軒の系のシミュレータ（Experiment A） |
 | `experiments/` | P0・Experiment A・B・C と監査のスクリプト（下の表） |
-| `results/` | 2026-11-05 に実行した結果。教材と投稿候補原稿の数値はここから取っている |
+| `results/` | 2026-11-05 に実行した結果。教材の第 7 章（B）・第 13 章（A）の数値と、当時の投稿候補原稿の数値はここから取っている |
 | `inputs/` | 既存の監査の出力（出典とハッシュは [`inputs/README.md`](inputs/README.md)） |
 | `tests/` | 研究コードのテスト（12 本、約 1 秒） |
 | `docs/execution_declaration.md` | 実験の前に固定した条件と判定基準（実行宣言） |
@@ -69,13 +69,23 @@ cd ../research/paper1
 - **D70 は事後の開発環境です**（test の結果を見た後に作った。未見の test ではない）。定義は `docs/execution_declaration.md` §3。
 - 判定基準は `docs/execution_declaration.md` で実行前に固定しました。結果を見てから変えていません。
 
-## ここに含めていないもの
+## 研究記録（reports/ と docs/）
 
-- 投稿候補原稿（`journal_revision/submission_candidate/`）と、その数値・図を作るツール。
-- 研究の報告書（`journal_revision/reports/`）と、証明の長い版（`journal_revision/docs/proposition23_proofs.md`）。
-- `vendor_release/`（`release/` とバイト単位で同じ写しだったので、代わりに `release/` を参照しています）。
+2026 年 11 月前半（P0 と Experiment A・B・C）の報告書と計画の記録です。2026-11-07 に、旧ディレクトリ `journal_revision/` から内容を変えずに移しました（`journal_revision/` の他の部分は、`release/` とこのディレクトリの写しだったので削除しました）。文書の中のパス（`journal_revision/...`、`submission_candidate/...`）は、書かれた当時の配置を指しています。
 
-これらはブランチ `journal-strengthening-2026-11` にあり、投稿前のため GitHub には push していません。必要な場合は指導教員にアクセス方法を確認してください。証明の要点は修士A の教材の第 5〜8 章にあります。
+| ファイル | 内容 |
+|---|---|
+| `reports/paper1_submission_audit.md`、`final_mathematical_check.md`、`p0_math_final_report.md` | 数学の監査（縮約、実現可能性、上界の保証の範囲、境界） |
+| `reports/exp_a_report.md`、`exp_b_c_report.md`、`figures/exp_b_frontier.png` | Experiment A・B・C の報告 |
+| `reports/manuscript_number_trace.md` | 当時の投稿候補原稿の数値の出典 |
+| `reports/note_2026-11-05_relaxed_maximizer_counts.md` | 「16/16」と「14/16」の範囲の記録 |
+| `reports/sota_comparison.md`、`sota_survey_source_EN.md` | 当時の先行研究の調査 |
+| `reports/final_report.md`、`remaining_issues.md`、`residual_risks_and_open_problems.md`、`submission_priority_plan.md`、`submission_readiness_review.md` | 当時の結論と残っていた課題 |
+| `docs/execution_declaration.md` | 実験の前に固定した条件と判定基準 |
+| `docs/proposition23_proofs.md` | 縮約・実現可能性の証明の長い版（日本語） |
+| `docs/proposition23_revision_plan.md`、`manuscript_revision_proposal.md`、`additional_experiment_protocol_DRAFT.md` | 当時の計画（実施済み。現在の計画ではない） |
+
+**現在の Paper 1** は、その後の研究（Phase 3〜3.7）を含む投稿候補原稿 [`research_extensions/paper1_strengthening/journal_candidate/`](../../research_extensions/paper1_strengthening/journal_candidate/) です。当時の投稿候補原稿は、それに置き換えられたので削除しました（Git の履歴にあります）。
 
 ## journal_revision/ からの変更
 

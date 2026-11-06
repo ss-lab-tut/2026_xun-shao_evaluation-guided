@@ -2,7 +2,7 @@
 % Checked 2026-11-06 against Crossref (api.crossref.org/works/<DOI>), the arXiv API,
 % OpenAlex, NeurIPS proceedings BibTeX, RePEc/IDEAS, Econometric Society pages and
 % Semantic Scholar. A field is present only if one of these sources confirmed it.
-% Entries 1-36 keep the keys of journal_revision/submission_candidate/references.bib.
+% Entries 1-36 keep the keys of the earlier journal draft (removed 2026-11-07; in git history).
 % Fields left out on purpose are flagged with "% UNVERIFIED: <what>".
 
 % =====================================================================
@@ -47,7 +47,8 @@
 
 % Crossref holds only the 2015 early-access record. Volume, pages and the year 2016
 % come from Semantic Scholar.
-% UNVERIFIED: issue number (believed to be 2, not confirmed on IEEE Xplore).
+% Issue number left out on purpose: no publisher record confirms it (IEEE Xplore not reachable 2026-11-07;
+% Crossref holds only the early-access record). Citing articles give 7(2); not used without a primary source.
 @article{depaola2016,
   author  = {De Paola, A. and Angeli, D. and Strbac, G.},
   title   = {Distributed Control of Micro-Storage Devices With Mean Field Games},
@@ -259,17 +260,18 @@
   volume  = {11}, number = {4}, pages = {2010--2021}, year = {2024},
   doi     = {10.1109/TCNS.2024.3372143}}
 
-% UNVERIFIED: pages. The old value 3391--3401 does not appear in the official NeurIPS
-% BibTeX, which has an empty pages field, so it was removed.
+% Pages 3391--3401 confirmed 2026-11-07 from the official NeurIPS proceedings metadata
+% (proceedings.neurips.cc .../f22e4747da1aa27e363d86d40ff442fe-Metadata.json: page_first 3391, page_last 3401).
 @inproceedings{zaheer2017,
   author    = {Zaheer, M. and Kottur, S. and Ravanbakhsh, S. and P\'oczos, B. and Salakhutdinov, R. and Smola, A. J.},
   title     = {Deep {S}ets},
   booktitle = {Adv. Neural Inf. Process. Syst.},
-  volume    = {30}, year = {2017}}
+  volume    = {30}, pages = {3391--3401}, year = {2017}}
 
 % Corrected 2026-11-06: the arXiv preprint has been published (RePEc/IDEAS record
 % RePEc:ebl:ecbull:eb-25-00271). Entry changed from (at)misc to (at)article. The key is kept for compatibility.
-% UNVERIFIED: DOI (none listed by the publisher or RePEc).
+% No DOI exists (checked 2026-11-07: publisher PDF EB-25-V45-I4-P161, IDEAS, Crossref). Vol. 45(4), pp. 1850--1859, 2025
+% confirmed on the publisher PDF.
 @article{aid2023,
   author  = {A\"id, R. and Kowli, A. and Kulkarni, A. A.},
   title   = {Signalling for Electricity Demand Response: When is Truth Telling Optimal?},

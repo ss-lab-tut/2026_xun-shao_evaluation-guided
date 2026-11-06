@@ -23,8 +23,10 @@ import numpy as np
 
 HERE = pathlib.Path(__file__).resolve()
 REPO = HERE.parents[3]
-sys.path.insert(0, str(REPO / "journal_revision" / "src"))
-import jr_core as J          # noqa: E402  (also puts vendor_release/src on the path)
+# research/paper1/src/jr_core.py is journal_revision/src/jr_core.py with its release path pointed at
+# release/src (byte-identical to the old vendor_release/src copy); moved 2026-11-07
+sys.path.insert(0, str(REPO / "research" / "paper1" / "src"))
+import jr_core as J          # noqa: E402  (also puts release/src on the path)
 
 S = J.S
 G = J.G

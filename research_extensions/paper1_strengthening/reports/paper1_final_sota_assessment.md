@@ -1,5 +1,7 @@
 # Paper 1：先行研究との最終比較
 
+> コミット ee9d027 の原稿についての記録です。2026-11-07 の改訂後の評価は、リポジトリ最上位の `reports/final_submission_readiness.md` にあります。
+
 作成 2026-11-06。
 
 - 基礎：Phase 3.5 の調査（`phase35_sota_comparison.md`、`phase35_sota_review_en.md`、約 53 件）

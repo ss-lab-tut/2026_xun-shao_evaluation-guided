@@ -1,5 +1,7 @@
 # Paper 1：実験の最終監査と再現性
 
+> コミット ee9d027 の原稿についての記録です。2026-11-07 の改訂後の評価は、リポジトリ最上位の `reports/final_submission_readiness.md` にあります。
+
 作成 2026-11-06。対象：`journal_candidate/main.tex`。
 
 ## 1. 環境の集合と、その役割と履歴
@@ -77,7 +79,7 @@ python p35_locus_theory.py ; python p35_random_scan.py ; python p35_numerics.py 
 **依存。**
 
 - Python 3.12、numpy、scipy（HiGHS）、mpmath 1.3.0、matplotlib。
-- `journal_revision/src/jr_core.py` と `vendor_release`（凍結）。
+- `research/paper1/src/jr_core.py` と `release/`（凍結）。2026-11-07 までは同じ内容の `journal_revision/src/jr_core.py` と `journal_revision/vendor_release/` を参照していた。
 - 保存済みの Deep Sets（`model_diagnosis_seed10.pt`、PyTorch）は表 III の 1 行だけに使う。
 - LaTeX は TeX Live の IEEEtran、latexmk。
 

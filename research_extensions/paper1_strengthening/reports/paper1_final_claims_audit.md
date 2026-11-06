@@ -1,5 +1,7 @@
 # Paper 1：数学的主張の最終監査
 
+> この監査はコミット ee9d027 の原稿についての記録です。2026-11-07 の改訂（Lemma 4 で「実行可能な配分が区間」を証明、完全な証明の補遺 `journal_candidate/supplement.tex`、Method 3 第 3 版）の後の評価は、リポジトリ最上位の `reports/final_submission_readiness.md` にあります。旧原稿 `journal_revision/submission_candidate/` は Git の履歴にだけあります。
+
 作成 2026-11-06。
 
 - 対象：投稿候補原稿 `journal_candidate/main.tex`

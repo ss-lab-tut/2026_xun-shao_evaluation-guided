@@ -1,5 +1,7 @@
 # Paper 1：投稿候補原稿の最終評価
 
+> コミット ee9d027 の原稿についての記録です。2026-11-07 の改訂後の評価は、リポジトリ最上位の `reports/final_submission_readiness.md` にあります。
+
 作成 2026-11-07。
 
 - 対象：`journal_candidate/main.tex`・`main.pdf`（9 ページ、IEEEtran）

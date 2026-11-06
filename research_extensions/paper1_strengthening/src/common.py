@@ -13,7 +13,9 @@ J = E.J
 HERE = pathlib.Path(__file__).resolve()
 EXT = HERE.parents[1]
 REPO = HERE.parents[3]
-FROZEN = json.load(open(REPO / "journal_revision/vendor_release/artifacts/frozen_hand_design.json"))
+# release/artifacts/frozen_hand_design.json: byte-identical to the journal_revision/vendor_release copy used
+# before 2026-11-07 (and to results/frozen_hand_design.json in the freeze manifest)
+FROZEN = json.load(open(REPO / "release/artifacts/frozen_hand_design.json"))
 PZ_DEF = [[0.80, 0.20], [0.35, 0.65]]
 PZ_TEST = [[0.75, 0.25], [0.30, 0.70]]
 RES = EXT / "experiments" / "results"
