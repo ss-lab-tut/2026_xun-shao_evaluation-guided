@@ -1,0 +1,85 @@
+E01 B|low|small ok UNI:- -0.0053% HAND:- +0.0000% M2:rule +0.5745% M3:rule +0.5745% F:rule +0.5745%
+E02 B|low|small ok UNI:- -0.0097% HAND:- +0.0000% M2:rule +0.8428% M3:rule +0.8428% F:rule +0.8429%
+E03 B|low|small ok UNI:- -0.0061% HAND:- +0.0000% M2:rule +0.8026% M3:rule +0.8026% F:rule +0.8026%
+E04 B|low|large ok UNI:- -0.1230% HAND:- +0.0000% M2:rule +1.0890% M3:rule +1.0890% F:rule +1.0897%
+E05 B|low|large ok UNI:- -0.2666% HAND:- +0.0000% M2:rule +0.3893% M3:rule +0.3893% F:rule +0.3896%
+E06 B|low|large ok UNI:- -0.2183% HAND:- +0.0000% M2:rule +0.2989% M3:rule +0.2989% F:rule +0.2991%
+E07 B|high|small ok UNI:- +0.0016% HAND:- -0.0000% M2:rule +1.1533% M3:rule +1.1533% F:rule +1.1533%
+E08 B|high|small ok UNI:- -0.0001% HAND:- -0.0000% M2:rule +0.4121% M3:rule +0.4121% F:rule +0.4121%
+E09 B|high|small ok UNI:- +0.0000% HAND:- +0.0000% M2:rule +1.2707% M3:rule +1.2707% F:rule +1.2707%
+E10 B|high|large ok UNI:- +0.0116% HAND:- +0.0000% M2:rule +5.6182% M3:rule +5.6182% F:rule +5.6183%
+E11 B|high|large ok UNI:- +0.0595% HAND:- +0.0000% M2:rule +4.1167% M3:rule +4.1167% F:rule +4.1167%
+E12 B|high|large ok UNI:- +0.0526% HAND:- +0.0000% M2:rule +3.8953% M3:rule +3.8953% F:rule +3.8953%
+E13 empty|low|small ok UNI:- -0.0094% HAND:- +0.0000% M2:repair +0.5051% M3:repair +0.5091% F:rule +0.5092%
+E14 empty|low|small ok UNI:- -0.0129% HAND:- -0.0000% M2:repair +0.4691% M3:repair +0.4794% F:rule +0.4794%
+E15 empty|low|small ok UNI:- -0.0046% HAND:- +0.0000% M2:repair +0.1420% M3:repair +0.1485% F:rule +0.1485%
+E16 empty|low|large ok UNI:- -0.4503% HAND:- +0.0000% M2:repair +1.1767% M3:repair +1.4452% F:rule +1.4457%
+E17 empty|low|large ok UNI:- -0.2331% HAND:- -0.0000% M2:repair +1.7425% M3:repair +2.0371% F:rule +2.0488%
+E18 empty|low|large ok UNI:- -0.2438% HAND:- +0.0000% M2:repair +1.6451% M3:repair +1.9901% F:rule +1.9907%
+E19 empty|high|small ok UNI:- -0.0012% HAND:- +0.0000% M2:repair +1.5144% M3:repair +1.5148% F:rule +1.5148%
+E20 empty|high|small ok UNI:- -0.0014% HAND:- -0.0000% M2:repair +1.3500% M3:repair +1.3524% F:rule +1.3524%
+E21 empty|high|small ok UNI:- -0.0013% HAND:- -0.0000% M2:repair +1.3018% M3:repair +1.3066% F:rule +1.3066%
+E22 empty|high|large ok UNI:- +0.0132% HAND:- -0.0000% M2:repair +4.5546% M3:repair +4.6386% F:rule +4.6386%
+E23 empty|high|large ok UNI:- +0.0301% HAND:- -0.0000% M2:repair +5.1934% M3:repair +5.2484% F:rule +5.2483%
+E24 empty|high|large ok UNI:- +0.1024% HAND:- -0.0000% M2:repair +6.8214% M3:repair +6.8810% F:rule +6.8813%
+E25 supplement ok UNI:- -0.4194% HAND:- +0.0000% M2:repair +0.6940% M3:repair +0.7382% F:rule +0.7382%
+E26 supplement ok UNI:- -0.2409% HAND:- +0.0000% M2:repair +0.6681% M3:repair +0.7288% F:rule +0.7287%
+{
+ "H1": {
+  "a": 12,
+  "b": 12,
+  "n": 12,
+  "passed": true,
+  "failed": []
+ },
+ "H2": {
+  "a": 14,
+  "b": 13,
+  "c_gap": 13,
+  "c_max_lower": true,
+  "n": 14,
+  "passed": true
+ },
+ "H3": {
+  "held": 26,
+  "n": 26,
+  "passed": true,
+  "failed": []
+ },
+ "H4": {
+  "by_branch": {
+   "ATTR": {
+    "n": 20,
+    "max_gap": 0.00011695110551699506,
+    "median_gap": 2.3007595125387969e-07,
+    "min_capture": 0.9942916475308669,
+    "ok": false
+   },
+   "GRP": {
+    "n": 6,
+    "max_gap": 6.785614945828762e-06,
+    "median_gap": 2.0947927148309553e-06,
+    "min_capture": 0.9992182239540909,
+    "ok": true
+   }
+  },
+  "median_diff": 1.8647167635770755e-06,
+  "passed": false
+ },
+ "H5": {
+  "nonworse": 26,
+  "n": 26,
+  "mean_G_M3": 0.019031275695703183,
+  "mean_G_M2": 0.01855433595423247,
+  "mean_gap_M3": 5.627663656027889e-06,
+  "all_dL_positive": true,
+  "passed": true
+ },
+ "H6_theory": {
+  "held": 26,
+  "n": 26,
+  "passed": true,
+  "failed": [],
+  "max_shortfall_rel": 1.5013690982053767e-16
+ }
+}
