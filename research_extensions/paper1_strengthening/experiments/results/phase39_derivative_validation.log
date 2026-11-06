@@ -1,0 +1,133 @@
+A val [10, 4] both_bind_interior dU=1.667727 fd5=1.667727 kkt=1.667727 envnum=1.667727
+A val [10, 4] both_bind_interior dU=1.662390 fd5=1.662390 kkt=1.662390 envnum=1.662390
+A val [10, 6] both_bind_interior dU=2.481983 fd5=2.481983 kkt=2.481983 envnum=2.481983
+A val [10, 6] both_bind_interior dU=2.477855 fd5=2.477855 kkt=2.477855 envnum=2.477855
+A val [14, 5] both_bind_interior dU=2.087307 fd5=2.087307 kkt=2.087307 envnum=2.087307
+A val [14, 5] both_bind_interior dU=2.079144 fd5=2.079144 kkt=2.079144 envnum=2.079144
+A val [14, 9] both_bind_interior dU=3.716219 fd5=3.716219 kkt=3.716219 envnum=3.716219
+A val [14, 9] both_bind_interior dU=3.710532 fd5=3.710532 kkt=3.710532 envnum=3.710532
+A d70 [10, 7] both_bind_interior dU=2.883701 fd5=2.883701 kkt=2.883701 envnum=2.883701
+A d70 [10, 7] both_bind_interior dU=2.879835 fd5=2.879835 kkt=2.879835 envnum=2.879835
+A d70 [14, 10] both_bind_interior dU=4.117044 fd5=4.117044 kkt=4.117044 envnum=4.117044
+A d70 [14, 10] both_bind_interior dU=4.111581 fd5=4.111581 kkt=4.111581 envnum=4.111581
+A d70 [16, 11] both_bind_interior dU=4.533663 fd5=4.533663 kkt=4.533663 envnum=4.533663
+A d70 [16, 11] both_bind_interior dU=4.527310 fd5=4.527310 kkt=4.527310 envnum=4.527310
+A d70 [30, 21] both_bind_interior dU=8.650498 fd5=8.650498 kkt=8.650498 envnum=8.650498
+A d70 [30, 21] both_bind_interior dU=8.638488 fd5=8.638488 kkt=8.638488 envnum=8.638488
+A e2 [14, 10] both_bind_interior dU=4.117044 fd5=4.117044 kkt=4.117044 envnum=4.117044
+A e2 [14, 10] both_bind_interior dU=5.148270 fd5=5.148270 kkt=5.148270 envnum=5.148270
+A e2 [14, 10] both_bind_interior dU=4.106315 fd5=4.106315 kkt=4.106315 envnum=4.106315
+A e2 [14, 10] both_bind_interior dU=5.134421 fd5=5.134421 kkt=5.134421 envnum=5.134421
+A e2 [14, 10] both_bind_clip_tauL dU=4.096181 fd5=4.096180 kkt=4.097043 envnum=4.097043
+A e2 [14, 10] both_bind_clip_tauL dU=5.128837 fd5=5.128837 kkt=5.128953 envnum=5.128953
+A e2 [14, 10] both_bind_clip_tauL dU=4.084473 fd5=4.084473 kkt=1.837636 envnum=1.837636
+A e2 [14, 10] both_bind_clip_tauL dU=5.113760 fd5=5.113760 kkt=5.114154 envnum=5.114154
+A e2 [16, 11] both_bind_interior dU=4.533663 fd5=4.533663 kkt=4.533663 envnum=4.533663
+A e2 [16, 11] both_bind_interior dU=5.669937 fd5=5.669937 kkt=5.669937 envnum=5.669937
+A e2 [16, 11] both_bind_interior dU=4.521013 fd5=4.521013 kkt=4.521013 envnum=4.521013
+A e2 [16, 11] both_bind_interior dU=5.653556 fd5=5.653556 kkt=5.653556 envnum=5.653556
+A e2 [16, 11] both_bind_clip_tauL dU=4.509632 fd5=4.509632 kkt=4.510432 envnum=4.510432
+A e2 [16, 11] both_bind_interior dU=5.647429 fd5=5.647429 kkt=5.647429 envnum=5.647429
+A e2 [16, 11] both_bind_clip_tauL dU=4.495751 fd5=4.495751 kkt=4.496727 envnum=4.496727
+A e2 [16, 11] both_bind_clip_tauL dU=5.629686 fd5=5.629686 kkt=5.629926 envnum=5.629926
+A e2 [20, 14] both_bind_interior dU=5.767094 fd5=5.767094 kkt=5.767094 envnum=5.767094
+A e2 [20, 14] both_bind_interior dU=7.212089 fd5=7.212089 kkt=7.212089 envnum=7.212089
+A e2 [20, 14] both_bind_interior dU=5.751501 fd5=5.751501 kkt=5.751501 envnum=5.751501
+A e2 [20, 14] both_bind_interior dU=7.191926 fd5=7.191926 kkt=7.191926 envnum=7.191926
+A e2 [20, 14] both_bind_clip_tauL dU=5.736912 fd5=5.736912 kkt=2.532427 envnum=2.532427
+A e2 [20, 14] both_bind_interior dU=7.183942 fd5=7.183942 kkt=7.183942 envnum=7.183942
+A e2 [20, 14] both_bind_clip_tauL dU=5.719844 fd5=5.719844 kkt=5.721152 envnum=5.721152
+A e2 [20, 14] both_bind_clip_tauL dU=7.161922 fd5=7.161922 kkt=3.184421 envnum=3.184421
+A e2 [24, 17] both_bind_interior dU=7.000467 fd5=7.000467 kkt=7.000467 envnum=7.000467
+A e2 [24, 17] both_bind_interior dU=8.754164 fd5=8.754164 kkt=8.754164 envnum=8.754164
+A e2 [24, 17] both_bind_interior dU=6.981936 fd5=6.981936 kkt=6.981936 envnum=6.981936
+A e2 [24, 17] both_bind_interior dU=8.730228 fd5=8.730228 kkt=8.730228 envnum=8.730228
+A e2 [24, 17] both_bind_clip_tauL dU=6.964131 fd5=6.964131 kkt=6.965586 envnum=6.965586
+A e2 [24, 17] both_bind_clip_tauL dU=8.720194 fd5=8.720195 kkt=8.720345 envnum=8.720345
+A e2 [24, 17] both_bind_clip_tauL dU=6.943881 fd5=6.943881 kkt=6.945524 envnum=6.945524
+A e2 [24, 17] both_bind_clip_tauL dU=8.694087 fd5=8.694087 kkt=8.694743 envnum=8.694743
+A e2 [30, 21] both_bind_interior dU=8.650498 fd5=8.650498 kkt=8.650498 envnum=8.650498
+A e2 [30, 21] both_bind_interior dU=10.817959 fd5=10.817959 kkt=10.817959 envnum=10.817959
+A e2 [30, 21] both_bind_interior dU=8.627106 fd5=8.627106 kkt=8.627106 envnum=8.627106
+A e2 [30, 21] both_bind_interior dU=10.787712 fd5=10.787712 kkt=10.787712 envnum=10.787712
+A e2 [30, 21] both_bind_clip_tauL dU=8.604837 fd5=8.604837 kkt=8.606558 envnum=8.606558
+A e2 [30, 21] both_bind_clip_tauL dU=10.775282 fd5=10.775282 kkt=4.726148 envnum=4.726148
+A e2 [30, 21] both_bind_clip_tauL dU=8.579228 fd5=8.579228 kkt=8.581220 envnum=8.581220
+A e2 [30, 21] both_bind_clip_tauL dU=10.742219 fd5=10.742219 kkt=10.742931 envnum=10.742930
+A e3kN [20, 4] one_bind_corner_L dU=0.037018 fd5=0.037019 kkt=0.000000 envnum=0.000000
+A e3kN [20, 6] both_bind_interior dU=2.507855 fd5=2.507855 kkt=2.507855 envnum=2.507855
+A e3kN [20, 8] both_bind_interior dU=3.335009 fd5=3.335009 kkt=3.335009 envnum=3.335009
+A e3kN [20, 10] both_bind_interior dU=4.153210 fd5=4.153210 kkt=4.153210 envnum=4.153210
+A e3kN [20, 12] both_bind_interior dU=4.963586 fd5=4.963586 kkt=4.963586 envnum=4.963586
+A e3kN [20, 14] both_bind_interior dU=5.767094 fd5=5.767094 kkt=5.767094 envnum=5.767094
+A e3kN [20, 16] both_bind_interior dU=6.564543 fd5=6.564543 kkt=6.564543 envnum=6.564543
+A e3kN [20, 18] both_bind_interior dU=7.356620 fd5=7.356620 kkt=7.356620 envnum=7.356620
+A e3kN [20, 4] slack dU=0.000000 fd5=0.000000 kkt=0.000000 envnum=0.000000
+A e3kN [20, 6] one_bind_corner_L dU=0.166060 fd5=0.166077 kkt=0.000000 envnum=0.000000
+A e3kN [20, 8] one_bind_corner_L dU=1.238736 fd5=1.238774 kkt=0.000000 envnum=0.000000
+A e3kN [20, 10] both_bind_interior dU=5.139522 fd5=5.139522 kkt=5.139522 envnum=5.139522
+A e3kN [20, 12] both_bind_interior dU=6.155934 fd5=6.155934 kkt=6.155934 envnum=6.155934
+A e3kN [20, 14] both_bind_clip_tauL dU=7.161922 fd5=7.161922 kkt=3.184421 envnum=3.184421
+A e3kN [20, 16] one_bind_corner_L dU=1.000148 fd5=0.999944 kkt=0.000000 envnum=0.000000
+A e3kN [20, 18] one_bind_corner_L dU=0.569727 fd5=0.569693 kkt=0.000000 envnum=0.000000
+A e3kN [20, 4] slack dU=0.000000 fd5=0.000000 kkt=0.000000 envnum=0.000000
+A e3kN [20, 6] one_bind_corner_L dU=0.002778 fd5=0.002778 kkt=0.000000 envnum=0.000000
+A e3kN [20, 8] one_bind_corner_L dU=0.843975 fd5=0.844152 kkt=0.000000 envnum=0.000000
+A e3kN [20, 10] one_bind_corner_L dU=1.211439 fd5=1.211652 kkt=0.000000 envnum=0.000000
+A e3kN [20, 12] both_bind_clip_tauL dU=4.913084 fd5=4.913084 kkt=4.913955 envnum=4.913955
+A e3kN [20, 14] both_bind_clip_tauL dU=5.719844 fd5=5.719844 kkt=5.721152 envnum=5.721152
+A e3kN [20, 16] one_bind_corner_L dU=0.672270 fd5=0.672312 kkt=0.000000 envnum=0.000000
+A e3kN [20, 18] one_bind_corner_L dU=0.349162 fd5=0.349031 kkt=0.000000 envnum=0.000000
+A c [18, 13] both_bind_interior dU=5.482518 fd5=5.482518 kkt=5.482518 envnum=5.482518
+A c [18, 13] both_bind_interior dU=5.470766 fd5=5.470766 kkt=5.470766 envnum=5.470766
+A c [22, 15] both_bind_interior dU=7.305249 fd5=7.305249 kkt=7.305249 envnum=7.305249
+A c [22, 15] both_bind_interior dU=7.309645 fd5=7.309645 kkt=7.309645 envnum=7.309645
+A c [26, 18] both_bind_clip_tauL dU=7.576560 fd5=7.576560 kkt=7.577119 envnum=7.577119
+A c [26, 18] one_bind_corner_L dU=0.999245 fd5=0.999237 kkt=0.000000 envnum=0.000000
+A c [18, 5] both_bind_clip_tauH dU=2.163420 fd5=2.163420 kkt=2.163908 envnum=2.163908
+A c [26, 8] one_bind_corner_L dU=0.131847 fd5=0.131854 kkt=0.000000 envnum=0.000000
+A d [26, 19] both_bind_interior dU=9.409883 fd5=9.409883 kkt=9.409883 envnum=9.409883
+A d [16, 12] both_bind_clip_tauL dU=4.132289 fd5=4.132289 kkt=1.886914 envnum=1.886914
+A d [18, 14] both_bind_interior dU=4.977786 fd5=4.977786 kkt=4.977786 envnum=4.977786
+A d [16, 11] both_bind_interior dU=6.734274 fd5=6.734274 kkt=6.734274 envnum=6.734274
+A d [12, 9] both_bind_interior dU=4.604705 fd5=4.604705 kkt=4.604705 envnum=4.604705
+A d [26, 9] both_bind_interior dU=4.516898 fd5=4.516898 kkt=4.516898 envnum=4.516898
+A d [16, 5] both_bind_clip_tauH dU=2.840542 fd5=2.840542 kkt=1.535879 envnum=1.535879
+A d [26, 10] both_bind_clip_tauH dU=4.541470 fd5=4.541470 kkt=4.544153 envnum=4.544153
+cpu after A 122.13832699999999
+B [10, 4] formula=1.667727421704662 hp=1.667727421704661 rel=4.0e-16
+B [14, 9] formula=3.716218608876087 hp=3.716218608876086 rel=2.4e-16
+B [16, 11] formula=4.533663021855274 hp=4.533663021855273 rel=2.0e-16
+B [14, 10] formula=4.106314824908025 hp=4.106314824908024 rel=2.2e-16
+B [16, 11] formula=5.647429418020860 hp=5.647429418020860 rel=0.0e+00
+B [24, 17] formula=7.000466867417140 hp=7.000466867417136 rel=6.3e-16
+B [30, 21] formula=8.627105814089717 hp=8.627105814089717 rel=0.0e+00
+B [20, 14] formula=5.767094253625207 hp=5.767094253625206 rel=1.5e-16
+B [18, 13] formula=5.470766486284971 hp=5.470766486284973 rel=3.2e-16
+B [12, 9] formula=4.604705174378378 hp=4.604705174378380 rel=3.9e-16
+C [10, 4] q=1.5832 p_slack=1.5931 switches=[(1.57549, 'both_bind_interior', 'both_bind_clip_tauH'), (1.58318, 'both_bind_clip_tauH', 'one_bind_corner_L'), (1.59307, 'one_bind_corner_L', 'slack')] maxerr=2.1e-04 maxvaldiff=1.2e-10 maxd2=0.0e+00
+C [10, 4] q=1.5837 p_slack=1.6007 switches=[(1.57873, 'both_bind_interior', 'both_bind_clip_fixed_endpoint'), (1.58367, 'both_bind_clip_tauH', 'one_bind_corner_L'), (1.60065, 'one_bind_corner_L', 'slack')] maxerr=2.4e-04 maxvaldiff=4.2e-10 maxd2=0.0e+00
+C [14, 10] q=1.2362 p_slack=1.2923 switches=[(1.20245, 'both_bind_interior', 'both_bind_clip_fixed_endpoint'), (1.23622, 'both_bind_clip_tauL', 'one_bind_corner_L'), (1.2923, 'one_bind_corner_L', 'slack')] maxerr=7.4e-04 maxvaldiff=4.5e-09 maxd2=0.0e+00
+C [14, 10] q=1.1908 p_slack=1.2469 switches=[(1.15616, 'both_bind_interior', 'both_bind_clip_tauL'), (1.19084, 'both_bind_clip_tauL', 'one_bind_corner_L'), (1.24695, 'one_bind_corner_L', 'slack')] maxerr=5.0e-04 maxvaldiff=4.8e-09 maxd2=0.0e+00
+C [20, 4] q=1.8347 p_slack=1.8702 switches=[(1.79657, 'both_bind_clip_feasH', 'both_bind_clip_fixed_endpoint'), (1.83358, 'both_bind_interior', 'both_bind_clip_tauL'), (1.83471, 'both_bind_clip_tauL', 'one_bind_corner_L'), (1.87022, 'one_bind_corner_L', 'slack')] maxerr=1.9e-04 maxvaldiff=1.1e-09 maxd2=0.0e+00
+C [20, 4] q=1.8546 p_slack=1.8914 switches=[(1.84173, 'both_bind_clip_feasH', 'both_bind_interior'), (1.85154, 'both_bind_interior', 'both_bind_clip_tauL'), (1.89137, 'one_bind_corner_L', 'slack')] maxerr=1.1e-04 maxvaldiff=1.7e-09 maxd2=0.0e+00
+C [20, 4] q=1.8472 p_slack=1.8593 switches=[(1.8069, 'both_bind_clip_feasH', 'both_bind_interior'), (1.84697, 'both_bind_interior', 'both_bind_clip_tauL'), (1.8593, 'one_bind_corner_L', 'slack')] maxerr=5.2e-05 maxvaldiff=1.1e-10 maxd2=0.0e+00
+cpu after C 255.376071
+D [10, 7] both_bind_interior dU_R(0.04)=0.10058 integral=0.10058 lin=0.08909 lin_cap=0.10093 kinds=['both_bind_interior']
+D [10, 7] both_bind_interior dU_R(0.04)=0.10044 integral=0.10044 lin=0.08909 lin_cap=0.10079 kinds=['both_bind_clip_tauL', 'both_bind_interior']
+D [14, 10] both_bind_interior dU_R(0.04)=0.14361 integral=0.14361 lin=0.12727 lin_cap=0.14410 kinds=['both_bind_interior']
+D [14, 10] both_bind_interior dU_R(0.04)=0.14341 integral=0.14341 lin=0.12727 lin_cap=0.14391 kinds=['both_bind_clip_tauL', 'both_bind_interior']
+D [16, 11] both_bind_interior dU_R(0.04)=0.15812 integral=0.15812 lin=0.14000 lin_cap=0.15868 kinds=['both_bind_interior']
+D [16, 11] both_bind_interior dU_R(0.04)=0.15790 integral=0.15790 lin=0.14000 lin_cap=0.15846 kinds=['both_bind_clip_tauL', 'both_bind_interior']
+D [30, 21] both_bind_interior dU_R(0.04)=0.30173 integral=0.30173 lin=0.26727 lin_cap=0.30277 kinds=['both_bind_interior']
+D [30, 21] both_bind_interior dU_R(0.04)=0.30130 integral=0.30130 lin=0.26727 lin_cap=0.30235 kinds=['both_bind_clip_tauL', 'both_bind_interior']
+D [20, 14] both_bind_interior dU_R(0.04)=0.20115 integral=0.20115 lin=0.17818 lin_cap=0.20185 kinds=['both_bind_interior']
+D [20, 14] both_bind_interior dU_R(0.04)=0.25162 integral=0.25162 lin=0.22273 lin_cap=0.25242 kinds=['both_bind_interior']
+D [20, 14] both_bind_interior dU_R(0.04)=0.16499 integral=0.16499 lin=0.17818 lin_cap=0.20130 kinds=['both_bind_clip_tauH', 'both_bind_interior', 'one_bind_corner_L']
+D [20, 14] both_bind_interior dU_R(0.04)=0.25092 integral=0.25092 lin=0.22273 lin_cap=0.25172 kinds=['both_bind_clip_tauH', 'both_bind_interior']
+D [18, 13] both_bind_interior dU_R(0.04)=0.19134 integral=0.19134 lin=0.17063 lin_cap=0.19189 kinds=['both_bind_clip_tauL', 'both_bind_interior']
+D [18, 13] both_bind_interior dU_R(0.04)=0.17164 integral=0.17164 lin=0.17063 lin_cap=0.19148 kinds=['both_bind_clip_tauL', 'both_bind_interior', 'one_bind_corner_L']
+D [22, 15] both_bind_interior dU_R(0.04)=0.17841 integral=0.17841 lin=0.22500 lin_cap=0.25568 kinds=['both_bind_clip_tauL', 'both_bind_interior', 'one_bind_corner_L']
+D [22, 15] both_bind_interior dU_R(0.04)=0.18274 integral=0.18274 lin=0.22500 lin_cap=0.25584 kinds=['both_bind_clip_tauH', 'both_bind_interior', 'one_bind_corner_L']
+D [18, 5] both_bind_clip_tauH dU_R(0.04)=0.07153 integral=0.07153 lin=0.06563 lin_cap=0.07572 kinds=['both_bind_clip_tauH', 'one_bind_corner_L']
+cpu total 468.320363
