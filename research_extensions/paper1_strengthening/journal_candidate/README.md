@@ -32,3 +32,10 @@ latexmk -pdf supplement.tex
 ```
 
 表と図と、結果ファイルの対応は `../reports/paper1_final_experimental_audit.md` §3 にあります（Method 3 第 3 版の数値は `../experiments/results/p37_method3_v3.json`）。
+
+## TCNS 投稿候補と Extended Version（2026-11-08、未投稿・未公開）
+
+上の `main.tex`・`supplement.tex` は変更していない。独立した版を次の 2 つに作った。判定は `../reports/paper1_tcns_submission_audit.md` にある。
+
+- `tcns/`：TCNS 投稿候補、12 ページ。
+- `extended/`：Extended Version、18 ページ。本文は `tcns/body.tex` を共有し、完全な証明を付録に収める。
