@@ -1,0 +1,18 @@
+C1 cpu=260s
+C2 cpu=246s
+C3 cpu=301s
+C4 cpu=288s
+C5 cpu=463s
+C6 cpu=361s
+C7 cpu=145s
+C8 cpu=241s
+C1 A True 0.027 C True 1.3946298305738541e-05 E True {'partner': 'C2', 'phi_cap': 0.9748021603290575, 'phi_peq': 0.9585137764529673, 'G_pred': 0.016993374822807716, 'G_cap': 0.01699226277622401, 'err': 1.1120465837066718e-06, 'pass': True}
+C2 A True -0.0017 C True 0.0004090619027958195 E True {'partner': 'C1', 'phi_cap': 0.9828374154151573, 'phi_peq': 0.9575960150228748, 'G_pred': 0.026359132657501227, 'G_cap': 0.02660675185405248, 'err': -0.000247619196551252, 'pass': True}
+C3 A True 0.0 C True 0.00011415554602021982 E True {'partner': 'C4', 'phi_cap': 0.9875231098008777, 'phi_peq': 0.9658658465939577, 'G_pred': 0.022422641077218364, 'G_cap': 0.02247592402563492, 'err': -5.328294841655534e-05, 'pass': True}
+C4 A False 0.5134 C True -0.0013711822700385456 E True {'partner': 'C3', 'phi_cap': 0.9867561345486898, 'phi_peq': 0.9637221227944792, 'G_pred': 0.023901092658763057, 'G_cap': 0.02314763907821482, 'err': 0.0007534535805482356, 'pass': True}
+C5 A True 0.011 C True -0.000609955489858191 E True None
+C6 A True -0.006 C True -0.0005120138305640676 E True None
+C7 A False 2.2931 C False -0.0023833831783506634 E True None
+C8 A False -0.2432 C False -0.00514280557532934 E True None
+[{'pair': ['C1', 'C2'], 'overlap': [1.0529445762520657, 1.2082618888237948], 'max_phi_diff': 0.00040824853864063204, 'hand_ratio_diff': 0.00044395358124771356, 'pass_': True}, {'pair': ['C3', 'C4'], 'overlap': [1.1982742229644807, 1.3502741008642565], 'max_phi_diff': 0.0005367935517792688, 'hand_ratio_diff': 0.0009345542621334024, 'pass_': True}]
+$PY experiments/confirm_c_structural.py evaluate  2197.37s user 107.46s system 99% cpu 38:37.34 total

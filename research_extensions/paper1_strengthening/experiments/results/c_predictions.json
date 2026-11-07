@@ -1,0 +1,309 @@
+{
+ "rule": "Confirmation set C (experiment_protocol.md Sec. 6). The only code that evaluates C.\n\nTwo stages, run separately:\n  confirm_c.py predict    computes the predictions with the frozen rule below from quantities of the\n                          hand design only (no optimisation over F or R), writes\n                          results/c_predictions.json and stops. Commit that file before stage 2.\n  confirm_c.py evaluate   refuses to run unless results/c_predictions.json is committed and unchanged;\n                          then computes G_cap, G_inf and the binding information sets, and scores the\n                          predictions.\n\nFrozen prediction rule (from E2/E3/E4, analysis of 2026-11-05; see reports/factor_analysis.md):\n  G_fix  = gain of the best mechanism that keeps the hand design's split t (Corollary 4, closed form)\n  k/N >= 0.5:  point G_fix / 0.940, interval [G_fix, G_fix / 0.613]     (E2+E3, k/N ~ 0.7: median, min)\n  k/N <  0.5:  point G_fix / 0.487, interval [G_fix, G_fix / 0.358]     (E3 k/N sweep, 9 points: low confidence)\n  G_cap >= 3 %  predicted iff the point prediction is >= 3 %\n  binding at the hand design: group L, information set (x=1, z=1, rec=HOLD) whenever Delta > 0 and\n  delta_y > 0 (Corollary 3); at the capped optimum: (x=1, z=1, rec=HOLD) in every group whose\n  constraint binds (Proposition 4).\n",
+ "rows": [
+  {
+   "env": "C1",
+   "N": 18,
+   "k": 13,
+   "delta": 0.06,
+   "delta_y": 0.04,
+   "pz": [
+    [
+     0.85,
+     0.15
+    ],
+    [
+     0.25,
+     0.75
+    ]
+   ],
+   "G_fix": 0.016988957516930858,
+   "point": 0.018073359060564745,
+   "interval": [
+    0.016988957516930858,
+    0.027714449456657193
+   ],
+   "ge_3pct": false,
+   "hand_binding_group": "L",
+   "hand_binding_infoset": [
+    1,
+    1,
+    "*",
+    0
+   ],
+   "optimum_binding_infoset": [
+    1,
+    1,
+    "*",
+    0
+   ],
+   "confidence": "normal"
+  },
+  {
+   "env": "C2",
+   "N": 18,
+   "k": 13,
+   "delta": 0.06,
+   "delta_y": 0.1,
+   "pz": [
+    [
+     0.85,
+     0.15
+    ],
+    [
+     0.25,
+     0.75
+    ]
+   ],
+   "G_fix": 0.026604581949364325,
+   "point": 0.0283027467546429,
+   "interval": [
+    0.026604581949364325,
+    0.0434006230821604
+   ],
+   "ge_3pct": false,
+   "hand_binding_group": "L",
+   "hand_binding_infoset": [
+    1,
+    1,
+    "*",
+    0
+   ],
+   "optimum_binding_infoset": [
+    1,
+    1,
+    "*",
+    0
+   ],
+   "confidence": "normal"
+  },
+  {
+   "env": "C3",
+   "N": 22,
+   "k": 15,
+   "delta": 0.06,
+   "delta_y": 0.04,
+   "pz": [
+    [
+     0.7,
+     0.3
+    ],
+    [
+     0.4,
+     0.6
+    ]
+   ],
+   "G_fix": 0.02091343215236119,
+   "point": 0.02224833207697999,
+   "interval": [
+    0.02091343215236119,
+    0.034116528796674046
+   ],
+   "ge_3pct": false,
+   "hand_binding_group": "L",
+   "hand_binding_infoset": [
+    1,
+    1,
+    "*",
+    0
+   ],
+   "optimum_binding_infoset": [
+    1,
+    1,
+    "*",
+    0
+   ],
+   "confidence": "normal"
+  },
+  {
+   "env": "C4",
+   "N": 22,
+   "k": 15,
+   "delta": 0.06,
+   "delta_y": 0.1,
+   "pz": [
+    [
+     0.7,
+     0.3
+    ],
+    [
+     0.4,
+     0.6
+    ]
+   ],
+   "G_fix": 0.02314743976710809,
+   "point": 0.024624935922455418,
+   "interval": [
+    0.02314743976710809,
+    0.037760913160045824
+   ],
+   "ge_3pct": false,
+   "hand_binding_group": "L",
+   "hand_binding_infoset": [
+    1,
+    1,
+    "*",
+    0
+   ],
+   "optimum_binding_infoset": [
+    1,
+    1,
+    "*",
+    0
+   ],
+   "confidence": "normal"
+  },
+  {
+   "env": "C5",
+   "N": 26,
+   "k": 18,
+   "delta": 0.12,
+   "delta_y": 0.04,
+   "pz": [
+    [
+     0.85,
+     0.15
+    ],
+    [
+     0.25,
+     0.75
+    ]
+   ],
+   "G_fix": 0.023929722038235957,
+   "point": 0.02545715110450634,
+   "interval": [
+    0.023929722038235957,
+    0.03903706694655132
+   ],
+   "ge_3pct": false,
+   "hand_binding_group": "L",
+   "hand_binding_infoset": [
+    1,
+    1,
+    "*",
+    0
+   ],
+   "optimum_binding_infoset": [
+    1,
+    1,
+    "*",
+    0
+   ],
+   "confidence": "normal"
+  },
+  {
+   "env": "C6",
+   "N": 26,
+   "k": 18,
+   "delta": 0.12,
+   "delta_y": 0.1,
+   "pz": [
+    [
+     0.7,
+     0.3
+    ],
+    [
+     0.4,
+     0.6
+    ]
+   ],
+   "G_fix": 0.023773839585189194,
+   "point": 0.02529131870764808,
+   "interval": [
+    0.023773839585189194,
+    0.038782772569639794
+   ],
+   "ge_3pct": false,
+   "hand_binding_group": "L",
+   "hand_binding_infoset": [
+    1,
+    1,
+    "*",
+    0
+   ],
+   "optimum_binding_infoset": [
+    1,
+    1,
+    "*",
+    0
+   ],
+   "confidence": "normal"
+  },
+  {
+   "env": "C7",
+   "N": 18,
+   "k": 5,
+   "delta": 0.06,
+   "delta_y": 0.1,
+   "pz": [
+    [
+     0.85,
+     0.15
+    ],
+    [
+     0.25,
+     0.75
+    ]
+   ],
+   "G_fix": 0.003584160934693603,
+   "point": 0.007359673377194257,
+   "interval": [
+    0.003584160934693603,
+    0.01001162272260783
+   ],
+   "ge_3pct": false,
+   "hand_binding_group": "L",
+   "hand_binding_infoset": [
+    1,
+    1,
+    "*",
+    0
+   ],
+   "optimum_binding_infoset": [
+    1,
+    1,
+    "*",
+    0
+   ],
+   "confidence": "low"
+  },
+  {
+   "env": "C8",
+   "N": 26,
+   "k": 8,
+   "delta": 0.12,
+   "delta_y": 0.04,
+   "pz": [
+    [
+     0.7,
+     0.3
+    ],
+    [
+     0.4,
+     0.6
+    ]
+   ],
+   "G_fix": 0.00464631803656701,
+   "point": 0.0095406941202608,
+   "interval": [
+    0.00464631803656701,
+    0.012978542001583826
+   ],
+   "ge_3pct": false,
+   "hand_binding_group": "L",
+   "hand_binding_infoset": [
+    1,
+    1,
+    "*",
+    0
+   ],
+   "optimum_binding_infoset": [
+    1,
+    1,
+    "*",
+    0
+   ],
+   "confidence": "low"
+  }
+ ]
+}

@@ -1,0 +1,970 @@
+\documentclass[journal]{IEEEtran}
+
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\input{numbers.tex}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Condition}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\sell}{\textsc{sell}}
+\newcommand{\hold}{\textsc{hold}}
+\newcommand{\ptol}{\bar p_{\mathrm{tol}}}
+\newcommand{\cb}{c_{\mathrm b}}
+\newcommand{\vh}{v_{\mathrm h}}
+\newcommand{\Wext}{W_{\mathrm{ext}}}
+\newcommand{\free}{\mathrm{free}}
+\newcommand{\solveF}{\texttt{solve\_F}}
+
+\begin{document}
+
+\title{Enforcement-Constrained Recommendation for Distributed Energy Resources: Exact Evaluation,
+Structure of the Optimal Split, and Verified Mechanism Construction}
+
+% AUTHOR BLOCK: copied from the earlier co-authored journal draft (git history, commit f677c36 and before);
+% to be confirmed by every author before submission (affiliations, e-mail, ORCID, funding).
+\author{Xun~Shao,
+        Ryoichi~Inoue,
+        Shinken~Takekawa,
+        and~Go~Hasegawa%
+\thanks{X. Shao, R. Inoue and S. Takekawa are with the Department of Electrical and Electronic
+Information Engineering, Toyohashi University of Technology, Toyohashi, Japan (e-mail:
+shao.xun.ls@tut.jp).}%
+\thanks{G. Hasegawa is with the Research Institute of Electrical Communication, Tohoku
+University, Sendai, Japan.}%
+\thanks{[FUNDING STATEMENT: to be supplied by the authors.]}}
+
+\markboth{Manuscript draft}%
+{Shao \MakeLowercase{\textit{et al.}}: Enforcement-Constrained Recommendation for DERs}
+
+\maketitle
+
+\begin{abstract}
+An operator coordinates household batteries through private sell/hold recommendations; it can
+penalize deviations up to a bound but cannot compel compliance. In a dynamic model with
+exactly $k$ sales per high-price period, and for stationary rules that use neither the
+state of charge nor the history, we ask how much welfare the penalty bound buys, how to
+split the sales between groups, and how to build a compliant rule with guarantees. Welfare and the smallest compliance-sustaining penalty depend on a rule through four
+marginals whose realizability is a linear program. For two groups, a binding temptation pins the
+compliance value to the enforcement level; along the binding loci the marginal welfare of a sale is
+common to both groups up to a second-order term in a discount gap $\chi$. Hence, where both groups
+are bound, every split, the temptation-equalizing one included, is optimal up to an a-priori bound of
+order $\chi^2$, and the optimal split has a closed form; otherwise it is the unconstrained optimum
+projected on a slack interval.
+The same structure prices enforcement: while both groups are bound, relaxing the penalty bound
+raises welfare by the expected number of high-price sales plus a split-independent first-order
+term; the value drops at a threshold computed in advance. These results concern
+the relaxed problem. A procedure built on them, with realizability checks and two-evaluator
+verification, matches a numerical optimizer (not a proven optimum) to within
+$\nEEmptyMthreeGapMax$ of welfare on a confirmation set fixed in advance, against
+$\nEEmptyMtwoGapMax$ for the temptation-equalizing rule.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Distributed energy resources, energy storage, mechanism design, correlated equilibrium,
+obedience, enforcement, penalties, reduced-form feasibility.
+\end{IEEEkeywords}
+
+% ============================================================================
+\section{Introduction}
+
+\IEEEPARstart{A}{n} aggregator or distribution operator that coordinates the market
+participation of household batteries can recommend but cannot compel. Each owner decides whether
+to sell into a high-price period, and the operator's lever is a penalty for deviating from the
+recommendation. The rules we study use public information---the group a battery belongs to and
+whether it generated in the current period---but neither the battery's state of charge, which moves
+with the very actions being recommended, nor the history from which it could be inferred. When a feeder or market limit allows only $k$ batteries
+to export, the operator must also select exactly $k$ of them. Two quantities then matter together:
+the social welfare $W$ a recommendation scheme delivers under compliance, and the smallest
+per-deviation penalty $p^*$ that makes compliance individually optimal. $p^*$ is a requirement on
+the enforcement regime, not a cost the market incurs.
+
+Using public information well and keeping $p^*$ small pull in opposite directions. Conditioning
+on the public generation shock lets a scheme sell first the batteries that could not recharge in this
+period anyway, which preserves the recharging opportunity of those that generated, but it
+lowers the value of holding a charge and so raises the temptation to sell against a \hold{}
+recommendation. With two heterogeneous groups the operator also chooses how to split the $k$ sales
+between them, and the split moves both groups' temptations. For a regulator or operator designing the penalty regime and the allocation rule of such a
+program, three questions follow: how much welfare a given enforcement level buys, how the capped
+export slots should be split between heterogeneous households, and when a simple, explainable
+allocation rule is safe. This paper answers them in an explicit model by asking: \emph{given an
+enforcement level $\bar p$, what is the structure of the welfare-maximizing exactly-$k$ scheme
+with $p^*\le\bar p$, and can it be constructed with guarantees?}
+
+\emph{Contributions.} The tools we use---correlated equilibrium, reduced-form feasibility,
+dependent rounding, envelope arguments---are established. Our contributions are the structural
+results they yield in this dynamic setting with an action-driven state, and a construction that
+uses them.
+\begin{enumerate}
+\item \emph{Exact evaluation and realizability} (Section~\ref{sec:exact}). $W$ and $p^*$ depend on a scheme
+only through four selection marginals; realizable marginals are characterized by a linear program
+with an explicit exactly-$k$ construction. The existence part is an instance of the implementation
+theorem of Budish et al.\ \cite[Thm.~1]{budish2013}, stated as such; it makes every number in the
+paper exact rather than simulated.
+\item \emph{Structure of the enforcement-constrained optimum} (Section~\ref{sec:structure}). On the
+locus where a group's binding temptation equals $\bar p$, its compliance value is pinned by $\bar
+p$ (Lemma~\ref{lem:pinned}) and its welfare is $w_g(s)=K_g+\sigma s-H_g(s)$ with a slope $\sigma$
+that does not depend on the group and $H_g=O(\chi_g^2)$ (Theorem~\ref{thm:locus}). This explains
+why welfare is nearly flat in the split over the both-bind region $\cB$, yields an a-priori bound
+$\Gamma$ on the loss of the temptation-equalizing split (Corollary~\ref{cor:gamma}), the optimal
+split in closed form when $\cB\ne\emptyset$ (Theorem~\ref{thm:split}), and the optimal split when
+$\cB=\emptyset$ (Proposition~\ref{prop:empty}).
+\item \emph{Value of enforcement} (Proposition~\ref{prop:value}). As a consequence of
+Theorem~\ref{thm:locus}, the marginal welfare of relaxing $\bar p$ in the relaxed problem has a
+closed form: while both groups are bound it exceeds $\zeta_1k$, the expected number of high-price
+sales, by a first-order term in $\chi$ that depends on the groups but not on the split; it drops
+discontinuously at the threshold $q$ and is zero above a second threshold $\bar p_{\mathrm{slack}}$,
+both computed in advance.
+\item \emph{Verified construction} (Section~\ref{sec:design}). A design procedure that uses these
+results checks its premises, decides from closed forms whether $\cB$ is empty, chooses the split accordingly, and passes
+the result through a realizability LP, an exactly-$k$ construction with a numerical safety margin and
+verification in a double-precision and an independent 50-digit evaluator; every fallback candidate,
+the hand design included, passes the same verification. Its value over a numerical
+search is not speed but the a-priori test and bound; it is not an optimizer over the realizable
+set.
+\end{enumerate}
+Section~\ref{sec:exp} evaluates these claims in controlled synthetic environments, including a
+confirmation set fixed before evaluation, and reports where they fail. Section~\ref{sec:disc}
+states the model's limits, including what happened when its independence assumptions were confronted
+with metered household data.
+
+% ============================================================================
+\section{Related Work}\label{sec:related}
+
+\emph{Mediated recommendations and obedience.} A mediator that sends private recommendations is
+the correlated-equilibrium construction \cite{aumann1974}, extended to communication and multistage
+games \cite{forges1986,myerson1986}; recommendations are without loss of generality and obedience
+constraints are linear \cite{bergemann2016,bergemann2019,kamenica2011}. Dynamic information design
+imposes obedience against continuation values \cite{ely2017,renault2017,makris2023,sezer2026}, and
+optimal correlated or mediated equilibria are computed by linear programming
+\cite{papadimitriou2008,vonstengel2008,zhang2022}. Recommendations under capacity constraints to
+heterogeneous types \cite{anunrojwong2023}, recommender mechanisms for congestion
+\cite{kearns2014,das2017} and incentive-compatible exploration \cite{kremer2014,mansour2020} are
+close in spirit. Closest in form, Niazi et al.\ \cite{niazi2026} pay drivers from a total budget so
+that following eco-driving recommendations is a Nash equilibrium of a static game (and, in a
+second-best version, reporting preferences is truthful), and study the effect of the budget
+numerically. Here the instrument is a penalty not paid under compliance, the state evolves with
+the recommended actions, exactly $k$ agents are selected, and the value of the bound has a closed
+form (Proposition~\ref{prop:value}). Our obedience formulation is an instance of this literature and we do not claim
+it as new. What differs is the object studied: the minimum per-deviation penalty of each
+exactly-$k$ scheme when the private state is a battery charged and discharged by the recommended
+actions, and the structure of the welfare-maximizing scheme subject to a bound on that penalty.
+
+\emph{Penalties and approximate incentive compatibility.} Penalties sized to cover deviation
+gains appear in costly-verification and limited-punishment mechanism design
+\cite{benporath2014,mylovanov2017,li2020}, in relational enforcement \cite{achim2024}, in
+$k$-implementation and steering by payments \cite{monderer2004,zhang2024steer}, and in measured
+approximate incentive compatibility \cite{balcan2023}. In energy markets, penalties are used to
+induce truthful reporting \cite{parradoduque2025,satchidanandan2022,satchidanandan2024,muthirayan2020},
+and a recent preprint bounds the residual misreporting gain by a penalty strength \cite{koumpis2026}.
+These works concern reports rather than obedience to recommendations, mostly in static or two-stage
+models. The principle that, at an optimum, no group should keep unused enforcement slack is a form
+of complementary slackness, and equalizing marginal welfare across groups is the equimarginal
+principle; our contribution is the model-specific structure (Theorem~\ref{thm:locus}) that makes the
+two coincide to first order and quantifies the second-order gap.
+
+\emph{DER coordination.} Incentive mechanisms for demand response and storage
+\cite{muthirayan2020,satchidanandan2022,tsaousoglou2020}, operating envelopes and export limits \cite{petrou2021,liu2024robust},
+community pricing under operating envelopes \cite{alahmed2025}, game-theoretic peer-to-peer clearing \cite{belgioioso2022,tushar2020}, mean-field
+and learning-based storage control \cite{depaola2016,charbonnier2022} and the prosumer-market
+literature \cite{parag2016,morstyn2018} treat incentives or scale but not obedience to recommendations
+with an action-driven state of charge that the recommendation does not use. Battery degradation in market participation is
+modelled in detail elsewhere \cite{xu2018degradation}; we use a per-sale degradation cost.
+
+\emph{Reduced forms and rounding.} Our realizability LP is reduced-form feasibility
+\cite{border1991,che2013,alaei2019} for an exactly-$k$ selection, implemented by systematic
+(dependent) rounding \cite{madow1949,srinivasan2001,gandhi2006}. The sufficiency part of
+Proposition~\ref{prop:real} is an instance of \cite[Thm.~1]{budish2013}: at each profile $m$ the
+selection probabilities of the batteries lie in $[0,1]$ and sum to $k$, a hierarchy with integer
+quotas, so they are implemented by a lottery over selections of exactly $k$ batteries. We use these
+results and do not extend them; what we add is the LP test, the explicit construction and their use
+with the enforcement constraint.
+
+% ============================================================================
+\section{System Model}\label{sec:model}
+
+\emph{Environment.} $N$ batteries with local generation form two groups $g\in\{L,H\}$ of sizes
+$n_L,n_H$. The price regime $z\in\{0,1\}$ is a two-state Markov chain with transition matrix
+$P=(P_{zz'})$ and stationary probability $\zeta_1=P_{01}/(P_{01}+P_{10})$ of the high regime. Battery
+$i$ has a binary state of charge $x_i\in\{0,1\}$, known to $i$ and not used by the mechanisms below, and each period receives a
+public generation shock $y_i\sim\mathrm{Bern}(p_{g(i)})$, independent across batteries and periods
+and independent of $z$. Actions are $a_i\in\{\hold,\sell\}$; with $C$ sellers, the stage reward is
+\begin{equation}\label{eq:reward}
+r_i=\begin{cases}
+\rho_z-2\kappa C/N-d_{g}-\eta C^2/N^2, & \sell,\ x_i=1,\\
+\rho_z-2\kappa C/N-\cb-\eta C^2/N^2, & \sell,\ x_i=0,\\
+\vh-\eta C^2/N^2, & \hold,
+\end{cases}
+\end{equation}
+with prices $\rho_0<\rho_1$, price impact $\kappa$, congestion charge $\eta$ levied on every
+battery (so that welfare is the sum of stage rewards), degradation cost $d_g<\cb$, cost $\cb$ of the
+energy bought to sell from an empty battery, and value of holding $\vh$. Selling empties the
+battery; holding with $y_i=1$ charges it. Continuation values are discounted by $\gamma\in(0,1)$.
+In the experiments $\rho_0=1$, $\rho_1=2.6$, $\kappa=0.15$, $\eta=0.5$, $\cb=1.4$, $\vh=0.35$,
+$\gamma=0.95$, $d_{L,H}=0.10\mp\Delta$ and $p_{L,H}=0.5\pm\delta_y$; all quantities are in units of
+the low-regime sale revenue.
+
+\emph{Mechanism class.}
+\begin{definition}[Class $\cM$]\label{def:class}
+A mechanism observes the group labels, $z$, the shocks $y=(y_i)$ and a shared signal $w$ drawn
+independently each period, never $x$ or the history, and is equivariant under
+permutations within a group. At $z=1$ it recommends \sell{} to exactly $k$ batteries; at $z=0$
+it recommends \hold{} to all.
+\end{definition}
+Under compliance a battery's $x$ is a deterministic function of its public history once it has
+sold or held with $y=1$. $\cM$ is therefore a restriction on the operator's rules (stationary and
+state-blind), not an information constraint of the environment (Section~\ref{sec:disc}).
+For $M\in\cM$ let $\pi_{g,y}=P(\mathrm{rec}_i=\sell\mid g_i=g,y_i=y,z=1)$, and in group $g$ let
+$s_g=(1-p_g)\pi_{g,0}+p_g\pi_{g,1}$ (probability of a \sell{} recommendation at $z=1$) and
+$a_g=p_g(1-\pi_{g,1})$ (probability that an empty battery is charged at $z=1$); $(\pi_{g,0},\pi_{g,1})
+\leftrightarrow(s_g,a_g)$ is one-to-one, with $a_g\in[\max(0,p_g-s_g),\,a_{\max}(s_g)]$,
+$a_{\max}(s)=\min(p,1-s)$. We write $b_g=1-s_g-a_g$ for the probability that an empty battery
+remains empty at $z=1$. The \emph{split} is $t=n_Ls_L$, the expected number of sales to group $L$,
+with $n_Hs_H=k-t$.
+
+\emph{Quantities.} $W$ is the stationary average welfare per period under compliance. For an
+information set $I=(g,x,z,y,\mathrm{rec})$ let $\Lambda(I)$ be the gain of a one-shot deviation
+against the discounted compliant continuation value; $p^*=\max\{\Lambda(I)^+:P(I)>0\}$ (where $P(I)>0$ means that $(y,\mathrm{rec})$ has positive probability at $z$; both values of $x$ are included, which covers states reached after own deviations) is the
+smallest penalty per observed deviation that makes compliance optimal. The \emph{enforcement
+problem} at level $\bar p$ is to maximize $W$ subject to $p^*\le\bar p$. The reference enforcement
+level is that of a tuned hand design (the better of an attribute-weighted rule and a group-quota
+rule, frozen from earlier work): $\ptol=\min(1.02\,p^*_{\mathrm{hand}},\,p^*_{\mathrm{hand}}+0.005)$.
+Section~\ref{sec:structure} and all designs use the closure $p^{\lim}\ge p^*$ (the maximum over all
+information sets, including those of probability zero), so $p^{\lim}\le\bar p$ implies $p^*\le\bar p$;
+the two coincide when every $\pi_{g,y}\in(0,1)$.
+
+% ============================================================================
+\section{Exact Evaluation and Realizability}\label{sec:exact}
+
+We assume: (A1) one battery deviates while the others comply; (A2) mechanisms are memoryless;
+(A3) $w$ and $y$ are i.i.d.\ over periods and $y$ over batteries; (A4) every deviation is observed
+and penalized; (A5) battery $i$ knows $(g_i,x_i,y_i,z)$ before its recommendation.
+
+\begin{proposition}[Reduction]\label{prop:reduction}
+Under (A1)--(A5), $W(M)=\sum_g n_g w_g(s_g,a_g)$ and $p^*(M)=\max_g \hat p_g(s_g,a_g)$ for every $M\in\cM$,
+where $w_g$, $\hat p_g$ depend only on the environment; $\hat p_g$ is the maximum of $\Lambda(I)^+$ over the
+information sets of group $g$ with positive probability.
+\end{proposition}
+\begin{IEEEproof}
+By (A1) and $C\equiv k$ the aggregate under either action of $i$ is a fixed function of
+$(z,\mathrm{rec}_i,a_i)$, so $i$'s stage reward is a function of $(z,\mathrm{rec}_i,x_i,a_i)$. By
+(A2)--(A3) the next recommendation depends only on the next $(z',y',w')$, so under compliance $i$
+faces a finite Markov chain on $(x_i,z)$ whose kernel depends on $M$ only through $(\pi_{g,0},\pi_{g,1})$,
+and through those only via $(s_g,a_g)$: a charged battery empties with probability $s_g$ and an
+empty one charges with probability $a_g$ at $z=1$. $W$ is a sum of per-battery stationary averages.
+At $I$, $\mathrm{rec}_i$ may carry information about others, but none of it enters $i$'s reward or
+kernel; with (A4)--(A5) the one-shot deviation principle for finite discounted decision problems
+gives $p^*$.
+\end{IEEEproof}
+
+\begin{lemma}[Charge monotonicity]\label{lem:mono}
+If $\cb\ge d_g$, $w_g$ is nondecreasing in $a_g$ for fixed $s_g$.
+\end{lemma}
+The proof couples two chains through common randomness (Appendix~\ref{app:proofs}).
+
+\emph{Realizability.} Let $m=(m_L,m_H)$ count the batteries with $y=1$ per group, $n_\omega(m)$ the
+number of type $\omega\in\{L0,L1,H0,H1\}$, and $P(m\mid\omega)$ the profile distribution seen by a battery
+of type $\omega$.
+\begin{proposition}[Realizable marginals]\label{prop:real}
+$\pi$ is induced by some $M\in\cM$ iff there are $r_\omega(m)\in[0,1]$ with $\sum_\omega n_\omega(m)r_\omega(m)=k$
+for every $m$ and $\pi_\omega=\sum_mP(m\mid\omega)r_\omega(m)$. The set $\cF$ of such $\pi$ is a polytope
+contained, sometimes strictly, in the set $\cR$ of marginals with the right mean.
+\end{proposition}
+Sufficiency is constructive: for each $m$, systematic rounding of the cumulative sums of
+$n_\omega(m)r_\omega(m)$ with one shared uniform draw gives a lottery over per-type counts that sum to
+exactly $k$, and uniform selection within types induces $r_\omega(m)$ \cite{madow1949,gandhi2006}. We
+test membership with the LP $\delta^*_{\mathrm{LP}}=\min\delta$ subject to the exactly-$k$ rows and
+$|\sum_mP(m\mid\omega)r_\omega(m)-\pi_\omega|\le\delta$ (HiGHS), and accept $\delta^*_{\mathrm{LP}}\le10^{-7}$; every accepted point
+is then constructed and re-evaluated (Section~\ref{sec:design}).
+
+\emph{Relaxed versus realizable.} We distinguish the relaxed value $U_\cR(\bar p)=\sup\{W:\pi\in\cR,
+p^{\lim}\le\bar p\}$, the realizable value $U_\cF(\bar p)$, the same over $\cF$, and achieved values of explicitly
+constructed and verified mechanisms. The structural results of Section~\ref{sec:structure} concern
+the relaxed problem; what can be realized is decided by the LP, environment by environment.
+
+% ============================================================================
+\section{Structure of the Enforcement-Constrained Optimum}\label{sec:structure}
+
+\subsection{Compliance value and the three temptations}
+Fix a group and drop $g$. Let $V(x,z)$ be the compliant value, $D(z)=V(1,z)-V(0,z)$ and
+$\Psi(z)=\gamma\sum_{z'}P_{zz'}D(z')$, the discounted value of entering the next period charged.
+
+\begin{proposition}[Coupling representation]\label{prop:coupling}
+$D(z)=(\cb-d)\varphi(z)$, where $\varphi\in[0,1]^2$ is the unique solution of
+\begin{equation}\label{eq:phi}
+\begin{aligned}
+\varphi(1)&=s+b\,\gamma\textstyle\sum_{z'}P_{1z'}\varphi(z'),\\
+\varphi(0)&=(1-p)\gamma\textstyle\sum_{z'}P_{0z'}\varphi(z').
+\end{aligned}
+\end{equation}
+Every deviation gain has the form $\Lambda(I)=c_I-\mathbf 1\{x=1\vee y=1\}\Psi(z)$ if
+$\mathrm{rec}=\hold$ and $c_I+\mathbf 1\{x=1\vee y=1\}\Psi(z)$ if $\mathrm{rec}=\sell$, with $c_I$
+independent of the mechanism. $\varphi$ is nonincreasing in $a$ and nondecreasing in $s$.
+\end{proposition}
+$\varphi(z)$ is the discounted probability that a charged battery is sold before an empty twin,
+coupled to it, catches up. The second equation does not involve the mechanism, so
+$\varphi(0)=\varrho\varphi(1)$ with $\varrho=(1-p)\gamma P_{01}/(1-(1-p)\gamma P_{00})$; we write
+$e=P_{11}+P_{10}\varrho$, so that $\Psi(1)=\gamma(\cb-d)e\varphi(1)$. Comparing the information sets
+reduces $p^*$ to three temptations: $h_1=c_{11H}-\Psi(1)$ (charged, high price, recommended \hold,
+sells), $h_0=c_{10H}-\Psi(0)$ (the same at low price), and $\ell_1=c_{011S}+\Psi(1)$ (empty with
+generation, recommended \sell, holds to charge). Since $0\le\varphi(1)\le1$ and $\varphi(0)=\varrho\varphi(1)$:
+
+\begin{assumption}[C1$'$, C2$'$]\label{cond:C}
+$c_{11H}-c_{10H}\ge\gamma(\cb-d)\max(0,P_{11}-P_{01})(1-\varrho)$ and $c_{11H}-c_{011S}\ge2\gamma(\cb-d)e$.
+\end{assumption}
+\begin{proposition}[Binding temptation]\label{prop:three}
+The closure $\hat p_g^{\lim}$ (all information sets) is $\max\{0,h_1,h_0,\ell_1\}$. Under Condition~\ref{cond:C}, $\hat p_g^{\lim}=\max\{0,h_1\}$
+for every $(s,a)$, and it is nondecreasing in $a$. From here on $\hat p_g$ denotes this closure.
+\end{proposition}
+Condition~\ref{cond:C} involves only mechanism-independent constants and is checked once per
+environment; evaluating it is a proof for that environment, not a general guarantee.
+
+\begin{proposition}[Optimal conditioning at a fixed split]\label{prop:fixed}
+For fixed $(s_L,s_H)$ the relaxed optimum is $a_g^*=\min\{a_{\max}(s_g),a_{\mathrm{hi},g}\}$, where
+$a_{\mathrm{hi}}$ is the right end of the interval $\{a:\hat p_g\le\bar p\}$. When $h_1$ binds,
+\begin{equation}\label{eq:ahi}
+a_{\mathrm{hi}}=1-s-\frac{1}{\gamma e}\Bigl(1-\frac{es}{\theta}\Bigr),\qquad
+\theta=\frac{c_{11H}-\bar p}{\gamma(\cb-d)}.
+\end{equation}
+\end{proposition}
+A group whose temptation at full $y$-priority ($a=a_{\max}$) is below $\bar p$ keeps enforcement
+slack and uses the shock fully; a binding group recommends \sell{} also to some batteries with
+$y=1$, by exactly the amount (\ref{eq:ahi}).
+
+\subsection{The binding locus}
+\begin{lemma}[Pinned compliance value]\label{lem:pinned}
+If $h_1(s,a)=\bar p$, then $\varphi(1)=\theta/e$ and $\varphi(0)=\varrho\theta/e$, independent of $(s,a)$;
+hence every temptation of the group is constant along the locus $\{h_1=\bar p\}$.
+\end{lemma}
+The welfare of a group is governed by the same coupling quantity, but undiscounted. Let
+$\varepsilon=e|_{\gamma=1}$ and define the \emph{discount gap} $\chi=1-\varepsilon/(\gamma e)$; then
+$\chi\le1-1/\gamma<0$ and $\chi\to0$ as $\gamma\to1$.
+
+\begin{lemma}[Stationary charge]\label{lem:stationary}
+Under compliance, $P(x=1,z=1)=\zeta_1\bigl[1-\varepsilon s/(1-\varepsilon b)\bigr]$, whereas
+$\varphi(1)=s/(1-\gamma e b)$.
+\end{lemma}
+Thus enforcement is governed by the discounted coupling and welfare by the undiscounted one. On the
+locus, (\ref{eq:ahi}) makes $b$ affine in $s$, $b(s)=1/(\gamma e)-s/(\gamma\theta)$, and
+$1-\varepsilon b(s)=\chi+\varepsilon s/(\gamma\theta)$.
+
+\begin{theorem}[Welfare on the binding locus]\label{thm:locus}
+Let $\bar p<c_{11H}$ and $\Psi_1^*=c_{11H}-\bar p$. Along $\{h_1=\bar p\}$, with $s>0$,
+\begin{equation}\label{eq:locus}
+\begin{gathered}
+w(s)=K+\sigma s-H(s),\qquad
+\sigma=\zeta_1\Bigl[\bar p+\frac{2\kappa}{N}+\frac{\eta(2k+1)}{N^2}\Bigr],\\
+H(s)=\frac{\zeta_1(\Psi_1^*)^2\chi^2}{(\cb-d)\,\varepsilon\,(1-\varepsilon b(s))},
+\end{gathered}
+\end{equation}
+with $K$ independent of $s$. The slope $\sigma$ depends neither on $d_g$ nor on $p_g$; it is the
+same for both groups. $H>0$ is convex and decreasing, with $H'(s)=-\zeta_1\Psi_1^*\chi^2/(1-\varepsilon b(s))^2$.
+\end{theorem}
+On the locus, one more unit of sales to a group is worth the enforcement level plus the price
+impact of one extra seller, weighted by the frequency of the high regime, whatever the group's cost
+or generation; the groups differ only through $H_g$, which is second order in the discount gap.
+
+\subsection{The both-bind region and the balanced split}
+For a split $t$ let $\hat p_g^{\free}(t)=\hat p_g(s_g(t),a_{\max}(s_g(t)))$, the temptation at full
+$y$-priority. The \emph{both-bind region} is $\cB=\{t:\hat p_L^{\free}(t)>\bar p,\ \hat p_H^{\free}(t)>\bar p\}$.
+Let $\tau_L$ ($\tau_H$) be the split at which $\hat p_L^{\free}$ ($\hat p_H^{\free}$) crosses $\bar p$. The
+\emph{balanced split} $t_b$ (when it exists) solves $\hat p_L^{\free}(t_b)=\hat p_H^{\free}(t_b)=:q$.
+
+\begin{lemma}[Feasible splits]\label{lem:interval}
+Under Condition~\ref{cond:C} the splits $t$ at which both groups can meet $\bar p$ form a closed
+interval.
+\end{lemma}
+Along $a=a_{\min}(s)$, $\varphi(1)$ increases in $s$, so the feasibility threshold of each group is
+monotone in $t$.
+
+\begin{proposition}[A-priori test]\label{prop:balance}
+Under Condition~\ref{cond:C}, $\hat p_L^{\free}$ is nonincreasing and $\hat p_H^{\free}$ nondecreasing in $t$,
+$\cB=(\tau_H,\tau_L)$, and: if $q>\bar p$ then $t_b\in\cB$; if $q\le\bar p$ then $\cB=\emptyset$.
+\end{proposition}
+
+Assume $\bar p<c_{11H}$ for both groups. Let $F(t)$ be the relaxed optimum at split $t$ (Proposition~\ref{prop:fixed}), and $\Wext(t)=
+n_Lw_L^{\mathrm{ext}}(s_L)+n_Hw_H^{\mathrm{ext}}(s_H)$, where $w_g^{\mathrm{ext}}$ is (\ref{eq:locus})
+extended to every $s$ with $b_g(s)\le1$.
+
+\begin{assumption}[L]\label{cond:L}
+On each group's locus, the constant temptations of Lemma~\ref{lem:pinned} satisfy $h_0\le\bar p$
+and $\ell_1\le\bar p$. (Implied by Condition~\ref{cond:C}.)
+\end{assumption}
+
+\begin{proposition}[Upper envelope]\label{prop:envelope}
+$F(t)\le\Wext(t)$ at every feasible $t$, with equality where both groups bind on $h_1$. Under
+Condition~\ref{cond:L}, at every feasible $t\in\cB$ at which both groups exceed $\bar p$ through $h_1$ (every $t\in\cB$ under Condition~\ref{cond:C}),
+\begin{equation}\label{eq:FB}
+\begin{gathered}
+F(t)=\mathrm{const}-n_LH_L(s_L)-n_HH_H(s_H),\\
+\frac{dF}{dt}=\zeta_1\Bigl[\frac{\Psi^*_{1,L}\chi_L^2}{(1-\varepsilon_Lb_L)^2}-\frac{\Psi^*_{1,H}\chi_H^2}{(1-\varepsilon_Hb_H)^2}\Bigr].
+\end{gathered}
+\end{equation}
+\end{proposition}
+Hence welfare is \emph{not} constant on $\cB$; its variation is $O(\chi^2)=O((1-\gamma)^2)$.
+
+\begin{corollary}[A-priori bound for the balanced split]\label{cor:gamma}
+If $q>\bar p$ with $h_1$ the binding temptation of both groups at $t_b$ (automatic under Condition~\ref{cond:C}), Condition~\ref{cond:L} holds and $t_b$ is feasible, then
+$U_\cR(\bar p)-F(t_b)\le\Gamma:=\max_{t\in T^*}\Wext(t)-\Wext(t_b)$, $T^*=\{t\in[t_{\mathrm{lo}},t_{\mathrm{hi}}]:b_L,b_H\le1\}$.
+Moreover $\Gamma\le\sum_gn_gH_g(s_g(t_b))=O(\chi^2)$. $\Wext$ is concave and its stationary point
+$t_{\mathrm{ext}}$ solves the linear equation
+$\sqrt{\Psi^*_{1,L}}|\chi_L|(1-\varepsilon_Hb_H)=\sqrt{\Psi^*_{1,H}}|\chi_H|(1-\varepsilon_Lb_L)$.
+\end{corollary}
+$\Gamma$ bounds the loss of the balanced split \emph{in the relaxed problem}; it is computed from
+closed forms before any mechanism is built (we evaluate $\Wext$ on a grid of $2\times10^5$ points; $t_{\mathrm{ext}}$ gives it exactly) and needs Condition~\ref{cond:L} but neither Condition~\ref{cond:C} nor
+Condition~\ref{cond:S}. Its size is $O(\chi^2)$ and in our environments at most $\nthGammaMax$ of welfare: it shows that the split hardly matters when both groups bind, not a large saving. Since $\cF\subseteq\cR$, it also bounds $U_\cF(\bar p)-W(M)$ for a
+constructed mechanism $M$ accepted at the rule stage of Algorithm~\ref{alg:m3}, up to two further
+terms: the value of the safety margin, $U_\cR(\bar p)-U_\cR(\bar p-\epsilon_{\mathrm m})$, which
+Proposition~\ref{prop:value} bounds a priori unless $t^*$ is at a moving end of $\mathcal T$, and the measured round-off between designed and induced
+marginals. When the repair stage is used, no bound is claimed.
+
+\subsection{The optimal split}
+\begin{assumption}[S]\label{cond:S}
+$\sigma\ge w_L^{\free\prime}(s_L(\tau_L))$ if $\tau_L<t_{\mathrm{hi}}$ and $\sigma\ge
+w_H^{\free\prime}(s_H(\tau_H))$ if $\tau_H>t_{\mathrm{lo}}$, where $w_g^{\free}(s)=w_g(s,a_{\max}(s))$.
+\end{assumption}
+$w^{\free}$ has the closed form $A(s)+(\cb-d)\zeta_1us/(u+\varepsilon s)$, $u=1-\varepsilon(1-p)$,
+for $s\le1-p$ and $A(s)+(\cb-d)\zeta_1s(1-\varepsilon s)$ beyond, with $A$ affine; it is concave.
+
+\begin{theorem}[Optimal split, $\cB\ne\emptyset$]\label{thm:split}
+Under Conditions~\ref{cond:C} and \ref{cond:S}, if $\cB\ne\emptyset$ and $\bar\cB\cap\mathcal T\ne\emptyset$, the relaxed optimum is
+$t^*=\mathrm{clip}(t_{\mathrm{ext}},\bar\cB\cap\mathcal T)$, $\mathcal T$ the feasible interval of
+Lemma~\ref{lem:interval}.
+\end{theorem}
+Outside $\cB$ one group is slack; by Theorem~\ref{thm:locus} and concavity of $w^{\free}$,
+Condition~\ref{cond:S} makes $F$ monotone toward $\cB$. Inside, $F=\Wext$ is concave. The
+temptation-equalizing split $t_b$ is in general \emph{not} $t^*$; it is a parameter-free point of
+$\cB$ whose loss is at most $\Gamma$. Equalizing temptations is not an optimality condition.
+
+\begin{proposition}[Optimal split, $\cB=\emptyset$]\label{prop:empty}
+Under Conditions~\ref{cond:C} and \ref{cond:L}, if $q\le\bar p$ the slack interval $[\tau_L,\tau_H]$
+is nonempty, $F\le F^{\free}:=\sum_gn_gw_g^{\free}$ with equality on it, and $F^{\free}$ is concave
+with maximizer $t_\infty$. If $t_\infty\in[\tau_L,\tau_H]$ it is the relaxed optimum; if
+$t_\infty<\tau_L$ and $\sigma\ge w_H^{\free\prime}(s_H(\tau_L))$ (symmetrically for $t_\infty>\tau_H$)
+the optimum is $\tau_L$. Hence $t^*=\mathrm{clip}(t_\infty,[\tau_L,\tau_H])$.
+\end{proposition}
+When $\cB$ is empty, enforcement does not decide the split; the first-order condition of welfare
+does, and $t_b$ is an arbitrary point of the slack interval.
+
+\subsection{The value of enforcement}
+How much welfare does the enforcement level buy? Two numbers that do not depend on $\bar p$ organize
+the answer: $q$ (Proposition~\ref{prop:balance}) and $\bar p_{\mathrm{slack}}:=\max_g\hat
+p_g^{\free}(t_\infty)$, the temptation at which the unconstrained optimum $t_\infty$ of
+Proposition~\ref{prop:empty} becomes enforceable; $q\le\bar p_{\mathrm{slack}}$ by the monotonicity in
+Proposition~\ref{prop:balance}. On a group's locus let $u_g=1-\varepsilon_g(1-p_g)$ and
+\begin{equation}\label{eq:lambda}
+\lambda_g(s)=\zeta_1s\bigl(1+r_g(s)\bigr)^2,\qquad r_g(s)=\frac{|\chi_g|}{1-\varepsilon_gb_g(s)} .
+\end{equation}
+
+\begin{proposition}[Value of enforcement]\label{prop:value}
+Let Condition~\ref{cond:C} hold and $\bar p<c_{11H,g}$ for both groups, and let $\tau_L,\tau_H$ avoid
+the kink $s_g=1-p_g$ of $\hat p_g^{\free}$.
+\emph{(i) Both groups bound, $\bar p<q$.} If the premises of Theorem~\ref{thm:split} hold with
+Condition~\ref{cond:S} strict and $t^*$ is interior to $\bar\cB\cap\mathcal T$, then $U_\cR$ is
+differentiable at $\bar p$ and
+\begin{equation}\label{eq:value}
+\begin{gathered}
+\frac{dU_\cR}{d\bar p}=\sum_gn_g\lambda_g(s_g^*)=\zeta_1k+\sum_gn_g\frac{2\zeta_1\Psi^*_{1,g}|\chi_g|}{(\cb-d_g)\varepsilon_g}+R,\\
+0<R\le\zeta_1\sum_gn_g\chi_g^2\Bigl[\frac{2\Psi^*_{1,g}}{(\cb-d_g)\varepsilon_gu_g}+\frac{s_g^*}{u_g^2}\Bigr].
+\end{gathered}
+\end{equation}
+If $t^*$ is at an end of $\mathcal T$, a term is added that is positive if the end moves with $\bar p$
+and zero otherwise; if $t^*=\tau_g$, a term
+$E\in[-|\tau_g'|\zeta_1\max_h\Psi^*_{1,h}\chi_h^2/u_h^2,\,0)$ is added, with $\tau_g'$ from
+$\hat p_g^{\free}(\tau_g)=\bar p$. Hence $dU_\cR/d\bar p>\zeta_1k$, at $t^*=\tau_g$ provided the
+first-order sum exceeds that bound on $|E|$.
+\emph{(ii) One group bound, $q<\bar p<\bar p_{\mathrm{slack}}$.} If $t_\infty<\tau_L$ and the
+slope condition of Proposition~\ref{prop:empty} is strict, $dU_\cR/d\bar p=F^{\free\prime}(\tau_L)\,
+\tau_L'\in(0,\,n_L\lambda_L(s_L(\tau_L)))$, and it tends to $0$ as $\bar p\uparrow\bar p_{\mathrm{slack}}$;
+symmetrically for $H$.
+\emph{(iii) Slack, $\bar p\ge\bar p_{\mathrm{slack}}$.} $U_\cR$ is constant, and smaller for
+$\bar p<\bar p_{\mathrm{slack}}$.
+\emph{(iv)} At $\bar p=q$ the left derivative exceeds the right one; $U_\cR$ is $C^1$ at
+$\bar p_{\mathrm{slack}}$ and where $t^*$ switches between the interior and $\tau_g$.
+\end{proposition}
+The leading term $\zeta_1k$ is $k\,d\sigma/d\bar p$, the first-order term is $\sum_gn_g\,dK_g/d\bar p$
+and $R=-\sum_gn_g\partial_{\bar p}H_g$ (Theorem~\ref{thm:locus}); the constant in $R$ does not
+depend on $\gamma$. \emph{Why relaxing
+enforcement pays:} as $\chi\to0$, Lemma~\ref{lem:stationary} and Lemma~\ref{lem:pinned} imply that the
+expected cost of selling from an empty battery, per high-price sale, tends to the pinned compliance
+value $\Psi^*_1=c_{11H}-\bar p$. Relaxing $\bar p$ by one unit lowers it by one unit per sale, so
+welfare rises by the expected number of high-price sales, $\zeta_1k$, whatever the groups and the
+split. Discounting multiplies this by $(1+r_g)^2$; the first-order part depends on the group's cost
+and generation probability, not on the split. The value is a shadow price in sales per period (welfare and $\bar p$ are in the same
+unit), not fine revenue: no penalty is paid under compliance. It drops at $q$, where one group stops
+being bound and its multiplier disappears, and vanishes above $\bar p_{\mathrm{slack}}$.
+
+\emph{Relaxed versus realizable.} Proposition~\ref{prop:value} concerns $U_\cR$. For $\bar p<q$,
+$t_b$ does not depend on $\bar p$, so the relaxed value $F(t_b)$ used by Method~3 has the derivative
+$\sum_gn_g\lambda_g(s_g(t_b))$ exactly, and the safety margin $\epsilon_{\mathrm m}$ of
+Section~\ref{sec:design} costs at most $\epsilon_{\mathrm m}$ times the bound in (\ref{eq:value})
+when $t^*$ is not at a moving end of $\mathcal T$. For $\bar p\ge q$ the relaxed optimum has both
+groups at full $y$-priority and, outside an edge case, is not exactly-$k$ realizable
+(Section~\ref{sec:disc}), so $U_\cF<U_\cR$ there and (ii)--(iii) say nothing about realizable mechanisms.
+
+\begin{table}[t]
+\caption{Status of the results}
+\label{tab:status}
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}p{3.1cm}p{5.2cm}@{}}
+\toprule
+Result & Assumptions\\
+\midrule
+Props.~\ref{prop:reduction}--\ref{prop:real}, Lemma~\ref{lem:mono} & model, (A1)--(A5)\\
+Props.~\ref{prop:coupling}, \ref{prop:fixed}, Lemmas~\ref{lem:pinned}--\ref{lem:stationary}, Thm.~\ref{thm:locus}, Prop.~\ref{prop:envelope} (first part) & general; any $\gamma$, any $n_L,n_H$\\
+Prop.~\ref{prop:three} (second part), \ref{prop:balance}, Lemma~\ref{lem:interval} & Condition~\ref{cond:C}\\
+Prop.~\ref{prop:envelope} (second part), Cor.~\ref{cor:gamma} & Condition~\ref{cond:L}, $q>\bar p$\\
+Thm.~\ref{thm:split}, Prop.~\ref{prop:empty} & Conditions~\ref{cond:C}, \ref{cond:S} (Prop.~\ref{prop:empty}: its slope condition)\\
+Prop.~\ref{prop:value} & as Thm.~\ref{thm:split} / Prop.~\ref{prop:empty}, strict; relaxed problem only\\
+Conditions~\ref{cond:C}--\ref{cond:S} & checked per environment (constants)\\
+Relaxed $\to$ realizable & LP per environment; no general guarantee\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Verified Mechanism Construction}\label{sec:design}
+
+Algorithm~\ref{alg:m3} (Method~3) is a design procedure, not a new optimizer: it uses the results
+above to choose the split, and then constructs and verifies a mechanism. Method~2 is the same procedure with $t=t_b$ unconditionally; Method~1 keeps
+the hand design's split. The switching rule is used only where Condition~\ref{cond:C}, on which
+Propositions~\ref{prop:balance} and \ref{prop:empty} rest, holds; otherwise the algorithm goes to
+candidates that need no condition. No candidate, the hand design included, is assumed to meet
+$\bar p$. With $\cB\ne\emptyset$ the rule deliberately returns $t_b$, not the $t^*$ of Theorem~\ref{thm:split}: $t_b$ equalizes the groups' enforcement burden, an explainable allocation whose price relative to the relaxed optimum is bounded by $\Gamma$; $t^*$ serves as the reference. The slope conditions (Condition~\ref{cond:S} and that of Proposition~\ref{prop:empty}) concern optimality only and are not checked by the algorithm.
+
+\begin{algorithm}[t]
+\caption{Method 3: switching split, construction and verification}\label{alg:m3}
+\footnotesize
+\begin{algorithmic}[1]
+\Require environment, enforcement level $\bar p$, margin $\epsilon_{\mathrm m}=10^{-6}$, hand design $\pi_h$
+\State design level $\bar p_d\gets\bar p-\epsilon_{\mathrm m}$ (the group rule subtracts a further $10^{-9}$)
+\If{Condition~\ref{cond:C} holds for both groups} \Comment{premises of Props.~\ref{prop:balance}, \ref{prop:empty}}
+  \State $t_b\gets$ root of $\hat p_L^{\free}-\hat p_H^{\free}$ (Brent); $q\gets \hat p_L^{\free}(t_b)$
+  \State \textbf{if} $q>\bar p_d$ \textbf{then} $t\gets t_b$ \Comment{$\cB\ne\emptyset$; loss $\le\Gamma$}
+  \State \textbf{else} $t\gets\mathrm{clip}(t_\infty,[\tau_L,\tau_H])$ \Comment{$\cB=\emptyset$}
+  \State per group: $a_g\gets a_{\max}(s_g)$ if slack, else (\ref{eq:ahi}) at $\bar p_d$, checked (bisection if the check fails)
+  \State tier 1: $\{\pi^{(3)}\}$ unless a group rule is infeasible
+\EndIf
+\State tier 2: Method 1 and the 1-D relaxed split search (no condition); tier 3: $\pi_h$; tier 4: UNI
+\For{each tier, each candidate $\pi$} \Comment{verification}
+  \State LP of Prop.~\ref{prop:real}; if $\delta^*_{\mathrm{LP}}>10^{-7}$, $\pi\gets\pi_h+\lambda(\pi-\pi_h)$, largest realizable $\lambda$
+  \State construct the exactly-$k$ lottery; evaluate the induced marginals in double precision and in an independent 50-digit evaluator
+  \State accepted iff exactly-$k$ and $p^*\le\bar p$ in both (no tolerance)
+\EndFor
+\State \Return the accepted candidate of highest $W$ in the first tier that has one; otherwise report that no mechanism is verified
+\end{algorithmic}
+\end{algorithm}
+
+\emph{Cost.} The premise check and the split rule (steps 2--7) are closed forms and at most four Brent root searches of closed-form monotone functions
+($\ntimeMthreeRule$\,ms at $N=60$). The LP and construction scale with the number of
+$y$-profiles, $(n_L+1)(n_H+1)$; with the 50-digit check they take $\ntimeFinish$\,s at $N=60$.
+For comparison, a realizable-set search (\solveF) takes $\ntimeFRule$\,s at $N=60$, and a
+one-dimensional search over the split with the closed form (\ref{eq:ahi}) takes
+$\ntimeROneD$\,s. Speed is therefore not the point: a one-dimensional search reaches the same
+relaxed value. What Method~3 adds is the a-priori test of whether temptation-equalization is safe,
+the bound $\Gamma$, the explanation of where the optimum lies, and the verified construction.
+Online, a recommendation is one lottery draw per period ($\ntimeOnline$\,$\mu$s). When the premises fail, verifying the two unconditional candidates takes $\nvthreeWallFour$\,s on average at $N=20$.
+
+\emph{What is guaranteed.} We separate five levels. (i) \emph{Proved for the relaxed problem}:
+Propositions~\ref{prop:coupling}--\ref{prop:value}, Lemmas~\ref{lem:pinned}--\ref{lem:interval},
+Theorems~\ref{thm:locus}--\ref{thm:split} and the bound $\Gamma$, under the conditions of
+Table~\ref{tab:status}, in exact arithmetic. (ii) \emph{Proved for exactly-$k$ mechanisms}:
+Propositions~\ref{prop:reduction}--\ref{prop:real} (reduction, characterization and construction of
+$\cF$), $U_\cF\le U_\cR$, and the transfer of $\Gamma$ stated after Corollary~\ref{cor:gamma}, which holds only up to the margin term (bounded a priori by Proposition~\ref{prop:value} unless $t^*$ is at a moving end of $\mathcal T$) and a measured round-off term.
+(iii) \emph{LP-decided}: whether a designed point is realizable (floating point, accepted at
+$10^{-7}$); we have no structural result for $\cF$. (iv) \emph{Numerically verified}: compliance of
+each constructed mechanism, with margin $\epsilon_{\mathrm m}$, in two independent implementations; this is not a
+formal (interval or rational) proof. (v) \emph{Not proved}: the optimality of the reference search
+\solveF{} and every statement about environments that were not evaluated. The output is either a
+verified mechanism or a report that none was verified; it is not guaranteed to beat the hand
+design. Complete proofs of (i)--(ii) are in the companion document.
+
+% ============================================================================
+\section{Experimental Evaluation}\label{sec:exp}
+
+\subsection{Design}
+All experiments are in synthetic environments generated from the model, because the purpose is to
+test the conditions and bounds of Sections~\ref{sec:structure}--\ref{sec:design} under control.
+Table~\ref{tab:sets} lists the environment sets in the order they were used. The main results use
+only environments with nonnegative degradation costs and $d_L>0$; the development pool contained
+$\ndevZeroN$ environments with $d_L=0$ and $\ndevNegN$ with $d_L<0$ ($\Delta\ge0.10$), which we report
+separately. Every number in the paper is generated from saved results by the scripts listed in the
+reproducibility table of the project repository.
+
+\begin{table}[t]
+\caption{Environment sets and their status}
+\label{tab:sets}
+\centering\footnotesize\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}p{1.9cm}p{0.6cm}p{5.6cm}@{}}
+\toprule
+Set & $n$ & Role\\
+\midrule
+Development & 80 & $N\in[10,30]$, $k/N\in[0.2,0.9]$; designs and conditions developed here\\
+C & 8 & fixed before opening; opened once in an earlier study, then used post hoc\\
+D & 8 & fixed before development of Methods 1--2; evaluated once\\
+\emph{Pool, $d_L>0$} & $\ndevPosN$ & main comparison (Table~\ref{tab:main}); $\ndevPosBN$ have $\cB\ne\emptyset$\\
+E & $\nEN$ & stratified ($\cB$, $k/N$, heterogeneity), all $d_L>0$; classes from the a-priori test; predictions and criteria fixed, then evaluated once\\
+Random & $\nrsOk$ & exploration of the relaxed problem only (counterexample search)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Compared schemes.} UNI (uniform size-$k$); the frozen hand design; the best attribute-only
+scheme ($\pi_{g,0}=\pi_{g,1}$) and best $y$-only scheme ($\pi$ independent of $g$), each by grid
+search with LP realizability; the best attribute-and-$y$ scheme, which is the class optimum computed
+by \solveF{} (search over the split and $a_L$ with LP projections onto $\cF$; a finite numerical
+search, not a proven optimum); a saved Deep Sets \cite{zaheer2017} mediator trained on welfare alone in earlier work
+(not retrained; evaluated only outside its sealed test domain); and Methods 1--3. All schemes are
+evaluated at $\ptol$ with the same exact evaluator; Methods 1--3 and \solveF{} use the verified
+pipeline of Algorithm~\ref{alg:m3}. Capture is $(W-W_{\mathrm{hand}})/(W_F-W_{\mathrm{hand}})$, used
+only when $W_F-W_{\mathrm{hand}}\ge10^{-3}W_{\mathrm{hand}}$; we also report the absolute gap
+$(W_F-W)/W_{\mathrm{hand}}$.
+
+\subsection{Theory checks}
+On all $\ndevN$ pool environments the closed form (\ref{eq:locus}) matches the evaluator to
+$\nthExactB$ (relative), and $\sigma$ agrees across groups to $\nthSigmaDiff$; $\chi$ ranges over
+$[\nchiMin,\nchiMax]$. Welfare varies over $\cB$ by $\nthPlateauMin$ to $\nthPlateauMax$ of
+$W_{\mathrm{hand}}$---small, as Proposition~\ref{prop:envelope} predicts, but never zero.
+Condition~\ref{cond:C} holds in all $\nthCpHold$ environments (minimum slack $\nthConepMin$ and
+$\nthCtwopMin$); the cruder conditions of earlier work held in only $\nthCOrigHoldEnv$.
+Condition~\ref{cond:S} holds with slack at least $\nthSlopeMin$.
+Fig.~\ref{fig:gamma} compares $\Gamma$ with the realized loss of $t_b$: the bound holds in
+$\nthCertHolds$ of $\ndevBN$ pool environments and in all $\nEHoneN$ of set E, and is attained when
+$t_{\mathrm{ext}}\in\bar\cB$. The closed-form $t^*$ of Theorem~\ref{thm:split} attains the
+one-dimensional search value to $\nthTstarGap$ in every pool environment with $\cB\ne\emptyset$,
+although it differs from $t_b$ by up to $\nthTbTstarMax$ sales. Fig.~\ref{fig:locus} shows the two
+regimes.
+
+\emph{Value of enforcement.} At Method~3's level, $\npnineBN$ of the $\npnineN$ pool environments
+have $\cB\ne\emptyset$; there (\ref{eq:value}) gives $dU_\cR/d\bar p=\npnineRatioMin$--$\npnineRatioMax\,\zeta_1k$,
+with the first-order term $\npnineFirstMin$--$\npnineFirstMax\%$ of it and $R$ at most
+$\npnineRemMax\%$. It agrees with central differences ($h=10^{-5}$; the regime is unchanged within
+$\pm10^{-5}$ in all $\npnineN$) of the numerically computed relaxed optimum to $\npnineFDErr$
+(relative), and with an independent 50-digit evaluation to $\npnineHpErr$ in $\npnineHpN$
+environments. All $\npnineClipN$ optima at $\tau_g$ meet the condition for $dU_\cR/d\bar p>\zeta_1k$.
+In the $\npnineEmptyN$ with $\cB=\emptyset$ the derivative is at most $\npnineEmptyRatioMax\,\zeta_1k$.
+Fig.~\ref{fig:enf} shows all three regimes.
+
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{figures/fig_gamma.pdf}
+\caption{A-priori bound $\Gamma$ (Corollary~\ref{cor:gamma}) against the realized loss of the
+balanced split in the relaxed problem, relative to hand-design welfare, for all environments with
+$\cB\neq\emptyset$. Points on the diagonal: $t_{\mathrm{ext}}\in\bar\cB$, the bound is attained.}
+\label{fig:gamma}
+\end{figure}
+
+\begin{figure*}[t]
+\centering\includegraphics[width=0.78\textwidth]{figures/fig_locus.png}
+\caption{Relaxed welfare at a fixed split, $F(t)$, relative to the hand design. Left ($\cB\ne\emptyset$;
+$N=14$, $k=10$, $\Delta=0.03$, $\delta_y=0.025$): $F$ is nearly flat on $\cB$ (shaded) and touches the
+envelope $\Wext$ there; $t_b$ and $t^*$ differ but have almost equal welfare. Right ($\cB=\emptyset$;
+$N=20$, $k=4$): $F$ coincides with the unconstrained $F^{\free}$ on the slack interval; the optimum is
+$\mathrm{clip}(t_\infty,\cdot)$, and $t_b$ is an arbitrary point of the interval.}
+\label{fig:locus}
+\end{figure*}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{figures/fig_enforcement.pdf}
+\caption{Marginal value of the enforcement level (Proposition~\ref{prop:value}) relative to $\zeta_1k$,
+against $\bar p-q$, for the $\npnineScanN$ scanned pool environments (the first two of each regime
+in pool order). Lines: closed form, not drawn across the jump at $q$; circles: left differences of the
+numerically computed relaxed optimum; triangles: left and right differences at the located switch
+$q$; ticks: $\bar p_{\mathrm{slack}}$.}
+\label{fig:enf}
+\end{figure}
+
+A random search over $\nrsOk$ feasible environments with $d_L>0$ (relaxed problem only, exploratory)
+found no environment where the conditions held and the predicted split missed the optimum (largest
+shortfall $\nrsTstarGap$); Condition~\ref{cond:C} failed in $\nrsCtwopFail$ environments with
+$k/N\approx0.92$. It also showed that $\cB=\emptyset$ is common ($\nrsEmptyShare\%$ of environments),
+and that there the balanced split captures a median $\nrsEmptyCapMed$ and as little as
+$\nrsEmptyCapMin$ of the attainable improvement; where $\cB\ne\emptyset$ its capture was at least
+$\nrsBCapMin$.
+
+\subsection{Comparison of schemes}
+Table~\ref{tab:main} compares the schemes on the $\ndevPosN$ pool environments with $d_L>0$.
+Attribute-only weighting is worth essentially nothing over the hand design, and $y$-only conditioning
+is worse: the lever is conditioning on $y$ \emph{within} groups together with the split. The saved
+Deep Sets mediator has higher welfare but violates $\ptol$ in every environment where it could be
+evaluated (by $\ndsViolMin$ to $\ndsViolMax$), so it is not comparable at the same enforcement level.
+Methods 2 and 3 meet $\ptol$ and are exactly-$k$ everywhere; Method~3 matches \solveF{} to
+$8.1\times10^{-6}$ of welfare, Method~2 to $1.1\times10^{-4}$, and Method~1 (hand split) loses up to
+$6.5\times10^{-3}$.
+
+\begin{table*}[t]
+\caption{Schemes at $\ptol$, pool environments with $d_L>0$. Improvement over the hand design (\%);
+capture only for the constructive methods; gap to \solveF{} relative to $W_{\mathrm{hand}}$.}
+\label{tab:main}
+\centering\footnotesize
+\begin{tabular}{@{}lcccccl@{}}
+\toprule
+Scheme & $n$ & mean & [min, max] & capture (min) & max gap & meets $\ptol$\\
+\midrule
+\input{tab_main.tex}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Confirmation set E}
+Set E was generated with a fixed seed and stratification rule; the $\cB$ class of each environment
+was assigned by the a-priori test of Proposition~\ref{prop:balance}, not by optimization; the
+predictions ($\Gamma$, conditions, splits), six hypotheses and their numeric criteria were committed
+before any performance was evaluated; and E was evaluated once. E deliberately over-represents hard
+cases ($\nEEmptyN$ of $\nEN$ have $\cB=\emptyset$), so its success rates are not estimates of success
+probabilities in general. Table~\ref{tab:E} summarizes the results.
+
+\begin{table}[t]
+\caption{Confirmation set E at $\ptol$}
+\label{tab:E}
+\centering\footnotesize\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}llccccccc@{}}
+\toprule
+ & Scheme & $n$ & mean (\%) & cap.\ min & gap max & gap med. & repaired\\
+\midrule
+\input{tab_E.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Five hypotheses held and one failed. H1 ($\cB\ne\emptyset$: loss of Method~2 within $\Gamma$, in the
+relaxed problem and for the constructed mechanism): $\nEHoneA/\nEHoneN$ and $\nEHoneB/\nEHoneN$.
+H2 ($\cB=\emptyset$: Method~3 at least Method~2 everywhere, by $\ge10^{-5}$ in at least 11, gap to
+\solveF{} $\le10^{-4}$ in at least 13): $\nEHtwoA$, $\nEHtwoB$ and $\nEHtwoC$ of $\nEEmptyN$.
+H3 (Method~3 yields a verified exactly-$k$ mechanism without fallback): $\nEHthree/\nEN$.
+H5 (benefit retained with $d_L>0$) held, and H6 (Theorem~\ref{thm:split} and
+Proposition~\ref{prop:empty} predict the relaxed optimum) held with shortfall at most
+$\nEHsixMax$. H4 (performance independent of the hand design's branch, criterion: gap $\le10^{-4}$ in
+every environment) \emph{failed}: in E17 ($N=14$, $k=4$, $\Delta=0.0896$, $\delta_y=0.192$,
+$\cB=\emptyset$, ATTR branch) the gap is $\nEseventeenGap$. The relaxed split is optimal there
+(H6), but the relaxed point is not realizable (LP distance $\nEseventeenLP$); the repair toward the
+hand design ($\lambda=\nEseventeenLam$) loses the difference, and \solveF{} itself is
+$\nEseventeenFR$ below the relaxed value. The failure is a realizability loss, not an effect of the
+branch: the median gaps of the two branches differ by $\nEHfourMedDiff$. Fig.~\ref{fig:E} shows the
+$\cB=\emptyset$ environments: switching reduces the gap by one to four orders of magnitude.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{figures/fig_E.pdf}
+\caption{Set E, $\cB=\emptyset$: gap to \solveF{} (relative to $W_{\mathrm{hand}}$) of Method~2 and
+Method~3 per environment, sorted by the Method~2 gap. Gaps $\le10^{-9}$, including negative ones
+(Method~3 above \solveF), are drawn at $10^{-9}$.}
+\label{fig:E}
+\end{figure}
+
+\subsection{Numerical verification and boundary cases}
+Across the $\nvtwoMech$ constructed mechanisms of the pool and timing runs and the $\nEMech$ of set
+E, no candidate failed verification and no fallback occurred; the smallest margin to $\bar p$ was
+$\nvtwoMarginMin$ (double and 50-digit evaluators agree to $\nvtwoHpDiff$), and the margin costs at
+most $\nmarginCostMax$ of welfare (Proposition~\ref{prop:value} predicts at most $\npnineMarginMax$ in the pool). An earlier pipeline with margin $10^{-9}$ produced a violation of
+$1.7\times10^{-9}$ at $N=60$, traced to LP round-off in the induced marginals; the margin removes it.
+The procedure with the premise check and verified fallback (Algorithm~\ref{alg:m3}) returns
+mechanisms identical to those reported here in all $\nvthreeSameN$ pool, timing and E environments
+(largest welfare difference $\nvthreeSameMaxDiff$), since Condition~\ref{cond:C} holds there. In
+$\nvthreeFourN$ environments calibrated outside the frozen constants, where Condition~\ref{cond:C}
+fails in every case, it skips the switching rule; an earlier version without the premise check had
+fallen back to the hand design in $\nvthreeFourHandVtwo$ of them and reached a largest gap to \solveF{} of
+$\nvthreeFourGapVtwo$, against $\nvthreeFourGapVthree$ with every output verified. With $\bar p$ set
+$0.01$ below the hand design's own $p^*$, the hand design is rejected in all
+$\nvthreeStressN$ test environments and a verified alternative is returned; at $\bar p=0$ nothing is
+verified and nothing is returned.
+
+In the boundary environments with $d_L=0$ ($\ndevZeroN$) and $d_L<0$ ($\ndevNegN$), Method~2's capture
+falls to $\nzeroMtwoCapMin$ and $\nnegMtwoCapMin$, Method~3's stays at least $\nzeroMthreeCapMin$; 13
+of the $\ndevEmptyN$ pool environments with $\cB=\emptyset$ are among these, which is why set E was
+built.
+
+% ============================================================================
+\section{Discussion and Limitations}\label{sec:disc}
+
+\emph{Why the construction works.} Under binding enforcement, the compliance value is pinned and
+the marginal value of a sale becomes common to the groups (Theorem~\ref{thm:locus}); any split that
+leaves no group slack is then near-optimal, and the balanced split is a canonical such split with a
+computable error. When the groups cannot both bind, the problem is an unconstrained one on a slack
+interval. The switching rule follows this dichotomy, and the a-priori test tells the operator in
+which case it is. The same dichotomy governs the value of enforcement (Proposition~\ref{prop:value}):
+the penalty bound buys more than $\zeta_1k$ per unit while both groups are bound and much less after.
+
+\emph{Market interpretation of the model.} The cap $k$ is an export limit per high-price period
+(a feeder or operating-envelope limit, or an aggregator's bid quantity), allocated among households
+by the recommendation lottery; the split $t$ is the allocation rule between household classes. The
+rules use each household's class, the price regime and current generation, but neither its state of
+charge, which the recommended actions themselves change, nor the history that would reveal it; within
+this class, compliance is costly because the rule cannot condition on the charge. $p^*$ is the smallest penalty per observed deviation that makes compliance optimal; $\bar p$ is the
+penalty the contract can credibly impose. Neither is a payment that occurs under compliance, so $p^*$
+is not a cost of the scheme or a fine revenue. All costs are in units of the low-regime sale price,
+and we do not convert them to money. Participation (households may refuse the contract), budget
+balance, observability of deviations (A4) and the legal enforceability of penalties are assumed, not
+modelled.
+
+\emph{Implications for enforcement and allocation design.} Within the model, three conclusions are
+supported. (i) Enforcement is the binding resource, and Proposition~\ref{prop:value} prices it.
+Loosening the enforcement level above the hand design's $p^*$ by $0.01$, $0.02$ and $0.04$ raises
+the gain of \solveF{} over the hand design to $\nsensOneF\%$, $\nsensTwoF\%$ and $\nsensFourF\%$,
+against $\nsensBaseF\%$ at $\ptol$ ($=p^*_{\mathrm{hand}}+\nsensLevelMinusTol$ there), in the same
+$\nsensN$ pool environments with $d_L>0$ (Table~\ref{tab:main} averages $\nmainFMean\%$ over all
+$\ndevPosN$). Integrating (\ref{eq:value}) and its one-group analogue reproduces the relaxed changes
+to $\npnineIntErr$ of welfare. Where $\cB\ne\emptyset$, relaxing $\bar p$ by $0.01$ is worth
+$\npnineValMin$--$\npnineValMax\%$ of hand-design welfare, and $\ptol$ lies $\npnineQgapMin$--$\npnineQgapMax$
+below $q$ (median $\npnineQgapMed$), so the high value persists over such ranges; beyond $q$ it
+collapses, and what the relaxed problem gains there is not guaranteed to be realizable. The penalty Method~3 requires is $\npbarOverRhoMin$--$\npbarOverRhoMax$ times the
+high-regime price $\rho_1$ (gross revenue of one sale before price impact and costs; $\ndevPosN$ pool
+environments with $d_L>0$), so the enforcement regime must be able to remove roughly half of a
+high-price sale per deviation. (ii) The split of the capped slots matters less than conditioning on the
+generation shock once both groups are enforcement-bound; an operator can then use the
+temptation-equalizing allocation, which is explainable (no group carries more enforcement burden
+than the other) and whose welfare loss is bounded in advance by $\Gamma$. (iii) The same rule
+is unsafe when the a-priori test reports $\cB=\emptyset$; the operator should then allocate by
+the unconstrained first-order condition on the slack interval.
+
+\emph{Realizability.} The structure is a statement about the relaxed problem. Realizability is
+checked by LP and, where it binds (small $N$, $\cB=\emptyset$, as in E17), a repair toward the hand
+design loses up to $10^{-4}$ of welfare. One structural fact explains where this happens: when $\cB=\emptyset$ the relaxed optimum of Proposition~\ref{prop:empty} puts both groups at full $y$-priority ($\pi_{g,1}=0$ or $\pi_{g,0}=1$), and such a point is not exactly-$k$ realizable except in the edge case where a group with $\pi_{g,0}=1$ has $n_g=k$ (proof in the companion document). Accordingly every $\cB=\emptyset$ environment of set E needed repair. We have no bound on the size of this loss.
+
+\emph{Scope.} Two groups; Theorems~\ref{thm:locus}--\ref{thm:split} do not use $\gamma=0.95$ or
+$n_L=n_H$, and a small relaxed-level check with $\gamma\in\{0.8,0.9,0.99\}$ ($\nscopeGammaN$
+environments) and unequal sizes ($\nscopeSizeN$) found no deviation (largest error $\nscopeErr$),
+but the constructed mechanisms were tested only with $\gamma=0.95$ and equal sizes; three or more
+groups make the split multidimensional; Theorem~\ref{thm:locus} is per group, but we have not developed or tested the $G$-group case. $\gamma=0.95$ per period is inherited from the preregistered study and not calibrated; $\chi$, $\Gamma$ and the gap between $t_b$ and $t^*$ vanish as $\gamma\to1$.
+
+\emph{Memoryless mechanisms.} Since the history reveals the state of charge (Section~\ref{sec:model}), the informational friction of the model rests on the memoryless class (A2), not on an observability constraint we derive; an operator allowed to use history, or to ask batteries to report $x$ \cite{myerson1986}, faces a different problem. We adopt (A2) for tractability and comparability with the preregistered study, not because a privacy or communication rule requires it; we do not evaluate the welfare that history-dependent rules would add, and making the state genuinely private (e.g.\ through stochastic consumption) is left open.
+
+\emph{Independence of generation.} The reduction, the realizability LP and all structural results
+use independent generation shocks (A3). Metered household PV violates this: in one year of
+half-hourly data for about 300 Sydney households, the probability of a generating day after a
+generating day exceeds that after a non-generating day by $\npfourLagL$--$\npfourLagH$, and the daily
+count of generating households has up to $\npfourDisp$ times the binomial variance. With such series
+the generation shock becomes informative about the state of charge that the rules do not use. Replaying the mechanisms
+of this paper on those series (outside the model, so with no compliance guarantee), the advantage
+of Method~3 over the hand design disappeared; with the model's own prices it was
+$\npfourRealMthreeHalf$ per battery-day at $k/N=0.5$, against $\npfourIidMthreeHalf$ when the same
+replay used independent shocks. This does not contradict the results, which are conditional on
+(A3); it shows that the mechanism class (no history) and the independence assumption are the
+first things to relax for deployment.
+
+% ============================================================================
+\section{Conclusion}
+In a dynamic DER coordination model with an action-driven state of charge, exactly-$k$ sales, a
+penalty bound and stationary state-blind recommendation rules, the enforcement-constrained optimum
+has a sharp structure: binding enforcement pins the compliance value, equalizes the first-order
+marginal welfare of a sale across groups, and leaves a second-order discount effect that bounds the
+loss of temptation-equalizing splits and locates the optimal split. The same structure prices
+enforcement: while both groups are bound, relaxing the penalty bound is worth the expected number of
+high-price sales plus a first-order discount term, neither of which depends on the split; the value falls at a threshold
+computed in advance and vanishes above a second one. Built on this structure, a design procedure with
+realizability checks and numerical verification matches a numerical optimizer while giving an
+a-priori test and error bound. The results concern the relaxed problem where so stated, and are
+conditional on independent generation shocks, two groups and the class of rules; realizability
+losses remain where the relaxed optimum is not realizable.
+
+\appendices
+\section{Proofs}\label{app:proofs}
+We give the key steps; the companion document \emph{Complete proofs} contains every proof in full,
+including Lemma~\ref{lem:interval} and the explicit bound $H\le\zeta_1(\Psi_1^*)^2\chi^2/((\cb-d)\varepsilon(1-\varepsilon))$.
+
+\emph{Lemma~\ref{lem:mono}.} The chain on $x$ depends on $(s,a)$ only. Couple two chains with
+$a<a'$ through common randomness; since $1-s-a=(1-p)(1-\pi_0)\ge0$, induction gives $x'_t\ge x_t$,
+and the stage reward is nondecreasing in $x$ when $\cb\ge d$.
+
+\emph{Proposition~\ref{prop:coupling}.} Run a charged and an empty battery on the same path of
+prices, recommendations and shocks (these are independent of $x$). Their rewards differ only in the
+first period in which a \sell{} is recommended while they differ, by $\cb-d$; they merge when \hold{}
+meets $y=1$. Hence $D(z)=(\cb-d)\varphi(z)$ with $\varphi$ the discounted probability of a sell before
+merging, which satisfies (\ref{eq:phi}); the right-hand side is a contraction in the sup norm. The
+deviation gains follow from the one-period comparison; monotonicity follows by comparing the
+contraction maps and using $(I-\gamma Q)^{-1}\ge0$.
+
+\emph{Proposition~\ref{prop:three}.} Among \hold{} recommendations, a charged battery has the largest
+gain ($h_z$); among \sell{} recommendations, an empty generating battery ($\ell_1$). Using
+$\Psi(1)-\Psi(0)=\gamma(\cb-d)(P_{11}-P_{01})(1-\varrho)\varphi(1)$ and $\Psi(1)\le\gamma(\cb-d)e$ gives
+the two inequalities of Condition~\ref{cond:C}; monotonicity in $a$ is from
+Proposition~\ref{prop:coupling}.
+
+\emph{Proposition~\ref{prop:fixed}.} At fixed $s$ the problem separates by group;
+\hold-temptations increase and \sell-temptations decrease in $a$, so the feasible $a$ form an interval,
+and Lemma~\ref{lem:mono} selects its right end. With $\varphi(0)=\varrho\varphi(1)$, (\ref{eq:phi}) gives
+$\varphi(1)=s/(1-\gamma eb)$, and $h_1=\bar p\iff e\varphi(1)=\theta$, which is (\ref{eq:ahi}).
+
+\emph{Lemma~\ref{lem:pinned}.} $h_1=c_{11H}-\gamma(\cb-d)e\varphi(1)=\bar p$ fixes $\varphi(1)$; the
+rest is linear in $\varphi$.
+
+\emph{Lemma~\ref{lem:stationary}.} Let $m_z=P(x=1,z)$. The charged mass after a high period is
+$m_1b+\zeta_1a$, after a low period $m_0(1-p)+\zeta_0p$. Eliminating $m_0$ gives
+$m_1=\varepsilon(m_1b+\zeta_1a)+c_0$ with $c_0=\zeta_1(1-\varepsilon)$ (stationarity
+$\zeta_0P_{01}=\zeta_1P_{10}$ and $1-\varepsilon=P_{10}p/(1-(1-p)P_{00})$), hence
+$m_1(1-\varepsilon b)=\zeta_1(1-\varepsilon(s+b))$.
+
+\emph{Theorem~\ref{thm:locus}.} By Lemma~\ref{lem:stationary} and the welfare decomposition
+$w=A(s)+s(\cb-d)m_1$, with $A$ affine,
+$w=A(s)+(\cb-d)\zeta_1s-(\cb-d)\zeta_1\varepsilon s^2/(\chi+\varepsilon s/(\gamma\theta))$. Polynomial
+division of the last fraction and $(\cb-d)\gamma\theta=\Psi^*_1$ give (\ref{eq:locus}); the slope is
+$\zeta_1[r_{S0}(k)-\vh+\eta k^2/N^2+(\cb-d)-\Psi_1^*]$, and $c_{11H}=r_{S0}(k+1)+(\cb-d)-(\vh-\eta k^2/N^2)$
+with $r_{S0}(C)=\rho_1-2\kappa C/N-\cb-\eta C^2/N^2$ reduces it to $\sigma$.
+
+\emph{Proposition~\ref{prop:balance}.} $\varphi(s,a_{\max}(s))$ is nondecreasing in $s$, so $h_1$
+and, under Condition~\ref{cond:C}, $p^{\free}$ are nonincreasing in $s$; $s_L$ increases and $s_H$
+decreases in $t$. If $q\le\bar p$, for $t\le t_b$ the $H$ group and for $t\ge t_b$ the $L$ group is
+slack.
+
+\emph{Proposition~\ref{prop:envelope}.} At a feasible point $h_1\le\bar p$; $h_1$ decreases in $b$, so
+$b\ge b(s)$, and $\partial m_1/\partial b=-\zeta_1\varepsilon^2s/(1-\varepsilon b)^2\le0$. On $\cB$,
+Condition~\ref{cond:L} makes $a_{\mathrm{hi}}$ the $h_1$-root and the point feasible; the $\sigma$ terms
+cancel because $n_Ls_L+n_Hs_H=k$.
+
+\emph{Corollary~\ref{cor:gamma}.} $F(t_b)=\Wext(t_b)$ and $U_\cR\le\max\Wext$; concavity holds since
+$1-\varepsilon b_g$ is a positive affine function of $s$; the stationarity condition is
+$H_L'(s_L)=H_H'(s_H)$.
+
+\emph{Lemma~\ref{lem:interval}.} Under Condition~\ref{cond:C} a group can meet $\bar p$ at $s$ iff
+$h_1(s,a_{\min}(s))\le\bar p$; along $a_{\min}$, $b=1-p$ ($s\le p$) or $b=1-s$, so
+$\varphi(1)=s/(1-\gamma eb)$ increases and $h_1$ decreases in $s$.
+
+\emph{Theorem~\ref{thm:split}.} For $t\ge\tau_L$, $F'=w_L^{\free\prime}(s_L)-\sigma+H_H'(s_H)\le
+w_L^{\free\prime}(s_L(\tau_L))-\sigma\le0$; symmetrically for $t\le\tau_H$; inside, $F=\Wext$.
+
+\emph{Proposition~\ref{prop:empty}.} Constraints only lower $a$; for $t\ge\tau_L$,
+$F(t)\le F^{\free}(t)\le F^{\free}(\tau_L)=F(\tau_L)$; for $t<\tau_L$,
+$F'=\sigma-H_L'-w_H^{\free\prime}(s_H)\ge\sigma-w_H^{\free\prime}(s_H(\tau_L))\ge0$.
+
+\emph{Proposition~\ref{prop:value}.} On the locus $w=A(s)+(\cb-d)\zeta_1s[1-\varepsilon s/(1-\varepsilon
+b)]$ with $A$ free of $\bar p$, and $\partial b/\partial\bar p=-s(\cb-d)/(\Psi_1^*)^2$; hence
+$\partial_{\bar p}w=\zeta_1(\cb-d)^2\varepsilon^2s^3/((\Psi_1^*)^2(1-\varepsilon b)^2)$, which equals
+$\lambda(s)$ because $1-\varepsilon b=\chi+v$ with $v=\varepsilon s(\cb-d)/\Psi_1^*$. Expanding
+$(1+r)^2$ with $sr=(1+r)\Psi_1^*|\chi|/((\cb-d)\varepsilon)$ gives (\ref{eq:value}); $1-\varepsilon b\ge u$
+since $b\le1-p$. The premises are strict inequalities in quantities continuous in $\bar p$, and $q$,
+$t_b$, $t_\infty$ do not depend on $\bar p$, so the regime persists near $\bar p$ and
+$U_\cR=\Wext(t^*(\bar p);\bar p)$ (Theorem~\ref{thm:split}) or $F^{\free}(\tau_g(\bar p))$
+(Proposition~\ref{prop:empty}). (i): chain rule, $\partial_t\Wext(t_{\mathrm{ext}})=0$ and
+$\sum_gn_gs_g=k$; at $\tau_g$ the extra term is $\partial_t\Wext\cdot\tau_g'$, with
+$\partial_t\Wext=H_H'-H_L'$ (Proposition~\ref{prop:envelope}) and $|H_g'|\le\zeta_1\Psi^*_{1,g}\chi_g^2/u_g^2$;
+a moving end of $\mathcal T$ moves outward as $\bar p$ grows, towards $t_{\mathrm{ext}}$. (ii):
+differentiating $w_L^{\mathrm{ext}}=w_L^{\free}$ at $s_L(\tau_L)$ gives
+$n_L\lambda_L=(w_L^{\free\prime}-w_L^{\mathrm{ext}\prime})\tau_L'$, and the slope condition bounds the
+rest. (iii): Lemma~\ref{lem:mono} and strict concavity of $F^{\free}$. (iv): comparing the one-sided
+formulas at $\tau_L=\tau_H=t_b$ (left optimum at $\tau_L$, $t_\infty<t_b$), the jump is
+$(w_H^{\mathrm{ext}\prime}-w_H^{\free\prime})(\tau_H'-\tau_L')>0$, since $H$ stops binding at $s_H(t_b)$;
+the other cases are analogous.
+
+\section*{Data and Code Availability}
+All scripts, result files, the companion document with complete proofs and the mapping from every
+number, table and figure to its source are in the project repository [URL to be added on
+release].
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

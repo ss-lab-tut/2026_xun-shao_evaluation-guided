@@ -1,0 +1,97 @@
+val [10, 4, 0.03, 0.025] B C12 C12p L exact 3.2e-16 ub 3.2e-16  var 1.62e-05/1.62e-05 Gam 7.61e-07 gapR 7.61e-07
+val [10, 4, 0.05, 0.025] B C12 C12p L exact 3.2e-16 ub 3.2e-16  var 7.73e-06/7.75e-06 Gam 4.75e-07 gapR 4.75e-07
+val [10, 6, 0.03, 0.025] B noC C12p L exact 3.1e-16 ub 3.1e-16  var 1.42e-05/1.42e-05 Gam 4.66e-08 gapR 4.66e-08
+val [10, 6, 0.05, 0.025] B noC C12p L exact 4.6e-16 ub 4.6e-16  var 1.39e-05/1.40e-05 Gam 4.30e-07 gapR 4.30e-07
+val [14, 5, 0.03, 0.025] B C12 C12p L exact 2.4e-16 ub 2.4e-16  var 1.03e-05/1.03e-05 Gam 4.76e-07 gapR 4.76e-07
+val [14, 5, 0.05, 0.025] B C12 C12p L exact 3.5e-16 ub 2.4e-16  var 4.13e-06/4.14e-06 Gam 1.79e-07 gapR 1.79e-07
+val [14, 9, 0.03, 0.025] B C12 C12p L exact 4.4e-16 ub 4.4e-16  var 1.17e-05/1.17e-05 Gam 4.76e-08 gapR 4.76e-08
+val [14, 9, 0.05, 0.025] B noC C12p L exact 4.4e-16 ub 4.4e-16  var 1.17e-05/1.17e-05 Gam 4.48e-07 gapR 4.48e-07
+d70 [10, 7, 0.03, 0.025] B noC C12p L exact 3.1e-16 ub 3.1e-16  var 8.44e-06/8.47e-06 Gam 4.89e-08 gapR 4.89e-08
+d70 [10, 7, 0.05, 0.025] B noC C12p L exact 4.7e-16 ub 3.1e-16  var 8.76e-06/8.80e-06 Gam 4.71e-07 gapR 4.71e-07
+d70 [14, 10, 0.03, 0.025] B noC C12p L exact 4.5e-16 ub 4.5e-16  var 7.58e-06/7.61e-06 Gam 4.96e-08 gapR 4.96e-08
+d70 [14, 10, 0.05, 0.025] B noC C12p L exact 4.5e-16 ub 4.5e-16  var 7.94e-06/7.94e-06 Gam 4.80e-07 gapR 4.80e-07
+d70 [16, 11, 0.03, 0.025] B noC C12p L exact 3.9e-16 ub 3.9e-16  var 9.06e-06/9.10e-06 Gam 4.88e-08 gapR 4.88e-08
+d70 [16, 11, 0.05, 0.025] B noC C12p L exact 3.9e-16 ub 3.9e-16  var 9.29e-06/9.34e-06 Gam 4.68e-07 gapR 4.68e-07
+d70 [30, 21, 0.03, 0.025] B C12 C12p L exact 4.1e-16 ub 4.1e-16  var 8.30e-06/8.34e-06 Gam 4.94e-08 gapR 4.94e-08
+d70 [30, 21, 0.05, 0.025] B C12 C12p L exact 4.1e-16 ub 4.1e-16  var 8.58e-06/8.58e-06 Gam 4.75e-07 gapR 4.75e-07
+e2 [14, 10, 0.03, 0.025] B noC C12p L exact 4.5e-16 ub 4.5e-16  var 7.58e-06/7.61e-06 Gam 4.96e-08 gapR 4.96e-08
+e2 [14, 10, 0.03, 0.025] B noC C12p L exact 4.2e-16 ub 4.2e-16  var 1.32e-05/1.32e-05 Gam 5.32e-08 gapR 5.32e-08
+e2 [14, 10, 0.03, 0.075] B noC C12p L exact 4.5e-16 ub 4.5e-16  var 4.37e-06/4.40e-06 Gam 3.43e-07 gapR 3.43e-07
+e2 [14, 10, 0.03, 0.075] B noC C12p L exact 4.2e-16 ub 4.2e-16  var 7.68e-06/7.70e-06 Gam 3.27e-07 gapR 3.27e-07
+e2 [14, 10, 0.1, 0.025] B noC C12p L exact 4.5e-16 ub 4.5e-16  var 7.85e-06/7.88e-06 Gam 3.81e-06 gapR 2.72e-06
+e2 [14, 10, 0.1, 0.025] B noC C12p L exact 4.2e-16 ub 4.2e-16  var 1.62e-05/1.63e-05 Gam 3.78e-06 gapR 3.77e-06
+e2 [14, 10, 0.1, 0.075] B noC C12p L exact 4.5e-16 ub 2.2e-16  var 4.24e-07/4.44e-07 Gam 1.63e-06 gapR 2.02e-07
+e2 [14, 10, 0.1, 0.075] B noC C12p L exact 4.2e-16 ub 4.2e-16  var 4.70e-06/4.71e-06 Gam 1.61e-06 gapR 1.43e-06
+e2 [16, 11, 0.03, 0.025] B noC C12p L exact 3.9e-16 ub 3.9e-16  var 9.06e-06/9.10e-06 Gam 4.88e-08 gapR 4.88e-08
+e2 [16, 11, 0.03, 0.025] B noC C12p L exact 5.5e-16 ub 5.5e-16  var 1.57e-05/1.57e-05 Gam 5.09e-08 gapR 5.09e-08
+e2 [16, 11, 0.03, 0.075] B noC C12p L exact 3.9e-16 ub 3.9e-16  var 5.23e-06/5.24e-06 Gam 3.15e-07 gapR 3.15e-07
+e2 [16, 11, 0.03, 0.075] B noC C12p L exact 3.6e-16 ub 3.6e-16  var 9.09e-06/9.14e-06 Gam 3.03e-07 gapR 3.03e-07
+e2 [16, 11, 0.1, 0.025] B noC C12p L exact 3.9e-16 ub 3.9e-16  var 9.44e-06/9.45e-06 Gam 3.72e-06 gapR 3.03e-06
+e2 [16, 11, 0.1, 0.025] B noC C12p L exact 5.5e-16 ub 5.5e-16  var 1.83e-05/1.83e-05 Gam 3.65e-06 gapR 3.65e-06
+e2 [16, 11, 0.1, 0.075] B noC C12p L exact 3.9e-16 ub 3.9e-16  var 1.29e-06/1.32e-06 Gam 1.66e-06 gapR 5.57e-07
+e2 [16, 11, 0.1, 0.075] B noC C12p L exact 3.6e-16 ub 3.6e-16  var 5.89e-06/5.90e-06 Gam 1.61e-06 gapR 1.56e-06
+e2 [20, 14, 0.03, 0.025] B noC C12p L exact 3.1e-16 ub 3.1e-16  var 8.35e-06/8.37e-06 Gam 4.93e-08 gapR 4.93e-08
+e2 [20, 14, 0.03, 0.025] B noC C12p L exact 5.8e-16 ub 5.8e-16  var 1.44e-05/1.45e-05 Gam 5.21e-08 gapR 5.21e-08
+e2 [20, 14, 0.03, 0.075] B noC C12p L exact 6.2e-16 ub 6.2e-16  var 4.80e-06/4.82e-06 Gam 3.27e-07 gapR 3.27e-07
+e2 [20, 14, 0.03, 0.075] B noC C12p L exact 5.9e-16 ub 5.9e-16  var 8.39e-06/8.42e-06 Gam 3.14e-07 gapR 3.14e-07
+e2 [20, 14, 0.1, 0.025] B noC C12p L exact 3.1e-16 ub 3.1e-16  var 8.60e-06/8.61e-06 Gam 3.77e-06 gapR 2.87e-06
+e2 [20, 14, 0.1, 0.025] B noC C12p L exact 5.8e-16 ub 5.8e-16  var 1.72e-05/1.72e-05 Gam 3.72e-06 gapR 3.72e-06
+e2 [20, 14, 0.1, 0.075] B noC C12p L exact 3.1e-16 ub 3.1e-16  var 8.29e-07/8.36e-07 Gam 1.65e-06 gapR 3.68e-07
+e2 [20, 14, 0.1, 0.075] B noC C12p L exact 5.8e-16 ub 5.8e-16  var 5.23e-06/5.26e-06 Gam 1.62e-06 gapR 1.50e-06
+e2 [24, 17, 0.03, 0.025] B C12 C12p L exact 3.9e-16 ub 3.9e-16  var 7.85e-06/7.89e-06 Gam 4.96e-08 gapR 4.96e-08
+e2 [24, 17, 0.03, 0.025] B C12 C12p L exact 4.9e-16 ub 4.9e-16  var 1.36e-05/1.37e-05 Gam 5.29e-08 gapR 5.29e-08
+e2 [24, 17, 0.03, 0.075] B C12 C12p L exact 3.9e-16 ub 3.9e-16  var 4.53e-06/4.54e-06 Gam 3.36e-07 gapR 3.36e-07
+e2 [24, 17, 0.03, 0.075] B C12 C12p L exact 4.9e-16 ub 4.9e-16  var 7.92e-06/7.96e-06 Gam 3.21e-07 gapR 3.21e-07
+e2 [24, 17, 0.1, 0.025] B noC C12p L exact 5.2e-16 ub 5.2e-16  var 8.00e-06/8.03e-06 Gam 3.80e-06 gapR 2.75e-06
+e2 [24, 17, 0.1, 0.025] B noC C12p L exact 4.9e-16 ub 4.9e-16  var 1.64e-05/1.65e-05 Gam 3.77e-06 gapR 3.76e-06
+e2 [24, 17, 0.1, 0.075] B noC C12p L exact 3.9e-16 ub 2.6e-16  var 4.88e-07/5.09e-07 Gam 1.65e-06 gapR 2.30e-07
+e2 [24, 17, 0.1, 0.075] B noC C12p L exact 4.9e-16 ub 4.9e-16  var 4.79e-06/4.83e-06 Gam 1.62e-06 gapR 1.45e-06
+e2 [30, 21, 0.03, 0.025] B C12 C12p L exact 4.1e-16 ub 4.1e-16  var 8.30e-06/8.34e-06 Gam 4.94e-08 gapR 4.94e-08
+e2 [30, 21, 0.03, 0.025] B C12 C12p L exact 5.8e-16 ub 5.8e-16  var 1.44e-05/1.44e-05 Gam 5.22e-08 gapR 5.22e-08
+e2 [30, 21, 0.03, 0.075] B C12 C12p L exact 4.2e-16 ub 4.2e-16  var 4.77e-06/4.79e-06 Gam 3.27e-07 gapR 3.27e-07
+e2 [30, 21, 0.03, 0.075] B C12 C12p L exact 5.9e-16 ub 5.9e-16  var 8.34e-06/8.39e-06 Gam 3.13e-07 gapR 3.13e-07
+e2 [30, 21, 0.1, 0.025] B noC C12p L exact 4.1e-16 ub 4.1e-16  var 8.44e-06/8.48e-06 Gam 3.78e-06 gapR 2.85e-06
+e2 [30, 21, 0.1, 0.025] B noC C12p L exact 3.9e-16 ub 3.9e-16  var 1.71e-05/1.71e-05 Gam 3.73e-06 gapR 3.73e-06
+e2 [30, 21, 0.1, 0.075] B noC C12p L exact 2.1e-16 ub 2.1e-16  var 7.22e-07/7.54e-07 Gam 1.66e-06 gapR 3.34e-07
+e2 [30, 21, 0.1, 0.075] B noC C12p L exact 3.9e-16 ub 3.9e-16  var 5.16e-06/5.17e-06 Gam 1.63e-06 gapR 1.50e-06
+e3kN [20, 4, 0.03, 0.025] - C12 C12p L exact 0.0e+00 ub 0.0e+00 empty: gap tb 1.13e-04 tc -1.23e-11 var 0.00e+00/0.00e+00 Gam nan gapR 1.13e-04
+e3kN [20, 6, 0.03, 0.025] B C12 C12p L exact 3.4e-16 ub 3.4e-16  var 2.18e-06/2.20e-06 Gam 1.78e-07 gapR 1.78e-07
+e3kN [20, 8, 0.03, 0.025] B C12 C12p L exact 3.2e-16 ub 3.2e-16  var 1.59e-05/1.59e-05 Gam 7.54e-07 gapR 7.54e-07
+e3kN [20, 10, 0.03, 0.025] B C12 C12p L exact 3.1e-16 ub 3.1e-16  var 1.86e-05/1.87e-05 Gam 1.12e-07 gapR 1.12e-07
+e3kN [20, 12, 0.03, 0.025] B C12 C12p L exact 3.1e-16 ub 3.1e-16  var 1.40e-05/1.41e-05 Gam 4.71e-08 gapR 4.71e-08
+e3kN [20, 14, 0.03, 0.025] B noC C12p L exact 3.1e-16 ub 3.1e-16  var 8.35e-06/8.37e-06 Gam 4.93e-08 gapR 4.93e-08
+e3kN [20, 16, 0.03, 0.025] B noC C12p L exact 6.4e-16 ub 6.4e-16  var 3.29e-06/3.31e-06 Gam 5.33e-08 gapR 5.33e-08
+e3kN [20, 18, 0.03, 0.025] B noC C12p L exact 5.0e-16 ub 5.0e-16  var 3.13e-07/3.16e-07 Gam 5.91e-08 gapR 5.91e-08
+e3kN [20, 4, 0.1, 0.075] - C12 C12p L exact 0.0e+00 ub 0.0e+00 empty: gap tb 1.35e-03 tc 0.00e+00 var 0.00e+00/0.00e+00 Gam nan gapR 1.35e-03
+e3kN [20, 6, 0.1, 0.075] - C12 C12p L exact 0.0e+00 ub 0.0e+00 empty: gap tb 9.86e-04 tc -7.80e-11 var 0.00e+00/0.00e+00 Gam nan gapR 9.86e-04
+e3kN [20, 8, 0.1, 0.075] - C12 C12p L exact 0.0e+00 ub 0.0e+00 empty: gap tb 1.17e-03 tc -1.64e-11 var 0.00e+00/0.00e+00 Gam nan gapR 1.17e-03
+e3kN [20, 10, 0.1, 0.075] B C12 C12p L exact 2.9e-16 ub 2.9e-16  var 1.75e-07/1.86e-07 Gam 6.46e-08 gapR 6.46e-08
+e3kN [20, 12, 0.1, 0.075] B C12 C12p L exact 2.9e-16 ub 2.9e-16  var 6.11e-06/6.15e-06 Gam 5.01e-07 gapR 5.01e-07
+e3kN [20, 14, 0.1, 0.075] B noC C12p L exact 5.8e-16 ub 5.8e-16  var 5.23e-06/5.26e-06 Gam 1.62e-06 gapR 1.50e-06
+e3kN [20, 16, 0.1, 0.075] - noC C12p L exact 0.0e+00 ub 0.0e+00 empty: gap tb 3.26e-06 tc -1.08e-10 var 0.00e+00/0.00e+00 Gam nan gapR 3.26e-06
+e3kN [20, 18, 0.1, 0.075] - noC C12p L exact 0.0e+00 ub 0.0e+00 empty: gap tb 1.64e-03 tc -6.07e-10 var 0.00e+00/0.00e+00 Gam nan gapR 1.64e-03
+e3kN [20, 4, 0.1, 0.075] - C12 C12p L exact 0.0e+00 ub 0.0e+00 empty: gap tb 1.33e-03 tc 0.00e+00 var 0.00e+00/0.00e+00 Gam nan gapR 1.33e-03
+e3kN [20, 6, 0.1, 0.075] - C12 C12p L exact 0.0e+00 ub 0.0e+00 empty: gap tb 1.17e-03 tc -1.25e-12 var 0.00e+00/0.00e+00 Gam nan gapR 1.17e-03
+e3kN [20, 8, 0.1, 0.075] - C12 C12p L exact 0.0e+00 ub 0.0e+00 empty: gap tb 1.98e-03 tc -8.81e-11 var 0.00e+00/0.00e+00 Gam nan gapR 1.98e-03
+e3kN [20, 10, 0.1, 0.075] - C12 C12p L exact 0.0e+00 ub 0.0e+00 empty: gap tb 1.19e-03 tc -1.17e-10 var 0.00e+00/0.00e+00 Gam nan gapR 1.19e-03
+e3kN [20, 12, 0.1, 0.075] B C12 C12p L exact 6.2e-16 ub 0.0e+00  var 3.18e-07/3.36e-07 Gam 6.43e-07 gapR 1.15e-07
+e3kN [20, 14, 0.1, 0.075] B noC C12p L exact 3.1e-16 ub 3.1e-16  var 8.29e-07/8.36e-07 Gam 1.65e-06 gapR 3.68e-07
+e3kN [20, 16, 0.1, 0.075] - noC C12p L exact 0.0e+00 ub 0.0e+00 empty: gap tb 8.12e-04 tc -5.23e-10 var 0.00e+00/0.00e+00 Gam nan gapR 8.12e-04
+e3kN [20, 18, 0.1, 0.075] - noC C12p L exact 0.0e+00 ub 0.0e+00 empty: gap tb 1.80e-03 tc -6.43e-11 var 0.00e+00/0.00e+00 Gam nan gapR 1.80e-03
+c [18, 13, 0.06, 0.04] B noC C12p L exact 5.4e-16 ub 5.4e-16  var 1.21e-05/1.21e-05 Gam 6.08e-07 gapR 6.08e-07
+c [18, 13, 0.06, 0.1] B noC C12p L exact 5.4e-16 ub 5.4e-16  var 3.47e-06/3.50e-06 Gam 3.24e-08 gapR 3.24e-08
+c [22, 15, 0.06, 0.04] B noC C12p L exact 2.6e-16 ub 2.6e-16  var 4.97e-06/5.00e-06 Gam 4.94e-07 gapR 4.94e-07
+c [22, 15, 0.06, 0.1] B noC C12p L exact 3.9e-16 ub 2.6e-16  var 4.55e-06/4.58e-06 Gam 3.61e-07 gapR 3.61e-07
+c [26, 18, 0.12, 0.04] B noC C12p L exact 4.9e-16 ub 4.9e-16  var 1.67e-05/1.67e-05 Gam 4.38e-06 gapR 4.22e-06
+c [26, 18, 0.12, 0.1] - noC C12p L exact 0.0e+00 ub 0.0e+00 empty: gap tb 3.35e-03 tc -2.70e-10 var 0.00e+00/0.00e+00 Gam nan gapR 3.35e-03
+c [18, 5, 0.06, 0.1] B C12 C12p L exact 3.9e-16 ub 3.9e-16  var 2.04e-05/4.54e-05 Gam 8.27e-06 gapR 8.14e-06
+c [26, 8, 0.12, 0.04] - C12 C12p L exact 0.0e+00 ub 0.0e+00 empty: gap tb 1.87e-03 tc -4.59e-12 var 0.00e+00/0.00e+00 Gam nan gapR 1.87e-03
+d [26, 19, 0.051, 0.023] B noC C12p L exact 4.5e-16 ub 4.5e-16  var 8.08e-06/8.12e-06 Gam 6.04e-07 gapR 6.04e-07
+d [16, 12, 0.089, 0.051] B noC C12p L exact 4.1e-16 ub 4.1e-16  var 1.85e-06/1.86e-06 Gam 1.70e-06 gapR 7.55e-07
+d [18, 14, 0.033, 0.037] B noC C12p L exact 5.5e-16 ub 5.5e-16  var 1.72e-06/1.73e-06 Gam 9.55e-09 gapR 9.55e-09
+d [16, 11, 0.064, 0.115] B noC C12p L exact 3.5e-16 ub 3.5e-16  var 3.19e-06/3.23e-06 Gam 2.89e-08 gapR 2.89e-08
+d [12, 9, 0.056, 0.072] B noC C12p L exact 5.2e-16 ub 5.2e-16  var 9.09e-06/9.10e-06 Gam 1.82e-07 gapR 1.82e-07
+d [26, 9, 0.056, 0.065] B C12 C12p L exact 4.9e-16 ub 4.9e-16  var 3.99e-05/5.61e-05 Gam 7.66e-06 gapR 7.66e-06
+d [16, 5, 0.025, 0.066] B C12 C12p L exact 3.9e-16 ub 3.9e-16  var 2.40e-05/2.41e-05 Gam 6.01e-06 gapR 5.68e-06
+d [26, 10, 0.09, 0.102] B C12 C12p L exact 2.4e-16 ub 2.4e-16  var 5.55e-06/5.57e-06 Gam 3.55e-06 gapR 2.28e-06
+cpu 14.973567

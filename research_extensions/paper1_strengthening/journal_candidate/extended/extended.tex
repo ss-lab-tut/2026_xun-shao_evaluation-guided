@@ -1,0 +1,62 @@
+\documentclass[journal]{IEEEtran}
+% Extended version (not posted). Main text = ../tcns/body.tex, shared with the TCNS candidate
+% (../tcns/main.tex), so numbering, numbers and conclusions coincide; Appendix A-H give complete
+% proofs (from ../supplement.tex, cross-references converted to labels).
+\input{../tcns/preamble.tex}
+\newcommand{\fullproofs}{Appendix~\ref{app:proofs}}
+% Environments of the complete proofs (no amsthm, so the main-text theorem style is unchanged).
+\newcommand{\plim}{p^{\lim}}
+\renewcommand{\sell}{\textup{\textsc{sell}}}
+\renewcommand{\hold}{\textup{\textsc{hold}}}
+\newtheorem{slemma}{Lemma}
+\renewcommand{\theslemma}{S\arabic{slemma}}
+\newtheorem{sprop}{Proposition}
+\renewcommand{\thesprop}{S\arabic{sprop}}
+\newenvironment{claim}{\par\smallskip\noindent\textit{Statement.}\ \itshape}{\par\smallskip}
+\newenvironment{rem}[1][]{\par\smallskip\noindent\textit{Remark%
+  \if\relax\detokenize{#1}\relax\else\ (#1)\fi.}\ }{\par\smallskip}
+\newenvironment{proof}{\begin{IEEEproof}}{\end{IEEEproof}}
+
+\begin{document}
+
+\title{Enforcement-Constrained Recommendation for Distributed Energy Resources: Exact Evaluation,
+Structure of the Optimal Split, and Verified Mechanism Construction\\(Extended Version)}
+
+\author{Xun~Shao,
+        Ryoichi~Inoue,
+        Shinken~Takekawa,
+        and~Go~Hasegawa%
+\thanks{Extended version 1.0 (draft of 2026-11-08, not posted). Sections~I--IX are the text of the
+journal manuscript; Appendices~A--H give complete proofs of all results with the same numbering.
+[Publication status line to be completed by the authors when posting.]}%
+\thanks{[FUNDING STATEMENT: to be supplied by the authors.]}%
+\thanks{X. Shao, R. Inoue and S. Takekawa are with the Department of Electrical and Electronic
+Information Engineering, Toyohashi University of Technology, Toyohashi, Japan (e-mail:
+shao.xun.ls@tut.jp).}%
+\thanks{G. Hasegawa is with the Research Institute of Electrical Communication, Tohoku
+University, Sendai, Japan.}}
+
+\markboth{Extended version 1.0 (draft, not posted)}%
+{Shao \MakeLowercase{\textit{et al.}}: Enforcement-Constrained Recommendation for DERs (Extended Version)}
+
+\maketitle
+\input{../tcns/abstract.tex}
+\input{../tcns/body.tex}
+
+\appendices
+\input{proofs.tex}
+
+\section*{Acknowledgment}
+[AI-USE DISCLOSURE, DRAFT; THE AUTHORS MUST CONFIRM OR CORRECT IT.] An AI system (Claude, Anthropic)
+was used to draft and revise the text of all sections, to write the scripts that generate the
+figures, tables and numbers from saved results, and to check algebraic identities in the proofs.
+[Level of use per section; confirmation that the authors verified all content.]
+
+\section*{Data and Code Availability}
+All scripts, result files and the mapping from every number, table and figure to its source are in
+the project repository [URL to be added on release].
+
+\bibliographystyle{IEEEtran}
+\bibliography{../references}
+
+\end{document}

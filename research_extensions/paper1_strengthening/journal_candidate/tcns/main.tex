@@ -1,0 +1,65 @@
+\documentclass[journal]{IEEEtran}
+% TCNS submission candidate (not submitted). Shares body.tex, preamble.tex and abstract.tex with
+% ../extended/extended.tex, so theorem numbers, numbers and conclusions coincide.
+\input{preamble.tex}
+\newcommand{\fullproofs}{the extended version~\cite{shaoext}}
+% Reserve the typical height of an IEEE biography until the authors supply the text.
+\newcommand{\bioplaceholder}[1]{[Biography of #1 to be supplied by the author. Not written by the
+drafting process; no biographical facts are stated here.]\par\vspace{7\baselineskip}}
+
+\begin{document}
+
+\title{Enforcement-Constrained Recommendation for Distributed Energy Resources: Exact Evaluation,
+Structure of the Optimal Split, and Verified Mechanism Construction}
+
+% AUTHOR BLOCK: from the earlier co-authored draft. TCNS requires, for every author, a complete
+% mailing address, telephone number and e-mail on the first page, and an ORCID. Items in [ ] must be
+% supplied and confirmed by each author.
+\author{Xun~Shao,
+        Ryoichi~Inoue,
+        Shinken~Takekawa,
+        and~Go~Hasegawa%
+\thanks{[FUNDING STATEMENT: to be supplied by the authors.]}%
+\thanks{X. Shao, R. Inoue and S. Takekawa are with the Department of Electrical and Electronic
+Information Engineering, Toyohashi University of Technology, [postal address], Toyohashi, Japan
+(e-mail: shao.xun.ls@tut.jp; [e-mail of R. Inoue]; [e-mail of S. Takekawa]; tel.: [telephone]).}%
+\thanks{G. Hasegawa is with the Research Institute of Electrical Communication, Tohoku
+University, [postal address], Sendai, Japan (e-mail: [e-mail]; tel.: [telephone]).}}
+
+\markboth{Submitted to IEEE Transactions on Control of Network Systems (draft, not submitted)}%
+{Shao \MakeLowercase{\textit{et al.}}: Enforcement-Constrained Recommendation for DERs}
+
+\maketitle
+\input{abstract.tex}
+\input{body.tex}
+
+\appendices
+\input{appendix_tcns.tex}
+
+\section*{Acknowledgment}
+[AI-USE DISCLOSURE, DRAFT; THE AUTHORS MUST CONFIRM OR CORRECT IT.] An AI system (Claude, Anthropic)
+was used to draft and revise the text of all sections, to write the scripts that generate the
+figures, tables and numbers from saved results, and to check algebraic identities in the proofs.
+[Level of use per section; confirmation that the authors verified all content.]
+
+\section*{Data and Code Availability}
+All scripts, result files and the mapping from every number, table and figure to its source are in
+the project repository [URL to be added on release].
+
+\bibliographystyle{IEEEtran}
+\bibliography{../references,tcns_extra}
+
+\begin{IEEEbiographynophoto}{Xun Shao}
+\bioplaceholder{X. Shao}
+\end{IEEEbiographynophoto}
+\begin{IEEEbiographynophoto}{Ryoichi Inoue}
+\bioplaceholder{R. Inoue}
+\end{IEEEbiographynophoto}
+\begin{IEEEbiographynophoto}{Shinken Takekawa}
+\bioplaceholder{S. Takekawa}
+\end{IEEEbiographynophoto}
+\begin{IEEEbiographynophoto}{Go Hasegawa}
+\bioplaceholder{G. Hasegawa}
+\end{IEEEbiographynophoto}
+
+\end{document}

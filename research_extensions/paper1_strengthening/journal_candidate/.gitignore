@@ -1,0 +1,9 @@
+# LaTeX build by-products (main.bbl is kept: it is part of an IEEE source submission)
+*.aux
+*.log
+*.blg
+*.fls
+*.fdb_latexmk
+*.out
+*.synctex.gz
+*.toc

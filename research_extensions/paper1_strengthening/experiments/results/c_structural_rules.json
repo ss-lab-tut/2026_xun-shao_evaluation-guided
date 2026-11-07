@@ -1,0 +1,41 @@
+{
+ "doc": "Structural checks A-E on the confirmation set C (protocol Sec. 6.4, added 2026-11-06 before opening C).\nComplements confirm_c.py (which scores the frozen G_cap rule) and uses the same eight environments.\n\nThree stages, run separately and in order:\n  confirm_c_structural.py rules     derives the frozen coefficients from E2/E3/E4 result files only\n                                    (no C environment is evaluated) and writes results/c_structural_rules.json.\n  confirm_c_structural.py predict   evaluates the hand design (and UNI) on C only, applies the rules and writes\n                                    results/c_structural_predictions.json. Commit both files before stage 3.\n  confirm_c_structural.py evaluate  refuses to run unless both files are committed and unchanged; computes the\n                                    W - p* frontier of every C environment, scores A-E and writes\n                                    results/c_structural_evaluation.json. Run once.\n\nFrozen rules and criteria (fixed before opening C; see experiment_protocol.md Sec. 6.4):\n  A  slack S = p_L - p_H at the hand design.\n     primary:   S_pred = (a_def * Delta + b_def * delta_y) * (1 + c01 * (P01 - 0.20) + c11 * (P11 - 0.65)),\n                a_def, b_def from the E3 grid (default P_Z, N=20, k=14, no intercept),\n                c01, c11 from the E3 P_Z sweep (ratio to the default P_Z at the same Delta, delta_y).\n     secondary: S_pred2 = mean of the default and test E3 coefficients (no P_Z adjustment).\n     pass:      |S_pred - S| / S <= 0.10.\n  B  normalized frontier Phi = U_F(pbar) / U_F(inf) for the pairs (C1, C2) and (C3, C4), which differ only in\n     delta_y: pass if the maximum difference on the overlap of their pbar ranges is <= 0.0036 and the\n     difference of W_hand / U_F(inf) is <= 0.0011 (both twice the E2 maximum, 0.0018 and 0.00056).\n  C  p_eq = the pbar at which U_F(pbar) = W_hand (bisection on solve_F). Prediction with the actual hand slack S:\n     p_hand - p_eq = 0.484 * S + 0.0004 (coefficients from analysis_e4_frontier_shift.json, not re-estimated).\n     pass: |error| <= 0.002.\n  D  (i) the frozen G_cap rule of confirm_c.py (scored there);\n     (ii) frontier transfer within the pairs: G_pred(X) = Phi_Y(cap_X) / Phi_Y(p_eq_pred_X) - 1, where Y is the\n     partner of X, Phi_Y = 1 above Y's p_top, and p_eq_pred_X is the C-rule prediction. pass: |G_pred - G_cap| <= 0.0010.\n  E  the binding information set is (x=1, y=1, z=*, rec=HOLD) for every binding group at the hand design, at the\n     capped optimum and at every level of the frontier. pass: no exception.\n  Environments with k/N < 0.5 (C7, C8) are outside the range the rules were derived from (k/N ~ 0.7);\n  they are scored with the same criteria and reported separately as extrapolation.\n",
+ "slack": {
+  "def": {
+   "a": 0.6395466118149945,
+   "b": 0.68374741248284,
+   "n": 49,
+   "max_abs_resid": 0.0011532551952971176
+  },
+  "test": {
+   "a": 0.5381345151582474,
+   "b": 0.7378356430956471,
+   "n": 49,
+   "max_abs_resid": 0.0010440853824227464
+  }
+ },
+ "pz_factor": {
+  "c01": 0.5787188881045977,
+  "c11": -1.532188837221361,
+  "n": 40,
+  "max_abs_resid": 0.05113594180146497
+ },
+ "waste_vs_slack_estimated": [
+  [
+   0.48371219742231164,
+   0.0004378849719130752
+  ],
+  0.9999879117840231
+ ],
+ "waste_rule_used": [
+  0.484,
+  0.0004
+ ],
+ "tolerances": {
+  "A": 0.1,
+  "B_phi": 0.0036,
+  "B_hand": 0.0011,
+  "C": 0.002,
+  "D": 0.001
+ }
+}

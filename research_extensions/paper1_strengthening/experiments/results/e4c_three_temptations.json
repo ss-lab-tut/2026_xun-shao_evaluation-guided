@@ -1,0 +1,12 @@
+{
+ "n_points": 50000,
+ "max_abs_diff_three_form": 0.0,
+ "max_abs_diff_slack_identity": 8.881784197001252e-16,
+ "argmax_counts": {
+  "h1": 49925,
+  "h0": 0,
+  "l1": 75,
+  "zero": 0
+ },
+ "cpu_seconds": 0.07285400000000003
+}

@@ -1,0 +1,3 @@
+{'n': 200, 'n_regular': 199, 'regular_max_relerr': 10.735015227948766, 'regular_median_relerr': 0.003097889235620237, 'irregular_relerr_over_10pct': 1, 'irregular_kinks': 1}
+concavity None
+pi1 {'N': 10, 'k': 6, 'delta': 0.009354096474395912, 'delta_y': 0.12917688120910645, 'pz': [[0.9087151559775171, 0.0912848440224829], [0.6682983203669393, 0.3317016796330608]], 'group': 1, 'where': 17, 'increase': 0.0012827070402886553, 't_before': 3.179, 't_after': 3.198}

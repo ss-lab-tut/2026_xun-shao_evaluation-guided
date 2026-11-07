@@ -1,0 +1,2 @@
+# raw downloads are not committed; fetch_data.sh re-downloads them and checks SHA256SUMS
+raw/
