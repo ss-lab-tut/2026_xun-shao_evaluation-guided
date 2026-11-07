@@ -313,3 +313,70 @@ with open(JC / "numbers.tex", "a") as f:
         SRC[k] = "p37_method3_v3.json (Method 3 version 3 regression and fallback check, 2026-11-07)"
 json.dump(dict(values={k: (v if isinstance(v, (str, int)) else float(v)) for k, v in NUM.items()}, sources=SRC),
           open(JC / "numbers.json", "w"), indent=1, default=float)
+
+
+# ------------------------------------------------------------------ Proposition 9 (Phase 3.9, added 2026-11-07)
+def _p39():
+    d = load("phase39_derivative_validation.json")
+    au = load("phase39_integration_audit.json")
+    P = d["pool"]                                   # the 96 pool environments at the Method 3 level
+    B = [r for r in P if r["regime"]["B"]]
+    Em = [r for r in P if not r["regime"]["B"]]
+    rat = [r["regime"]["dU"] / r["regime"]["zeta1k"] for r in B]
+    out = {"pnineN": len(P), "pnineBN": len(B), "pnineEmptyN": len(Em),
+           "pnineRatioMin": min(rat), "pnineRatioMax": max(rat),
+           "pnineFirstMin": min(100 * r["regime"]["first"] / r["regime"]["dU"] for r in B),
+           "pnineFirstMax": max(100 * r["regime"]["first"] / r["regime"]["dU"] for r in B),
+           "pnineRemMax": max(100 * r["regime"]["rem"] / r["regime"]["dU"] for r in B),
+           "pnineFDErr": max(r["err_formula_vs_fd5"] for r in B),
+           "pnineEmptyRatioMax": max(r["regime"]["dU"] / r["regime"]["zeta1k"] for r in Em),
+           "pnineHpN": len(d["hp"]), "pnineHpErr": max(h["rel_diff"] for h in d["hp"]),
+           "pnineQgapMin": min(r["q"] - r["pbar"] for r in B), "pnineQgapMax": max(r["q"] - r["pbar"] for r in B),
+           "pnineQgapMed": float(np.median([r["q"] - r["pbar"] for r in B])),
+           "pnineValMin": min(r["regime"]["dU"] * 0.01 / r["W_hand"] * 100 for r in B),
+           "pnineValMax": max(r["regime"]["dU"] * 0.01 / r["W_hand"] * 100 for r in B),
+           "pnineMarginMax": max(1e-6 * r["regime"]["dU"] / r["W_hand"] for r in P),
+           "pnineClipN": au["summary"]["tau_clip_n"], "pnineClipSuff": int(au["summary"]["tau_clip_sufficient"]),
+           "pnineScanN": len(d["scans"])}
+    fin = d["finite"]
+    out["pnineIntErr"] = max(abs(L["dU_R"] - L["integral"]) / r["W_hand"] for r in fin for L in r["levels"].values())
+    # like-for-like baseline of the enforcement sensitivity (Section VIII): the 17 sensitivity environments are
+    # pool environments; their solve_F gain at pbar_tol in the same (Phase 3) pipeline as the sensitivity levels
+    sens = [r for r in load("p3_compare_sens.json")["rows"] if 0.10 - r["delta"] > 1e-12]
+    key = lambda r: (r["N"], r["k"], round(r["delta"], 6), round(r["delta_y"], 6), json.dumps(r["pz"]))
+    p3k = {key(a): a for _, a in p3}
+    base = []
+    for r in sens:
+        a = p3k[key(r)]
+        assert abs(a["W_hand"] - r["W_hand"]) < 1e-12
+        base.append(100 * a["levels"]["cap"]["methods"]["F"]["G_vs_hand"])
+    out["sensBaseF"] = float(np.mean(base))
+    out["sensLevelMinusTol"] = float(np.mean([r["levels"]["0.01"]["pbar"] - r["cap"] for r in sens]))
+    return out
+
+
+def _fmt(k, v):
+    if isinstance(v, (int, np.integer)):
+        return str(int(v))
+    if k in ("pnineFDErr", "pnineHpErr", "pnineMarginMax", "pnineIntErr"):
+        mant, ex = ("%.1e" % v).split("e")
+        return f"{mant}\\times10^{{{int(ex)}}}"
+    if k.startswith("pnineQgap") or k == "sensLevelMinusTol":
+        return "%.3f" % v
+    if k in ("pnineFirstMin", "pnineFirstMax", "pnineRemMax"):
+        return "%.1f" % v
+    return "%.2f" % v
+
+
+with open(JC / "numbers.tex", "a") as f:
+    for k, v in _p39().items():
+        val = _fmt(k, v)
+        f.write(f"\\newcommand{{\\n{k}}}{{\\ensuremath{{{val}}}}}\n")
+        NUM[k] = val
+        SRC[k] = ("p3_compare_*.json (Phase 3 pipeline), the 17 environments of p3_compare_sens.json with d_L>0: "
+                  "mean solve_F gain over hand at pbar_tol (like-for-like baseline of the sensitivity levels)"
+                  if k.startswith("sens") else
+                  "phase39_derivative_validation.json / phase39_integration_audit.json (Proposition 9; pool of 96 "
+                  "environments at the Method 3 level, scans, 50-digit check, finite changes)")
+json.dump(dict(values={k: (v if isinstance(v, (str, int)) else float(v)) for k, v in NUM.items()}, sources=SRC),
+          open(JC / "numbers.json", "w"), indent=1, default=float)

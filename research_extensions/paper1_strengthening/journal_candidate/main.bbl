@@ -21,6 +21,11 @@
 \providecommand{\BIBdecl}{\relax}
 \BIBdecl
 
+\bibitem{budish2013}
+E.~Budish, Y.-K. Che, F.~Kojima, and P.~Milgrom, ``Designing random allocation
+  mechanisms: Theory and applications,'' \emph{Amer. Econ. Rev.}, vol. 103,
+  no.~2, pp. 585--623, 2013.
+
 \bibitem{aumann1974}
 R.~J. Aumann, ``Subjectivity and correlation in randomized strategies,''
   \emph{J. Math. Econ.}, vol.~1, no.~1, pp. 67--96, 1974.
@@ -98,6 +103,11 @@ I.~Kremer, Y.~Mansour, and M.~Perry, ``Implementing the ``wisdom of the
 Y.~Mansour, A.~Slivkins, and V.~Syrgkanis, ``Bayesian incentive-compatible
   bandit exploration,'' \emph{Oper. Res.}, vol.~68, no.~4, pp. 1132--1161,
   2020.
+
+\bibitem{niazi2026}
+M.~U.~B. Niazi, J.-H. Cho, M.~A. Dahleh, R.~Dong, and C.~Wu, ``Eco-driving
+  incentive mechanisms for mitigating emissions in urban transportation,''
+  \emph{IEEE Trans. Control Netw. Syst.}, vol.~13, no.~1, pp. 166--178, 2026.
 
 \bibitem{benporath2014}
 E.~Ben-Porath, E.~Dekel, and B.~L. Lipman, ``Optimal allocation with costly
@@ -241,11 +251,6 @@ A.~Srinivasan, ``Distributions on level-sets with applications to approximation
 R.~Gandhi, S.~Khuller, S.~Parthasarathy, and A.~Srinivasan, ``Dependent
   rounding and its applications to approximation algorithms,'' \emph{J. ACM},
   vol.~53, no.~3, pp. 324--360, 2006.
-
-\bibitem{budish2013}
-E.~Budish, Y.-K. Che, F.~Kojima, and P.~Milgrom, ``Designing random allocation
-  mechanisms: Theory and applications,'' \emph{Amer. Econ. Rev.}, vol. 103,
-  no.~2, pp. 585--623, 2013.
 
 \bibitem{zaheer2017}
 M.~Zaheer, S.~Kottur, S.~Ravanbakhsh, B.~P\'oczos, R.~Salakhutdinov, and A.~J.

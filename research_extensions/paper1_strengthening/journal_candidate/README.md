@@ -11,12 +11,12 @@
 
 | ファイル | 内容 |
 |---|---|
-| `main.tex`、`main.pdf` | 本文（IEEEtran、10 ページ） |
-| `supplement.tex`、`supplement.pdf` | 完全な証明（査読者が本文と合わせて検証できる版、10 ページ）。T-EMPR は補足資料の提出を認めないので、投稿時の扱いは要判断（`final_submission_readiness.md`） |
+| `main.tex`、`main.pdf` | 本文（IEEEtran、11 ページ。本文と参考文献で 10 ページ、付録 A「Proofs」が約 0.7 ページ。2026-11-07 に Proposition 9 を統合） |
+| `supplement.tex`、`supplement.pdf` | 完全な証明（査読者が本文と合わせて検証できる版、14 ページ。§7 が Proposition 9）。T-EMPR・TCNS とも証明の補足資料の提出を認めないので、投稿時の扱いは要判断（`../reports/paper1_final_page_strategy.md`） |
 | `references.bib`、`main.bbl` | 文献（60 件。出版社・Crossref・arXiv の記録で確認。確認できない欄は記入していない） |
 | `numbers.tex`、`numbers.json` | 本文の数値のマクロと、その出典 |
 | `tab_main.tex`、`tab_E.tex`、`tab_gamma.tex` | 生成した表の本体（`tab_gamma.tex` は本文では使っていない） |
-| `figures/` | 図（`fig_gamma.pdf`・`fig_E.pdf` はここで生成、`fig_locus.png`・`fig_frontier.png` は `../reports/figures/` の写し） |
+| `figures/` | 図（`fig_gamma.pdf`・`fig_E.pdf`・`fig_enforcement.pdf` はここで生成、`fig_locus.png`・`fig_frontier.png` は `../reports/figures/` の写し。`fig_frontier.png` は旧パイプラインの図で、2026-11-07 から本文では使っていない） |
 | `tools/` | 数値・表・図の生成スクリプト（保存済みの結果だけを読む。実験は実行しない） |
 
 ## 組み立て

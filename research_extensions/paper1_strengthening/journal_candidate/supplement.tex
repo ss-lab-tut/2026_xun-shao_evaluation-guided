@@ -37,7 +37,7 @@ Resources: Exact Evaluation, Structure of the Optimal Split, and Verified Mechan
 \maketitle
 
 \noindent This document gives complete proofs of every mathematical statement of the manuscript, with
-the manuscript's numbering (Propositions 1--8, Lemmas 1--4, Theorems 1--2, Corollary 1,
+the manuscript's numbering (Propositions 1--9, Lemmas 1--4, Theorems 1--2, Corollary 1,
 Conditions 1--3). Auxiliary lemmas are numbered S1, S2, \dots{} Section~\ref{s:status} lists
 what is proved in general, what is proved per environment by evaluating an inequality between
 constants, and what is only checked numerically. Equation numbers such as (1) refer to the
@@ -512,8 +512,9 @@ p-\epsilon_{\mathrm m}$ and accepted at the rule stage (no repair). Then, becaus
 U_\cF(\bar p)-W(M)\ \le\ \Gamma(\bar p_d)\ +\ \bigl[U_\cR(\bar p)-U_\cR(\bar p_d)\bigr]\ +\
 \bigl|W(M)-F_{\bar p_d}(t_b)\bigr|.
 \]
-The first term is a priori. The second, the value of the margin $\epsilon_{\mathrm m}$, is not bounded in this
-document; it is measured in the experiments. The third is the floating-point difference between the
+The first term is a priori. The second, the value of the margin $\epsilon_{\mathrm m}$, is bounded a priori by
+Proposition~\ref{p:transfer}(c) of Section~\ref{s:value} unless $t^*$ is at a moving end of $\mathcal T$
+(an earlier draft of this document left it unbounded and only measured it). The third is the floating-point difference between the
 designed and the induced marginals (LP and construction), also measured. If the rule point is not
 realizable and the repair stage is used, no bound is claimed.
 
@@ -590,6 +591,237 @@ interval.
 \end{rem}
 
 % =====================================================================
+\section{The value of enforcement (Proposition 9)}\label{s:value}
+
+\paragraph{Standing assumptions and notation.} Throughout this section Condition 1 holds for both
+groups (so $\plim_g=\max\{0,h_{1,g}\}$ and Condition 2 holds), $0<\bar p<c_{11H,g}$ for both groups,
+$d_g<\cb$, $p_g\in(0,1)$, $P_{zz'}\in(0,1)$ and $\gamma\in(0,1)$. The enforcement level $\bar p$ is
+now a variable. $U_\cR(\bar p)=\sup\{W:\pi\in\cR,\ \plim\le\bar p\}=\max_tF(t;\bar p)$ is the relaxed
+value and $U_\cF(\bar p)$ the same supremum over $\cF$. Per group write $\Psi_1^*=c_{11H}-\bar p$,
+$\gamma\theta=\Psi_1^*/(\cb-d)$, the locus $b(s;\bar p)=1/(\gamma e)-s/(\gamma\theta)$,
+\[
+\beta(s;\bar p)=1-\varepsilon b(s;\bar p)=\chi+v,\quad v=\frac{\varepsilon s(\cb-d)}{\Psi_1^*},\qquad
+u=1-\varepsilon(1-p),\qquad r=\frac{|\chi|}{\beta},
+\]
+$b_{\min}(s)=\max(0,1-p-s)$ and $b_{\max}(s)=\min(1-s,1-p)$ (so $a\in[a_{\min},a_{\max}]$ iff
+$b\in[b_{\min},b_{\max}]$), $w^{\mathrm{ext}}(s;\bar p)=w(s,b(s;\bar p))$, $w^{\free}(s)=w(s,b_{\min}(s))$,
+and $\phi(s)=h_1(s,a_{\max}(s))$, the temptation at full $y$-priority. $\varepsilon$, $e$, $\chi$, $u$
+do not depend on $\bar p$, and $\chi<0$ (Lemma~\ref{l:chi}). $q$, $t_b$, $\tau_g$, $t_\infty$ are as
+in Sections~\ref{s:balance}--\ref{s:split}, and $\bar p_{\mathrm{slack}}=\max_g\phi_g(s_g(t_\infty))$.
+
+\begin{slemma}[Group value]\label{l:gv}
+Let $s\in(0,1]$ and $v_g(s;\bar p)=\max\{w(s,a):a\in[a_{\min}(s),a_{\max}(s)],\ \plim(s,a)\le\bar p\}$.
+The set is nonempty iff $b(s;\bar p)\le b_{\max}(s)$; then the maximizer is unique,
+$b^*=\max\{b(s;\bar p),b_{\min}(s)\}$, and $v_g=\min\{w^{\mathrm{ext}}(s;\bar p),w^{\free}(s)\}$. The group
+is bound ($v_g=w^{\mathrm{ext}}<w^{\free}$) iff $b(s;\bar p)>b_{\min}(s)$, and then $v_g$ depends on
+$\bar p$; otherwise $v_g=w^{\free}(s)$ does not.
+\end{slemma}
+\begin{proof}
+Under Condition 1 the only active constraint is $h_1\le\bar p$. Since $b\le1-p<1$ and $\gamma e<1$,
+$1-\gamma eb>0$, and $h_1=c_{11H}-\gamma(\cb-d)e\,s/(1-\gamma eb)\le\bar p$ iff $es/(1-\gamma eb)\ge
+\theta$ iff $b\ge b(s;\bar p)$. By Lemmas~\ref{l:decomp} and 3, $w(s,b)=A(s)+(\cb-d)\zeta_1s(1-\varepsilon
+s/(1-\varepsilon b))$, so $\partial w/\partial b=-(\cb-d)\zeta_1\varepsilon^2s^2/(1-\varepsilon b)^2<0$ for
+$s>0$: the maximizer is the smallest admissible $b$, which is the claim; $w(s,\max\{x,y\})=
+\min\{w(s,x),w(s,y)\}$ by strict monotonicity.
+\end{proof}
+
+\begin{slemma}[Multiplier on the locus]\label{l:lambda}
+For $s>0$ with $b(s;\bar p)\le b_{\max}(s)$,
+\[
+\lambda(s):=\frac{\partial w^{\mathrm{ext}}}{\partial\bar p}=\zeta_1s(1+r)^2
+=\zeta_1s+\underbrace{\frac{2\zeta_1\Psi_1^*|\chi|}{(\cb-d)\varepsilon}}_{f}+\underbrace{\zeta_1\chi^2
+\Bigl[\frac{2\Psi_1^*}{(\cb-d)\varepsilon\beta}+\frac{s}{\beta^2}\Bigr]}_{R(s)},
+\]
+with $f=dK/d\bar p$ and $R=-\partial_{\bar p}H$ in the notation of Theorem 1, $\zeta_1s=s\,d\sigma/d\bar p$,
+$\beta\ge u>0$, and
+\[
+\zeta_1s+f<\lambda(s)\le\zeta_1s+f+C(s)\chi^2,\qquad C(s)=\zeta_1\Bigl[\frac{2\Psi_1^*}{(\cb-d)\varepsilon u}+\frac{s}{u^2}\Bigr].
+\]
+$C$ does not depend on $\gamma$. $\lambda$ equals the KKT multiplier $(\partial w/\partial b)/(\partial
+h_1/\partial b)$ of the constraint $h_1\le\bar p$.
+\end{slemma}
+\begin{proof}
+$A$ does not contain $\bar p$, so $\bar p$ enters $w^{\mathrm{ext}}$ only through $b(s;\bar p)$, with
+$\partial b/\partial\bar p=-s(\cb-d)/(\Psi_1^*)^2$. Hence
+$\partial_{\bar p}w^{\mathrm{ext}}=(\partial w/\partial b)(\partial b/\partial\bar p)=\zeta_1(\cb-d)^2\varepsilon^2s^3/((\Psi_1^*)^2\beta^2)
+=\zeta_1s\,v^2/\beta^2$. Since $\beta=\chi+v$, $v/\beta=1-\chi/\beta=1+r$. For the split, $s/\beta=
+\Psi_1^*v/((\cb-d)\varepsilon\beta)$ gives $sr=(1+r)\Psi_1^*|\chi|/((\cb-d)\varepsilon)$, so
+$\zeta_1s(2r+r^2)=f(1+r)+\zeta_1sr^2=f+R$ with $R=fr+\zeta_1sr^2$, which is the displayed form. From
+Theorem 1, $K=A(0)+\zeta_1(\Psi_1^*)^2\chi/((\cb-d)\varepsilon)$, so $dK/d\bar p=f$; and
+$H=\zeta_1(\Psi_1^*)^2\chi^2/((\cb-d)\varepsilon\beta)$ with $\partial_{\bar p}\beta=v/\Psi_1^*$ gives
+$-\partial_{\bar p}H=\zeta_1\chi^2\Psi_1^*(2+v/\beta)/((\cb-d)\varepsilon\beta)=R$, using
+$\Psi_1^*v/((\cb-d)\varepsilon)=s$. At a feasible point $b\le1-p$, so $\beta\ge u$, and $u>0$ because
+$\varepsilon<1$; this bounds both terms of $R$. $R>0$ and $f>0$ since $\chi\ne0$. KKT: $\partial
+h_1/\partial b=-\gamma^2(\cb-d)e^2s/(1-\gamma eb)^2$ and on the locus $1-\gamma eb=es/\theta$, so
+$\partial h_1/\partial b=-(\Psi_1^*)^2/((\cb-d)s)$; the ratio with $\partial w/\partial b$ is
+$\partial_{\bar p}w^{\mathrm{ext}}$.
+\end{proof}
+
+\begin{slemma}[Thresholds and their derivatives]\label{l:thr}
+$\phi$ is differentiable for $s\ne1-p$ with
+$\phi'(s)=-\gamma(\cb-d)e\,c_0/(c_0+\gamma es)^2$ for $s<1-p$, $c_0=1-\gamma e(1-p)$, and
+$\phi'(s)=-\gamma(\cb-d)e$ for $s>1-p$; both are negative. If $\tau_L$ ($\tau_H$) lies in the interior
+of $[t_{\mathrm{lo}},t_{\mathrm{hi}}]$ and $s_L(\tau_L)\ne1-p_L$ ($s_H(\tau_H)\ne1-p_H$), it is a smooth
+function of $\bar p$ near $\bar p$ with
+\[
+\tau_L'=\frac{n_L}{\phi_L'(s_L(\tau_L))}<0,\qquad \tau_H'=-\frac{n_H}{\phi_H'(s_H(\tau_H))}>0 .
+\]
+$t_b$, $q$, $t_\infty$ and $\bar p_{\mathrm{slack}}$ do not depend on $\bar p$, and $q\le\bar
+p_{\mathrm{slack}}$ with equality iff $t_\infty=t_b$.
+\end{slemma}
+\begin{proof}
+At full $y$-priority $b=b_{\min}(s)$, so $\varphi(1)=s/(c_0+\gamma es)$ for $s\le1-p$ and $\varphi(1)=s$
+for $s\ge1-p$; differentiate $\phi=c_{11H}-\gamma(\cb-d)e\varphi(1)$. Apply the implicit function theorem
+to $\phi_L(\tau/n_L)=\bar p$ and $\phi_H((k-\tau)/n_H)=\bar p$. The equations defining $t_b$
+($\phi_L(s_L)=\phi_H(s_H)$) and $t_\infty$ ($F^{\free\prime}=0$) do not contain $\bar p$. $\phi_L(s_L(t))$
+is strictly decreasing and $\phi_H(s_H(t))$ strictly increasing in $t$, so $\max_g\phi_g(s_g(t))$ is
+minimized exactly at $t_b$, where it equals $q$.
+\end{proof}
+
+\begin{slemma}[Moving ends of the feasible interval]\label{l:ends}
+The left end of $\mathcal T$ contributed by $L$ is $t_{fL}=n_L\underline s_L$ and the right end
+contributed by $H$ is $t_{fH}=k-n_H\underline s_H$, where $\underline s_g$ solves
+$b_g(s;\bar p)=b_{\max,g}(s)$ (Lemma 4 and Lemma~\ref{l:gv}). Where $\underline s_g\ne p_g$, $\underline s_g$
+is smooth in $\bar p$ with $d\underline s_g/d\bar p<0$; hence $t_{fL}'<0<t_{fH}'$, and $\mathcal T$ grows
+with $\bar p$.
+\end{slemma}
+\begin{proof}
+On the locus $\Psi_1^*=\Psi(1)=\gamma(\cb-d)e\varphi(1)\le\gamma(\cb-d)e$, so $\gamma\theta\le\gamma e<1$.
+$\partial_s(b-b_{\max})=-1/(\gamma\theta)-b_{\max}'(s)\le-1/(\gamma\theta)+1<0$ because
+$b_{\max}'\in\{0,-1\}$, and $\partial_{\bar p}(b-b_{\max})=\partial_{\bar p}b<0$. The implicit function
+theorem gives $d\underline s/d\bar p=-\partial_{\bar p}(b-b_{\max})/\partial_s(b-b_{\max})<0$.
+\end{proof}
+
+\subsection*{Proposition 9 (Value of enforcement)}
+\begin{claim}
+Let $\tau_L,\tau_H$ avoid the kinks $s_g=1-p_g$.
+(i) Let $\bar p<q$, let the premises of Theorem 2 hold with Condition 3 strict, and let
+$t^*=\mathrm{clip}(t_{\mathrm{ext}},\bar\cB\cap\mathcal T)$. If $t^*$ is interior,
+\[
+\frac{dU_\cR}{d\bar p}=\sum_gn_g\lambda_g(s_g^*)=\zeta_1k+\sum_gn_gf_g+\sum_gn_gR_g(s_g^*),\qquad
+0<\sum_gn_gR_g\le\sum_gn_gC_g(s_g^*)\chi_g^2 .
+\]
+If $t^*$ is at an end of $\mathcal T$, the term $\partial_t\Wext(t^*)\,t_f'(\bar p)$ is added; it is
+positive at a moving end (Lemma~\ref{l:ends}) and zero at $t_{\mathrm{lo}}$, $t_{\mathrm{hi}}$. If
+$t^*=\tau_g$, the term $E=\partial_t\Wext(\tau_g)\,\tau_g'$ is added, with
+$-|\tau_g'|\zeta_1\max_h\Psi^*_{1,h}\chi_h^2/u_h^2\le E<0$. Consequently $dU_\cR/d\bar p>\zeta_1k$ except
+possibly when $t^*=\tau_g$, where it holds if $\sum_gn_gf_g\ge|\tau_g'|\zeta_1\max_h\Psi^*_{1,h}\chi_h^2/u_h^2$.
+(ii) Let $q<\bar p<\bar p_{\mathrm{slack}}$ and $t_\infty<t_b$ (then $t_\infty<\tau_L$), and let
+$\sigma>w_H^{\free\prime}(s_H(\tau_L))$. Then
+\[
+\frac{dU_\cR}{d\bar p}=F^{\free\prime}(\tau_L)\,\tau_L'=n_L\lambda_L(s_L(\tau_L))-|\tau_L'|\bigl(\sigma+|H_L'(s_L)|-w_H^{\free\prime}(s_H)\bigr)
+\in\bigl(0,\,n_L\lambda_L(s_L(\tau_L))\bigr),
+\]
+and $dU_\cR/d\bar p\to0$ as $\bar p\uparrow\bar p_{\mathrm{slack}}$. If $t_\infty>t_b$, the same holds with
+$L$ and $H$ exchanged.
+(iii) For $\bar p\ge\bar p_{\mathrm{slack}}$, $U_\cR(\bar p)=\max_tF^{\free}(t)$; for $\bar p<\bar
+p_{\mathrm{slack}}$, $U_\cR(\bar p)<\max_tF^{\free}(t)$.
+(iv) At $\bar p=q$ (with $t_\infty<t_b$), if the left optimum is at $\tau_L$,
+$U_\cR'(q^-)-U_\cR'(q^+)=(w_H^{\mathrm{ext}\prime}-w_H^{\free\prime})(\tau_H'-\tau_L')>0$, and if it is at
+$\tau_H$, the difference is $(w_L^{\mathrm{ext}\prime}-w_H^{\free\prime})(\tau_H'-\tau_L')>0$, all evaluated at
+$t_b$. $U_\cR$ is $C^1$ at $\bar p_{\mathrm{slack}}$ and at switches of $t^*$ between the interior and
+$\tau_g$; it is continuous and nondecreasing everywhere.
+\end{claim}
+\begin{proof}
+\emph{Persistence.} The premises are strict inequalities between quantities continuous in $\bar p$
+($\Psi^*_{1,g}$, $\theta_g$, $t_{\mathrm{ext}}$, $\tau_g$, the ends of $\mathcal T$, $w_g^{\free\prime}$),
+and $q$, $t_b$, $t_\infty$ do not depend on $\bar p$ (Lemma~\ref{l:thr}). Hence they hold on a
+neighbourhood $I$ of $\bar p$, the case (interior, $\tau_g$, end) is the same on $I$, and on $I$,
+$U_\cR(\bar p')=\Wext(t^*(\bar p');\bar p')$ in (i) (Theorem 2) and $U_\cR(\bar p')=F^{\free}(\tau_L(\bar p'))$ in
+(ii) (Proposition 8(b)).
+
+(i) $\Wext(t;\bar p)=\sum_gn_gw_g^{\mathrm{ext}}(s_g(t);\bar p)$ is real-analytic where $\beta_g>0$, with
+$\partial_{\bar p}\Wext=\sum_gn_g\lambda_g$ (Lemma~\ref{l:lambda}) and $\partial_t\Wext=H_H'(s_H)-H_L'(s_L)$
+(Proposition 7). $t_{\mathrm{ext}}$ solves a linear equation with coefficients smooth in $\bar p$ and is the
+unique maximizer of the strictly concave $\Wext$ ($H_g$ strictly convex since $\chi_g\ne0$), so it is
+smooth. The chain rule gives $U'=\partial_{\bar p}\Wext+\partial_t\Wext\cdot t^{*\prime}$. In the interior
+$\partial_t\Wext=0$; with $\sum_gn_gs_g=k$ and Lemma~\ref{l:lambda} this is the display. At an end
+$t_f$ of $\mathcal T$ with $t_{\mathrm{ext}}$ outside, $\partial_t\Wext(t_f)$ points outward
+(concavity) and $t_f'$ points outward (Lemma~\ref{l:ends}), so the product is positive; at $t_{\mathrm{lo}}$,
+$t_{\mathrm{hi}}$, $t^{*\prime}=0$. At $\tau_L$ with $t_{\mathrm{ext}}>\tau_L$, $\partial_t\Wext(\tau_L)>0$ and
+$\tau_L'<0$ (Lemma~\ref{l:thr}), so $E<0$; at $\tau_H$ with $t_{\mathrm{ext}}<\tau_H$ both signs flip.
+$|\partial_t\Wext|\le\max_g|H_g'|$, since it is a difference of the positive numbers $|H_L'|$ and $|H_H'|$, and
+$|H_g'|=\zeta_1\Psi^*_{1,g}\chi_g^2/\beta_g^2\le\zeta_1\Psi^*_{1,g}\chi_g^2/u_g^2$. The last sentence follows
+from $\sum_gn_g\lambda_g>\zeta_1k+\sum_gn_gf_g$.
+
+(ii) At $\tau_L$, $L$ is at full $y$-priority and on its locus and $H$ is slack, so the chain rule gives
+$U'=F^{\free\prime}(\tau_L)\tau_L'$. Since $t_\infty<\tau_L$ and $F^{\free}$ is strictly concave,
+$F^{\free\prime}(\tau_L)<0$, and $\tau_L'<0$: $U'>0$. Differentiating the identity
+$w_L^{\mathrm{ext}}(s_L(\tau_L(\bar p));\bar p)=w_L^{\free}(s_L(\tau_L(\bar p)))$ gives
+$n_L\lambda_L=(w_L^{\free\prime}-w_L^{\mathrm{ext}\prime})\tau_L'$; substituting into
+$F^{\free\prime}=w_L^{\free\prime}-w_H^{\free\prime}$ and using $w_L^{\mathrm{ext}\prime}=\sigma-H_L'$ gives the
+second form, whose bracket is positive by the strict slope condition and $H_L'<0$. As $\bar
+p\uparrow\bar p_{\mathrm{slack}}$, $\tau_L\to t_\infty$ and $F^{\free\prime}(t_\infty)=0$.
+
+(iii) $F\le F^{\free}$ (Lemma 1). If $\bar p\ge\bar p_{\mathrm{slack}}$, both groups can use full
+$y$-priority at $t_\infty$, so $U_\cR=F^{\free}(t_\infty)$. If $\bar p<\bar p_{\mathrm{slack}}$, some group
+binds at $t_\infty$ and $F(t_\infty)<F^{\free}(t_\infty)$ by Lemma~\ref{l:gv}; for $t\ne t_\infty$,
+$F(t)\le F^{\free}(t)<F^{\free}(t_\infty)$ by strict concavity ($w^{\free}$ is strictly concave on each
+piece since $\varepsilon>0$, with a downward kink, Lemma~\ref{l:wfree}). $F$ is upper semicontinuous on the
+compact set of feasible splits, so the maximum is attained and is smaller.
+
+(iv) At $\bar p=q$, $\tau_L=\tau_H=t_b$ and both groups are at full $y$-priority and on their loci.
+Left of $q$ with the optimum at $\tau_L$, (i) gives $U'(q^-)=n_L\lambda_L+n_H\lambda_H+(w_L^{\mathrm{ext}\prime}-
+w_H^{\mathrm{ext}\prime})\tau_L'$; right of $q$, (ii) gives $U'(q^+)=n_L\lambda_L+(w_L^{\mathrm{ext}\prime}-
+w_H^{\free\prime})\tau_L'$. The identity for $H$, $w_H^{\mathrm{ext}}=w_H^{\free}$ at $s_H(\tau_H)$, gives
+$n_H\lambda_H=(w_H^{\mathrm{ext}\prime}-w_H^{\free\prime})\tau_H'$, hence the stated difference. Its sign:
+$\tau_H'>0>\tau_L'$, and $n_H\lambda_H>0$ forces $w_H^{\mathrm{ext}\prime}-w_H^{\free\prime}>0$. With the left
+optimum at $\tau_H$, the same identities give $(w_L^{\mathrm{ext}\prime}-w_H^{\free\prime})(\tau_H'-\tau_L')$, and
+$w_L^{\mathrm{ext}\prime}=\sigma+|H_L'|>w_H^{\free\prime}$ by the slope condition. At $\bar p_{\mathrm{slack}}$
+the derivative tends to $0$ from the left by (ii) and is $0$ on the right by (iii). At a switch between
+the interior and $\tau_g$, $\partial_t\Wext=0$, so $E=0$ and the one-sided derivatives agree. Continuity:
+the closed forms agree at each switch ($\Wext(t_b)=F^{\free}(t_b)$ at $q$, $F^{\free}(\tau)=F^{\free}(t_\infty)$ at
+$\bar p_{\mathrm{slack}}$). Monotonicity: the feasible set grows with $\bar p$.
+\end{proof}
+\begin{rem}[Scope]
+The proof applies the chain rule to closed-form representations of $U_\cR$, so no separate uniqueness
+assumption is needed; uniqueness of $t^*$ and of $a_g$ follows from strict concavity and
+Lemma~\ref{l:gv}. Not covered: points where Condition 3 or the slope condition of Proposition 8 fails
+(then the optimum can lie inside the one-group region and, if it is a nondegenerate interior maximum,
+$U'=n_g\lambda_g$ for the bound group only), the kinks $s_g(\tau_g)=1-p_g$, and the point where $t^*$
+moves from $\tau_g$ to a moving end of $\mathcal T$, where differentiability is not proved.
+\end{rem}
+\begin{rem}[Accounting as $\chi\to0$]
+At $z=1$ the recommendation depends only on the current $(y,w)$, which are independent of the
+current $x$, so the probability that a seller is empty is $1-P(x=1,z=1)/\zeta_1=\varepsilon s/\beta$
+(Lemma 3). On the locus $\beta=\chi+\varepsilon s/(\gamma\theta)$, so as $\chi\to0$ this tends to
+$\gamma\theta$, and the expected purchase cost per high-price sale, $(\cb-d)\gamma\theta$, tends to
+$\Psi_1^*=c_{11H}-\bar p$: one unit of $\bar p$ is worth one unit per sale, $\zeta_1k$ per period.
+Units: $W$ and $\bar p$ are both in units of the low-regime sale price, so $dU_\cR/d\bar p$ is a number
+of sales per period; no penalty is paid under compliance, so it is not fine revenue.
+\end{rem}
+
+\begin{sprop}[Transfer to realizable mechanisms]\label{p:transfer}
+(a) If $\bar p<q$ and $t_b$ is feasible, $\frac{d}{d\bar p}F(t_b;\bar p)=\sum_gn_g\lambda_g(s_g(t_b))$ exactly,
+and it differs from $dU_\cR/d\bar p$ in (i) by $\sum_gn_g[R_g(s_g(t_b))-R_g(s_g^*)]$ (plus the end or
+$\tau_g$ term), which is $O(\chi^2)$.
+(b) Let $\bar p_1<\bar p_2$ and let $M_i\in\cF$ have $\plim(M_i)\le\bar p_i$ and welfare $W_i$. Then
+$W_2-U_\cR(\bar p_1)\le U_\cF(\bar p_2)-U_\cF(\bar p_1)\le U_\cR(\bar p_2)-W_1$.
+(c) If (i) holds with $t^*$ interior or at $\tau_g$ or at $t_{\mathrm{lo}},t_{\mathrm{hi}}$ for all levels in
+$[\bar p-\epsilon_{\mathrm m},\bar p]$, then $U_\cR(\bar p)-U_\cR(\bar p-\epsilon_{\mathrm m})\le\epsilon_{\mathrm m}
+\bigl[\zeta_1k+\sum_gn_g(f_g+\max_sC_g(s)\chi_g^2)\bigr]$; at a moving end no such bound is claimed.
+(d) For $\bar p\ge q$, if the slope condition of Proposition 8 holds strictly whenever $t^*=\tau_g$, then
+outside the edge case of Proposition~\ref{l:corner}, $U_\cF(\bar p)<U_\cR(\bar p)$.
+\end{sprop}
+\begin{proof}
+(a) $t_b$ does not depend on $\bar p$ (Lemma~\ref{l:thr}) and both groups are on their loci at $t_b$
+(Proposition 7(b)); apply Lemma~\ref{l:lambda} at fixed $s_g(t_b)$. (b) $W_i\le U_\cF(\bar p_i)\le
+U_\cR(\bar p_i)$. (c) Mean value theorem with (i), $E\le0$ and Lemma~\ref{l:lambda}. (d) By Proposition 8 and
+(iii), the relaxed optimum has both groups at full $y$-priority; it is unique ($t^*$ by strict concavity
+of $F^{\free}$ and, left of $\tau_L$ (right of $\tau_H$), $F'>0$ ($F'<0$) from the strict slope condition in the
+proof of Proposition 8(b); $a_g$ by Lemma~\ref{l:gv}), and it is not in $\cF$
+(Proposition~\ref{l:corner}). $\cF\cap\{\plim\le\bar p\}$ is compact ($\cF$ is a polytope and $\plim$ is
+continuous) and $W$ is continuous, so $U_\cF$ is attained at a point of $\cF$ that is not the unique relaxed
+optimum; hence $U_\cF<U_\cR$.
+\end{proof}
+\begin{rem}
+Nothing is claimed about $dU_\cF/d\bar p$ or its existence. For $\bar p<q$, whether the relaxed optimum or
+$t_b$'s point is realizable is decided by the LP environment by environment; for $\bar p\ge q$ the
+derivatives of (ii)--(iii) are not properties of realizable mechanisms; in particular nothing here
+excludes that $U_\cF$ still increases above $\bar p_{\mathrm{slack}}$.
+\end{rem}
+
+% =====================================================================
 \section{What is proved, what is checked per environment, what is numerical}\label{s:status}
 
 \begin{center}\small
@@ -599,8 +831,10 @@ Statement & Status & Remark\\
 \midrule
 Props.\ 1--3, 5, Lemmas 1--3, Theorem 1, Prop.\ S1, Prop.\ 7(a) & proved in general & any $\gamma\in(0,1)$, any $n_L,n_H$; (A1)--(A5)\\
 Prop.\ 4 (second part), Prop.\ 6, Lemma 4 & proved under Condition 1 & \\
-Prop.\ 7(b), Corollary 1 & proved under Condition 2, $q>\bar p$, $t_b$ feasible & relaxed problem; transfer to a constructed mechanism only up to two measured terms (not bounded)\\
+Prop.\ 7(b), Corollary 1 & proved under Condition 2, $q>\bar p$, $t_b$ feasible & relaxed problem; transfer to a constructed mechanism only up to the margin term (bounded a priori by Prop.\ S2(c) except at a moving end of $\mathcal T$) and a measured round-off term\\
 Theorem 2, Prop.\ 8 & proved under Conditions 1 and 3 (Prop.\ 8: its slope condition) & relaxed problem\\
+Prop.\ 9, Lemmas S4--S7 & proved under the premises of Theorem 2 / Prop.\ 8, strict, $\bar p<c_{11H}$ & relaxed problem; not at the kinks $s_g(\tau_g)=1-p_g$\\
+Prop.\ S2 & (a)--(c) as stated; (d) under the strict slope condition & transfer to $\cF$; nothing on $dU_\cF/d\bar p$\\
 Conditions 1--3 in a given environment & per-environment evaluation of inequalities between constants & a proof for that environment in exact arithmetic; evaluated in floating point with slacks far above round-off\\
 Realizability of a designed point & LP in floating point, accepted at $10^{-7}$ & no structural result for $\cF$\\
 Compliance of a constructed mechanism & checked in a double-precision and an independent 50-digit evaluator & not a formal (interval or rational) proof\\
