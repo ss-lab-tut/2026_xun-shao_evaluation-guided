@@ -843,7 +843,7 @@ $PY -m pytest -q research_extensions/paper1_strengthening/tests # Method 3 第 3
 
 ## 付録 C 参考文献と原稿の対応箇所
 
-**投稿候補原稿の対応箇所**（[`journal_candidate/main.tex`](../../research_extensions/paper1_strengthening/journal_candidate/main.tex)、完全な証明は `supplement.tex`）：
+**投稿候補原稿の対応箇所**（本文は [`journal_candidate/tcns/body.tex`](../../research_extensions/paper1_strengthening/journal_candidate/tcns/body.tex)。TCNS 版と Extended Version で共有。完全な証明は [Extended Version](../../research_extensions/paper1_strengthening/journal_candidate/extended/) の付録）：
 
 | この教材 | 原稿 |
 |---|---|

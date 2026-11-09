@@ -592,7 +592,7 @@ $\pi$ の成分がちょうど 0 や 1 になると、ある情報集合が起�
 
 ## 9 執行制約の構造
 
-第 4〜8 章で、方式を正確に評価し、実際に作れるかを判定できるようになりました。この章と次の章では、「罰金の上限 $\bar p$ を守りながら $W$ を最大にする」問題（**執行制約つきの問題**）の構造を調べます。結果は投稿候補原稿の第 V 章にあたり、完全な証明は補遺（`journal_candidate/supplement.pdf`）にあります。
+第 4〜8 章で、方式を正確に評価し、実際に作れるかを判定できるようになりました。この章と次の章では、「罰金の上限 $\bar p$ を守りながら $W$ を最大にする」問題（**執行制約つきの問題**）の構造を調べます。結果は投稿候補原稿の第 V 章にあたり、完全な証明は Extended Version（`journal_candidate/extended/extended.pdf`）の付録にあります。
 
 まず、群を一つ固定して考えます。第 6 章の $(s, a)$ と、 $b = 1 - s - a$ （値段が高い期に、空の電池が空のまま残る確率）を使います。
 
@@ -907,7 +907,7 @@ LP の考え方は、[例題 3](examples/ex3_realizability_n2.py) の小さな�
 - `src/locus.py`：定理 1 の $\sigma$ 、 $\chi$ （コードでは `kappa`）、 $H$ 、条件 1 の判定 `conditions`、誤差の上界 `gamma_bound`。
 - `src/hp_eval.py`：50 桁の独立な評価器（12.1 節）。
 - `src/design_v3.py`：Method 3 第 3 版（12.5 節）。
-- `theory/proofs.md`：研究記録としての証明（日本語）。原稿の補遺 `journal_candidate/supplement.tex` が、査読用の完全な証明です。
+- `theory/proofs.md`：研究記録としての証明（日本語）。Extended Version（`journal_candidate/extended/`）の付録が、査読用の完全な証明です。
 - `tests/`：Method 3 第 3 版の回帰テストと、定理 1 の閉形式のテスト（8 本）。
 
 ## 15 再現実習
@@ -1065,16 +1065,16 @@ $PY -m pytest -q research_extensions/paper1_strengthening/tests # Method 3 第 3
 
 ## 付録 C 参考文献と原稿の対応箇所
 
-**投稿候補原稿の対応箇所**（[`journal_candidate/main.tex`](../../research_extensions/paper1_strengthening/journal_candidate/main.tex)、完全な証明は `supplement.tex`）：
+**投稿候補原稿の対応箇所**（本文は [`journal_candidate/tcns/body.tex`](../../research_extensions/paper1_strengthening/journal_candidate/tcns/body.tex)。TCNS 版と Extended Version で共有。完全な証明は [Extended Version](../../research_extensions/paper1_strengthening/journal_candidate/extended/) の付録）：
 
 | この教材 | 原稿 |
 |---|---|
 | 第 3 章 モデル | §III System Model |
-| 第 5 章 縮約 | §IV、Proposition 1、補遺 §2 |
-| 第 6 章 補題 M | §IV、Lemma 1、補遺 §2 |
-| 第 7 章 実現可能性 | §IV、Proposition 2、補遺 §2 |
-| 第 9 章 執行制約の構造 | §V-A、Proposition 3〜5、Condition 1、補遺 §3 |
-| 第 10 章 拘束の軌跡と定理 1 | §V-B〜D、Lemma 2〜4、Theorem 1・2、Proposition 6〜8、Corollary 1、Table I、補遺 §4〜7 |
+| 第 5 章 縮約 | §IV、Proposition 1、付録 B |
+| 第 6 章 補題 M | §IV、Lemma 1、付録 B |
+| 第 7 章 実現可能性 | §IV、Proposition 2、付録 B |
+| 第 9 章 執行制約の構造 | §V-A、Proposition 3〜5、Condition 1、付録 C |
+| 第 10 章 拘束の軌跡と定理 1 | §V-B〜D、Lemma 2〜4、Theorem 1・2、Proposition 6〜8、Corollary 1、Table I、付録 D〜G |
 | 第 12 章 数値計算の検証 | §VI（What is guaranteed）、§VII-E |
 | 13.4 節 | §VII、§VIII |
 

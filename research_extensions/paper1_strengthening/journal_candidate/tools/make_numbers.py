@@ -1,4 +1,4 @@
-"""Every number printed in journal_candidate/main.tex is produced here from saved result files
+"""Every number printed in the manuscript (tcns/body.tex) is produced here from saved result files
 (experiments/results/*.json). Writes numbers.json (with the source of each value), numbers.tex
 (LaTeX macros) and the table bodies tab_*.tex. No experiment is run.
 

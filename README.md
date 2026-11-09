@@ -16,7 +16,7 @@ Lab-internal, private. 共著のジャーナル論文 1 本（Xun Shao, Ryoichi 
 | **修士A・B の教材** | [修士A](docs/tutorials/master_A.md)・[修士B](docs/tutorials/master_B.md)（Word・PDF・例題 8 本は [教材の README](docs/tutorials/README.md)） | Markdown が本文の基準 |
 | 投稿前の判定 | [`paper1_tcns_submission_audit.md`](research_extensions/paper1_strengthening/reports/paper1_tcns_submission_audit.md) | 投稿の前に残る作業。最新の評価はこれ |
 
-`journal_candidate/` の直下の `main.tex`（11 ページ）と `supplement.tex`（14 ページ）は、TCNS 版と Extended Version の元になった基準版です。投稿に使うのは `tcns/`、完全な証明を読むのは `extended/` です。
+**論文の本文は [`tcns/body.tex`](research_extensions/paper1_strengthening/journal_candidate/tcns/body.tex) の 1 つだけです。** TCNS 版と Extended Version はどちらもこれを読み込むので、節・定理・数式・図表の番号と数値が一致します。原稿を直すときは `body.tex`（付録の証明は `tcns/appendix_tcns.tex` と `extended/proofs.tex`）を編集します。以前の基準版（`main.tex`・`supplement.tex`）は、タグ `paper1-pre-cleanup-2026-11` に残っています。
 
 ## 研究の目的
 
@@ -86,7 +86,7 @@ $PY docs/tutorials/examples/ex7_method3.py                      # 例題（全 8
 2026 年 7〜8 月の事前登録研究（旧題目 *Evaluation-Guided Design of Coordination Mechanisms for Distributed Energy Resources*、6 ページの原稿）は、現在の研究ではありません。その一次記録は、2026-11-09 に main から外し、Git の annotated tag に保存しました。
 
 - **タグ**：`paper1-pre-cleanup-2026-11`（コミット `73c547d`。外す直前の main）
-- **保存した内容**：旧原稿（`manuscript/`、7 ファイル）、結果と生のログ・モデル（`results/`）、実行時のコード（`code_as_run/`）、事前登録と変更記録（`protocol/`、`release/docs/preregistration/`）、凍結の記録と 54 ファイルの SHA-256 ハッシュ表（`provenance/`）、旧研究の実験スクリプトと再現手順（`release/experiments/`、`release/docs/reproduction.md`）
+- **保存した内容**：旧原稿（`manuscript/`、7 ファイル）、結果と生のログ・モデル（`results/`）、実行時のコード（`code_as_run/`）、事前登録と変更記録（`protocol/`、`release/docs/preregistration/`）、凍結の記録と 54 ファイルの SHA-256 ハッシュ表（`provenance/`）、旧研究の実験スクリプトと再現手順（`release/experiments/`、`release/docs/reproduction.md`）。あわせて、TCNS 版と Extended Version の元になった Paper 1 の基準版（`journal_candidate/main.tex`・`supplement.tex`）も、このタグから取り出せる。
 
 取り出し方：
 

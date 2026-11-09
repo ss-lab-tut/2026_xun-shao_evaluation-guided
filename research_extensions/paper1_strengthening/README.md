@@ -6,11 +6,11 @@
 
 | ディレクトリ | 内容 |
 |---|---|
-| `journal_candidate/` | **現在の投稿候補原稿**（本文、完全な証明の補遺、文献、数値・図の生成） |
+| `journal_candidate/` | **現在の投稿候補原稿**。本文は `tcns/body.tex` の 1 つで、出力は TCNS 版（`tcns/`）と Extended Version（`extended/`、完全な証明）の 2 つ。文献、数値・図の生成 |
 | `src/` | 構造の閉形式（`enf.py`、`locus.py`）、Method 1・2（`design.py`）、Method 3 第 2 版（`design35.py`）と **第 3 版**（`design_v3.py`）、50 桁の評価器（`hp_eval.py`）、数値探索（`opt.py`）、実データの較正（`calib.py`）、マルコフ発電の評価器（`markov_eval.py`、Phase 4.2 で中止） |
 | `experiments/` | 各段階のスクリプトと事前に固定した計画（`*_protocol.md`）。`results/` に結果 |
 | `tests/` | Method 3 第 3 版の回帰テストと、定理 1 の閉形式のテスト |
-| `theory/` | 研究記録としての証明（`proofs.md`）、反例（`counterexamples.md`）、適用範囲（`scope_phase36.md`）。査読用の完全な証明は `journal_candidate/supplement.tex` |
+| `theory/` | 研究記録としての証明（`proofs.md`）、反例（`counterexamples.md`）、適用範囲（`scope_phase36.md`）。査読用の完全な証明は Extended Version（`journal_candidate/extended/`） |
 | `reports/` | 各段階の報告と監査（下の表） |
 | `data_external/` | 実データの取得スクリプトと派生データ（Phase 4。生データは取得スクリプトで再取得し、ハッシュで照合） |
 
