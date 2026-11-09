@@ -77,7 +77,7 @@
 - Paper 1 の最新の原稿は **投稿候補原稿**（2026 年 11 月 7 日版）です。題目は "Enforcement-Constrained Recommendation for Distributed Energy Resources: Exact Evaluation, Structure of the Optimal Split, and Verified Mechanism Construction"、著者は Shao・Inoue・Takekawa・Hasegawa です。本文 10 ページと、完全な証明の補遺があります。**原稿は完成していますが、まだ投稿していません。** 場所は [`research_extensions/paper1_strengthening/journal_candidate/`](../../research_extensions/paper1_strengthening/journal_candidate/) です。
 - 第 1〜8 章の評価・縮約・実現可能性は、すでに完成した成果です。第 9〜10 章の構造の定理（定理 1 など）も、条件つきで証明済みです。現在の主要な設計方式は **Method 3** です（修士B の教材）。
 - 数学的な主張には、それぞれ成立条件があります。この教材では、主張ごとに条件を書きます（10.5 節にまとめ）。
-- [`manuscript/`](../../manuscript/) にある 6 ページの原稿は、2026 年 7 月までの事前登録研究の凍結記録です。研究の証拠として残してあり、編集しません。
+- 2026 年 7 月までの事前登録研究の 6 ページの原稿は、現在の原稿ではありません。研究の証拠として、結果・事前登録・凍結ハッシュ表とともに Git タグ `paper1-pre-cleanup-2026-11` に保存してあります（取り出し方はリポジトリのルートの README の「Historical Research Archive」）。
 
 この教材で「原稿」と書くときは、2026 年 11 月 7 日の投稿候補原稿を指します。原稿の命題の番号は、この版の番号です（以前の報告書の番号とは違うことがあります）。
 
@@ -852,7 +852,7 @@ Method 3 の第 3 版（`src/design_v3.py`）は、条件 1 が成り立たな�
 
 ## 14 コードの読み方
 
-研究室の GitHub リポジトリ `ss-lab-tut/2026_xun-shao_evaluation-guided` のコードを使います。最初に読むのは [`release/`](../../release/) です。`code_as_run/` は実行時の記録で、動かすためのものではありません。
+研究室の GitHub リポジトリ `ss-lab-tut/2026_xun-shao_evaluation-guided` のコードを使います。最初に読むのは [`release/`](../../release/) です。旧研究から引き継いだ評価器などの基盤のコードで、現在の研究コードもこれを使います。旧研究の実行時のコードと実験スクリプトは、Git タグ `paper1-pre-cleanup-2026-11` に保存してあります。
 
 ### 14.1 読む順番
 

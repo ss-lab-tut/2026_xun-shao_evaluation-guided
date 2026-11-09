@@ -1,6 +1,6 @@
 """例題4：同質環境（N = 8, k = 5）で FIX・IND・UNI・ROT を比べる。
 
-値は results/results_step3a_four_arm.json と一致する
+値は research/paper1/inputs/results_step3a_four_arm.json と一致する
 （FIX 4.126 / 1.839、IND 4.525 / 1.251、UNI 4.593 / 1.218、ROT 4.520 / 1.317）。
 """
 import _path  # noqa: F401
@@ -27,7 +27,7 @@ for name, (W, p_star) in rows.items():
 W, p_star = H.eval_sizek(N, k, H.pi_rotation(N, k), degr, py)
 print(f"ROT:  W = {W:.3f}   p* = {p_star:.3f}")
 
-# 保存済みの結果（results/results_step3a_four_arm.json）と照合する
-d = json.load(open(_path.ROOT / "results" / "results_step3a_four_arm.json"))["8"]
+# 保存済みの結果（research/paper1/inputs/results_step3a_four_arm.json）と照合する
+d = json.load(open(_path.ROOT / "research" / "paper1" / "inputs" / "results_step3a_four_arm.json"))["8"]
 print("保存値:", {a: (round(d[a][str(k)]["W"], 3), round(d[a][str(k)]["p"], 3))
                   for a in ("FIX", "IND", "UNI", "ROT")})

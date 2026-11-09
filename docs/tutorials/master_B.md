@@ -71,7 +71,7 @@
 - Paper 1 の最新の原稿は **投稿候補原稿**（2026 年 11 月 7 日版）です。題目は "Enforcement-Constrained Recommendation for Distributed Energy Resources: Exact Evaluation, Structure of the Optimal Split, and Verified Mechanism Construction"、著者は Shao・Inoue・Takekawa・Hasegawa です。本文 10 ページと、完全な証明の補遺があります。**原稿は完成していますが、まだ投稿していません。** 場所は [`research_extensions/paper1_strengthening/journal_candidate/`](../../research_extensions/paper1_strengthening/journal_candidate/) です。
 - 現在の主要な設計方式は **Method 3** です（第 10・11 章）。
 - 数学的な主張には、それぞれ成立条件があります。この教材では、主張ごとに条件を書きます。
-- [`manuscript/`](../../manuscript/) にある 6 ページの原稿は、2026 年 7 月までの事前登録研究の凍結記録です。研究の証拠として残してあり、編集しません（第 13 章）。
+- 2026 年 7 月までの事前登録研究の 6 ページの原稿は、現在の原稿ではありません。研究の証拠として、結果・事前登録・凍結ハッシュ表とともに Git タグ `paper1-pre-cleanup-2026-11` に保存してあります（取り出し方はリポジトリのルートの README の「Historical Research Archive」）。内容は第 13 章で扱います。
 
 この教材で「原稿」と書くときは、2026 年 11 月 7 日の投稿候補原稿を指します。
 
@@ -660,7 +660,7 @@ Paper 1 の出発点は、「厳密評価で方式を比べながら、学習で
 - 事前登録した test（封をして一度だけ開けた 8 環境）では、厚生の条件（手設計 + 3%）と執行の条件（許容値以下）を **同時に満たした環境は 0/8** でした。事前登録した 6 つの予測のうち、当たったのは 2 つです。
 - 0/8 は「そういう方式が存在しない」という意味ではありません。 $k/N \approx 0.70$ の 4 環境では、手設計より 3% 以上良く、許容値内の方式が実際に作れることを、後で LP で確かめました。**学習の目的関数に $p^{\ast}$ が入っていなかった** ので、学習した方式は厚生が高く罰金も高い側に進んだのです。
 
-結果と予測は、凍結原稿（`manuscript/`）と `results/` にそのまま記録してあります。
+結果と予測は、凍結原稿と結果として Git タグ `paper1-pre-cleanup-2026-11` にそのまま記録してあります。test の結果は `research/paper1/inputs/results_step5.json` にも写しがあります。
 
 ### 13.3 現在の研究での位置づけ
 
@@ -676,7 +676,7 @@ Paper 1 の出発点は、「厳密評価で方式を比べながら、学習で
 
 | 場所 | 中身 |
 |---|---|
-| [`release/`](../../release/) | 事前登録研究の引用用のコード（評価器、方式の関数、Deep Sets、学習済みモデル）。書き換えない |
+| [`release/`](../../release/) | 事前登録研究から引き継いだ基盤のコード（評価器、方式の関数、Deep Sets、学習済みモデル）。現在の研究コードもこれを使う。書き換えない |
 | [`research/paper1/`](../../research/paper1/) | 2026 年 11 月前半の数学監査と Experiment A・B・C（独立な評価器、実現可能性 LP、構成、上界） |
 | [`research_extensions/paper1_strengthening/`](../../research_extensions/paper1_strengthening/) | Phase 3〜3.7（Method 1〜3、構造の定理の数値確認、確認集合 E、実データの記録）と投稿候補原稿 |
 
@@ -705,14 +705,14 @@ Paper 1 の出発点は、「厳密評価で方式を比べながら、学習で
 
 ### 14.3 実験結果のファイル
 
-- 凍結済みの事前登録研究：[`results/`](../../results/) と `results/logs/`（`results_step5.json` が test の判定）。
+- 凍結済みの事前登録研究：Git タグ `paper1-pre-cleanup-2026-11` の `results/` と `results/logs/`。例題で使う 3 つ（`results_step3a_four_arm.json`、`results_step4b.json`、`results_step5.json`。最後が test の判定）と test のログは [`research/paper1/inputs/`](../../research/paper1/inputs/) に写してある。
 - Experiment B・C：`research/paper1/results/`（`exp_b_merged.json`、`exp_c.json`）。
 - Phase 3〜3.7：`research_extensions/paper1_strengthening/experiments/results/`。主なものは `p35_numerics.json`（96 環境での Method 1〜3）、`p35_locus_theory.json`（定理の数値確認）、`p35_random_scan.json`（乱数の探索）、`p36_E_evaluation.json`（確認集合 E。一度だけ評価）、`p37_method3_v3.json`（第 3 版の確認）。
 - 原稿の数値・表・図は、`journal_candidate/tools/make_numbers.py` と `make_figures.py` が、これらのファイルだけから作ります。数値ごとの出典は `journal_candidate/numbers.json` にあります。
 
 ### 14.4 事前登録と一度だけの評価
 
-- 事前登録研究の記録は [`release/docs/preregistration/`](../../release/docs/preregistration/) と [`protocol/`](../../protocol/) にあります。test は [`release/experiments/09_test_evaluation.py`](../../release/experiments/09_test_evaluation.py) で一度だけ開けました。このスクリプトは **実行しないでください**。
+- 事前登録研究の記録（`release/docs/preregistration/` と `protocol/`）と、test を一度だけ開けたスクリプト `release/experiments/09_test_evaluation.py` は、Git タグ `paper1-pre-cleanup-2026-11` に保存してあります。このスクリプトは **実行しないでください**。
 - 確認集合 E の評価スクリプト `experiments/p36_evaluate.py` も、保存済みの結果があると実行を拒否するように作ってあります。予測と仮説は `results/p36_predictions.json`、`p36_hypotheses.json` にあります。
 
 ## 15 再現実習
@@ -854,7 +854,7 @@ $PY -m pytest -q research_extensions/paper1_strengthening/tests # Method 3 第 3
 | 第 10 章 $\mathcal B$ が空と Method 3 | §V-D、Proposition 8、§VI、Algorithm 1 |
 | 第 11 章 構成と検証 | §VI、§VII-E |
 | 第 12 章 評価 | §VII、Table II〜IV、Fig. 3・4、§VIII |
-| 第 13 章 Deep Sets | §VII-C（比較）、凍結原稿 `manuscript/main.pdf` |
+| 第 13 章 Deep Sets | §VII-C（比較）、凍結原稿 `manuscript/main.pdf`（タグ `paper1-pre-cleanup-2026-11`） |
 
 研究の記録（各段階の計画・結果・監査）は `research_extensions/paper1_strengthening/reports/` にあります。
 

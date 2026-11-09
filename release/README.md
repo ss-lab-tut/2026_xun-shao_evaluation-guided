@@ -1,64 +1,27 @@
-# Evaluation-Guided Design of Coordination Mechanisms for DERs
+# release/ — 基盤のコード（評価器と保存済みモデル）
 
-<!-- Add the CI badge once the repository URL is fixed:
-     [![tests](https://github.com/OWNER/REPO/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/ci.yml) -->
+2026 年 7〜8 月の事前登録研究（旧研究）のコードのうち、**現在の Paper 1 の研究コード・教材・テストが使う部分だけ**を残したディレクトリです。旧研究の論文、実験スクリプト、事前登録、再現手順は、Git タグ `paper1-pre-cleanup-2026-11` に保存してあります（ルートの [README](../README.md) の Historical Research Archive）。
 
-Code and frozen preregistration for the paper *Evaluation-Guided Design of Coordination
-Mechanisms for Distributed Energy Resources*.
+中身は書き換えません（現在の研究の数値は、この評価器と定数に依存しています）。
 
-A mediator issues private sell/hold recommendations to a population of distributed energy
-resources that are coupled only through an aggregate. Compliance cannot be compelled, so
-every mechanism is reported as a pair: the social welfare it achieves, and the smallest
-enforcement penalty that makes compliance individually optimal. Both are computed **exactly**
-— no sampling, no approximation — and the evaluator is regression-tested against independent
-implementations to machine precision.
+| 場所 | 内容 | 使っているもの |
+|---|---|---|
+| `src/synthesis.py` | モデルの定数（売値、劣化費用、割引因子など）と、利益・状態遷移 | `research/paper1/src/jr_core.py` を通じて、すべての研究コード |
+| `src/evaluator.py`、`four_arm.py`、`structured.py` | 厳密評価器（異質な家庭、同質環境） | 例題 ex0・ex1・ex4、Experiment B、教材の図 |
+| `src/design_class.py` | 四つの確率から $W$ と $p^{\ast}$ （`welfare_from_pi`） | 研究コードのテスト、例題 ex2・ex5、Experiment A |
+| `src/environments.py`、`seal.py` | 環境の定義と、test の値への接触を拒む封印 | 上のすべて（`environments` が `seal` を読み込む） |
+| `src/first_best.py` | 完全情報の参照方策 | `research/paper1/experiments/p0_4_first_best.py`、`design_class.py` |
+| `src/deepsets.py` | Deep Sets の方式（評価だけ。学習はしない） | 例題 ex5、Experiment C |
+| `src/regression.py`、`tests/` | 評価器の回帰テストと、封印のテスト（22 本） | 下の「テスト」 |
+| `src/paths.py` | パス（`results/`・`figures/` は生成物で、Git の管理外） | `design_class.py` |
+| `artifacts/` | 凍結した手設計の係数、学習済みモデル 2 つ（seed 10） | `research_extensions/paper1_strengthening/src/common.py`、例題 ex5、Experiment C |
 
-## What is here
+## テスト
 
-| | |
-|---|---|
-| `src/` | the environment, the exact evaluator, the class ceilings, the first-best bound, and the two Deep Sets mediators |
-| `experiments/` | the reported experiments, numbered in execution order |
-| `tests/` | exact-evaluator regression and seal verification (run in CI; no torch needed) |
-| `artifacts/` | frozen hand-design parameters and trained weights (seed 10) |
-| `docs/preregistration/` | the specification frozen before implementation, both versions and their diff |
-| `docs/reproduction.md` | full reproduction instructions |
-| `docs/provenance.md` | commit hashes and what is deliberately not released |
+```bash
+python -m venv .venv
+.venv/bin/pip install -r ../research/paper1/requirements.txt   # この requirements.txt + sympy
+.venv/bin/python -m pytest -q                                 # 22 passed
+```
 
-## Quick start
-
-    python -m venv .venv
-    .venv/bin/pip install -r requirements.txt
-    .venv/bin/pytest -q                                  # exact evaluator + seal
-    .venv/bin/python experiments/01_four_arm_sweep.py
-
-Full run order is in [`docs/reproduction.md`](docs/reproduction.md).
-
-## Preregistration and the test-set seal
-
-The specification, the comparison set, the decision thresholds, and the data split were
-frozen before implementation. `docs/preregistration/experiment_spec_v1.0.md` is that frozen
-original; `v1.1` adds a Version History appendix and nothing else, which is verifiable by
-`diff` (13 added lines, 0 deleted).
-
-The test environments are sealed at two levels — on the environment list and on the parameter
-values themselves — so that passing test parameters directly to an evaluator is blocked as
-well. The seal is released exactly once, in `experiments/09_test_evaluation.py`.
-`tests/test_seal.py` checks that the blocked and permitted paths behave as intended.
-
-## Provenance of the core evaluator
-
-`src/synthesis.py`, `src/structured.py` and `src/four_arm.py` are the
-original evaluator assets and are **byte-identical to the versions used for the reported
-results**. Everything else in `src/` was written for this study.
-
-## Scope
-
-Results are stated within the studied mechanism class: memoryless, permutation-equivariant,
-using public information only, and selecting a fixed number of sellers. They are not claimed
-for mechanisms with memory, with a variable aggregate, or with access to the private state of
-charge.
-
-## License and citation
-
-MIT, see [`LICENSE`](LICENSE). Citation metadata is in [`CITATION.cff`](CITATION.cff).
+22 本はどちらも、現在の研究コードが使うモジュールのテストです（`test_evaluator.py`：評価器の回帰、`test_seal.py`：封印）。旧研究専用だったコード（`frontier.py`、`training.py`、`experiments/`）は main から外し、タグに残しています。

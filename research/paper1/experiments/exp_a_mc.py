@@ -146,7 +146,7 @@ def main():
     expb = json.load(open(ROOT / "results" / "exp_b_merged.json"))
     capB = {(e["N"], e["k"], round(e["delta"], 3)): e for e in expb["envs"]}
     s4b = {(r["N"], r["k"], round(r["delta"], 3)): r
-           for r in json.load(open(ROOT.parents[1] / "results" / "results_step4b.json"))}
+           for r in json.load(open(ROOT / "inputs" / "results_step4b.json"))}
     plan = []
     for (N, k) in [(10, 4), (10, 6), (14, 5), (14, 9)]:
         for d in (0.03, 0.05):

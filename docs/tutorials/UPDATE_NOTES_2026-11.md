@@ -35,9 +35,9 @@
 | 全員 HOLD：p* = 2.1047 | `release/src/regression.py` の基準値 | ex1 |
 | N = 14, k = 9, Δ = 0.05 の UNI・属性のみ・y のみ | `release/src/design_class.py` で計算 | ex2 |
 | N = 2 の反例：t* = 0.25 | 例題内の LP（scipy） | ex3 |
-| FIX・IND・UNI・ROT（N = 8, k = 5） | `results/results_step3a_four_arm.json` | ex4 |
+| FIX・IND・UNI・ROT（N = 8, k = 5） | `research/paper1/inputs/results_step3a_four_arm.json`（旧 `results/` の写し） | ex4 |
 | Deep Sets：diagnosis 8.2999 / 1.3772、generic 7.6664 / 1.2228 | `release/artifacts/model_*_seed10.pt` | ex5 |
-| test の判定、 $U_c$ の改善 +3.13〜+3.46% | `results/results_step5.json`、`results/logs/step5_out.txt` | ex6 |
+| test の判定、 $U_c$ の改善 +3.13〜+3.46% | `research/paper1/inputs/results_step5.json`、`step5_out.txt`（旧 `results/` の写し） | ex6 |
 | B 第 9.4・10.3 節の配分と厚生、 $\sigma$ | `research_extensions/paper1_strengthening/src/`（`locus.py`、`design35.py`、`design_v3.py`）で計算 | ex7 |
 
 ### 保存済みの結果から取ったもの

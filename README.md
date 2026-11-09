@@ -2,7 +2,21 @@
 
 Lab-internal, private. 共著のジャーナル論文 1 本（Xun Shao, Ryoichi Inoue, Shinken Takekawa, Go Hasegawa）と、そこから書く修士論文 2 本のためのリポジトリです。
 
-**投稿状況：投稿候補・未投稿。** 原稿は完成していますが、著者情報・資金・共著者全員の承認・リポジトリの URL などが未確定で、まだどの論文誌にも投稿していません（[reports/final_submission_readiness.md](reports/final_submission_readiness.md)）。
+**投稿状況：投稿候補・未投稿・未公開。** 第一候補の投稿先は IEEE Trans. Control of Network Systems（TCNS）です。著者情報・ORCID・資金・略歴・AI 使用の開示・共著者全員の承認が未確定で、まだどの論文誌にも投稿していません。Extended Version も公開していません（判定は [TCNS 投稿前監査](research_extensions/paper1_strengthening/reports/paper1_tcns_submission_audit.md)）。
+
+## 正式版（最初に見るもの）
+
+| 何を | どこに | 補足 |
+|---|---|---|
+| **Paper 1（TCNS 投稿候補）** | [`journal_candidate/tcns/main.pdf`](research_extensions/paper1_strengthening/journal_candidate/tcns/main.pdf)（[README](research_extensions/paper1_strengthening/journal_candidate/tcns/README.md)） | 12 ページ（本文と参考文献 10 ページ、証明の付録 2 ページ以内、著者の略歴の枠を含む） |
+| **Extended Version** | [`journal_candidate/extended/extended.pdf`](research_extensions/paper1_strengthening/journal_candidate/extended/extended.pdf)（[README](research_extensions/paper1_strengthening/journal_candidate/extended/README.md)） | 18 ページ。本文は TCNS 版と共有し、全結果の完全な証明を付録に収める。未公開 |
+| **理論**（Theorem 1・2、Proposition 9 など） | 査読用の完全な証明は Extended Version。研究記録としての証明・反例・適用範囲は [`theory/`](research_extensions/paper1_strengthening/theory/)（Proposition 9 は [`phase39_marginal_enforcement_value.md`](research_extensions/paper1_strengthening/theory/phase39_marginal_enforcement_value.md)） | |
+| **Method 3 第 3 版** | [`src/design_v3.py`](research_extensions/paper1_strengthening/src/design_v3.py)、テスト [`tests/`](research_extensions/paper1_strengthening/tests/)、実行 [`experiments/p37_method3_v3.py`](research_extensions/paper1_strengthening/experiments/p37_method3_v3.py) | |
+| **研究の実験と結果** | [`research_extensions/paper1_strengthening/`](research_extensions/paper1_strengthening/README.md)（Phase 1〜4、確認集合 C・D・E、実データ）と [`research/paper1/`](research/paper1/README.md)（独立な評価器、実現可能性 LP、Experiment A・B・C） | 結果はそれぞれの `results/`。各段階の報告は [`reports/`](research_extensions/paper1_strengthening/reports/) |
+| **修士A・B の教材** | [修士A](docs/tutorials/master_A.md)・[修士B](docs/tutorials/master_B.md)（Word・PDF・例題 8 本は [教材の README](docs/tutorials/README.md)） | Markdown が本文の基準 |
+| 投稿前の判定 | [`paper1_tcns_submission_audit.md`](research_extensions/paper1_strengthening/reports/paper1_tcns_submission_audit.md) | 投稿の前に残る作業。最新の評価はこれ |
+
+`journal_candidate/` の直下の `main.tex`（11 ページ）と `supplement.tex`（14 ページ）は、TCNS 版と Extended Version の元になった基準版です。投稿に使うのは `tcns/`、完全な証明を読むのは `extended/` です。
 
 ## 研究の目的
 
@@ -15,14 +29,15 @@ Lab-internal, private. 共著のジャーナル論文 1 本（Xun Shao, Ryoichi 
 明示したモデル（2 群、独立な発電、二値の電池の状態）の中で、合成の環境で確かめた結果です。
 
 1. **厳密評価と実現可能性**： $W$ と必要な罰金 $p^{\ast}$ は四つの確率だけで決まり、「毎期ちょうど $k$ 台」で実現できる確率は線形計画で特徴づけられ、構成できる（既存の理論の適用）。
-2. **執行制約つきの最適解の構造**：拘束している群では遵守の価値が許容値で固定され、売る番 1 単位の厚生の価値 $\sigma$ が群によらない。群の違いは割引のずれ $\chi$ の 2 乗の項にだけ現れる（定理 1）。ここから、均衡配分の誤差の事前上界 $\Gamma$ 、最適配分の閉形式（条件つき）、両群が拘束する範囲 $\mathcal B$ が空のときの最適配分が導かれる。
-3. **検証つきの構成（Method 3）**：前提の判定、 $\mathcal B$ が空かどうかの事前判定による切替、実現可能性 LP、ちょうど $k$ 台の構成、二つの独立な評価器での検証、全候補を同じ検証にかける退避。
-4. **限界**：確認集合 E の 6 仮説のうち H4 は不成立（E17、実現可能性による損失）。実データでは発電が時間相関し、保証は当てはまらない。
+2. **執行制約つきの最適解の構造**：拘束している群では遵守の価値が許容値で固定され、売る番 1 単位の厚生の価値 $\sigma$ が群によらない。群の違いは割引のずれ $\chi$ の 2 乗の項にだけ現れる（Theorem 1）。ここから、均衡配分の誤差の事前上界 $\Gamma$ 、最適配分の閉形式（条件つき）、両群が拘束する範囲 $\mathcal B$ が空のときの最適配分が導かれる。
+3. **罰則の上限の限界的な価値**（Proposition 9）：両群が拘束している間、 $\bar p$ を 1 単位緩める価値は、高価格期の期待売却台数に一次の割引の項を加えたもので、配分によらない。事前に計算できる閾値で急に下がり、ある水準より上では 0 になる。
+4. **検証つきの構成（Method 3）**：前提の判定、 $\mathcal B$ が空かどうかの事前判定による切替、実現可能性 LP、ちょうど $k$ 台の構成、二つの独立な評価器での検証、全候補を同じ検証にかける退避。
+5. **限界**：確認集合 E の 6 仮説のうち H4 は不成立（E17、実現可能性による損失）。実データでは発電が時間相関し、保証は当てはまらない。
 
 ## はじめに（学生向け）
 
 1. この README と、教材の第 0 章を読む。
-2. 教材を選ぶ（どちらも単独で読めます。Word 版と PDF 版もあります。一覧は [docs/tutorials/README.md](docs/tutorials/README.md)）
+2. 教材を選ぶ（どちらも単独で読めます。一覧は [docs/tutorials/README.md](docs/tutorials/README.md)）
    - [修士A：分散エネルギー協調メカニズムの厳密評価・構造解析と実現可能性](docs/tutorials/master_A.md)
    - [修士B：執行制約を考慮した分散エネルギー協調メカニズムの設計](docs/tutorials/master_B.md)
 3. 準備と例題（下の「再現」）。
@@ -32,17 +47,13 @@ Lab-internal, private. 共著のジャーナル論文 1 本（Xun Shao, Ryoichi 
 
 | 場所 | 内容 |
 |---|---|
-| [`research_extensions/paper1_strengthening/journal_candidate/`](research_extensions/paper1_strengthening/journal_candidate/) | **現在の投稿候補原稿**（`main.pdf` 10 ページ、完全な証明 `supplement.pdf`、文献、数値・図の生成）。研究室が編集する原稿はこれ 1 つ |
-| [`docs/tutorials/`](docs/tutorials/) | **修士A・B の教材**（Markdown が本文の基準。Word・PDF・例題 8 本・図） |
-| [`research_extensions/paper1_strengthening/`](research_extensions/paper1_strengthening/) | 構造の理論・Method 1〜3・確認集合 C・D・E・実データの研究コード、結果、事前に固定した計画、報告（[README](research_extensions/paper1_strengthening/README.md)） |
-| [`research/paper1/`](research/paper1/) | 独立な評価器、実現可能性 LP、上界、Experiment A・B・C のコードと結果、その時期の監査記録（[README](research/paper1/README.md)） |
-| [`release/`](release/) | 事前登録研究の引用用のコード（評価器、Deep Sets、保存済みモデル、テスト 22 本）。独自の Git 履歴を持ち、中身を書き換えない |
-| [`manuscript/`](manuscript/) | 2026 年 7 月までの事前登録研究の **凍結原稿**（6 ページ）。研究の証拠で、編集しない |
-| [`results/`](results/)、[`code_as_run/`](code_as_run/)、[`protocol/`](protocol/) | 凍結原稿の結果と生のログ、実行時のコード（動かすためのものではない）、事前登録と変更記録 |
-| [`provenance/`](provenance/) | 凍結の記録と 54 ファイルのハッシュ表、引用の監査 |
-| [`reports/`](reports/) | 投稿前の最終報告と、リポジトリの整理の報告 |
-| [`vendor/`](vendor/) | 研究の開始時に受け取ったコード資産（原本） |
+| [`research_extensions/paper1_strengthening/`](research_extensions/paper1_strengthening/) | 原稿一式（`journal_candidate/`）、構造の理論、Method 1〜3、確認集合 C・D・E、実データの研究コード・結果・事前に固定した計画・報告 |
+| [`research/paper1/`](research/paper1/) | 独立な評価器、実現可能性 LP、上界、Experiment A・B・C のコードと結果。旧研究の結果のうち現在のコードが読む 4 ファイルの写しは [`inputs/`](research/paper1/inputs/README.md) |
+| [`release/`](release/) | 基盤のコード：評価器、モデルの定数、Deep Sets、学習済みモデル、テスト 22 本（[README](release/README.md)）。旧研究から引き継ぎ、現在のコードがすべてこれを使う。書き換えない |
+| [`docs/tutorials/`](docs/tutorials/) | 修士A・B の教材（Markdown・Word・PDF・例題 8 本・図） |
+| [`reports/`](reports/) | 2026-11-07 の投稿前報告とリポジトリの整理の報告（その時点の記録。最新の判定は上の TCNS 投稿前監査） |
 | `thesis_inoue/`、`thesis_takekawa/` | 各学生の修士論文の原稿、実験、結果 |
+| [`vendor/`](vendor/) | 研究の開始時に受け取ったコード資産（原本） |
 
 ## 再現
 
@@ -51,27 +62,45 @@ git clone https://github.com/ss-lab-tut/2026_xun-shao_evaluation-guided.git
 cd 2026_xun-shao_evaluation-guided/release
 python -m venv .venv
 .venv/bin/pip install -r ../research/paper1/requirements.txt   # release/ の依存 + sympy（mpmath を含む）
-.venv/bin/python -m pytest -q                                 # 22 passed
+.venv/bin/python -m pytest -q                                 # 22 passed（基盤のコード）
 cd ..
 PY=release/.venv/bin/python
 $PY -m pytest -q research/paper1/tests                          # 12 passed
-$PY -m pytest -q research_extensions/paper1_strengthening/tests # 8 passed
+$PY -m pytest -q research_extensions/paper1_strengthening/tests # 11 passed（Method 3 第 3 版、Proposition 9）
 $PY docs/tutorials/examples/ex7_method3.py                      # 例題（全 8 本は教材の README）
-shasum -a 256 -c provenance/PAPER1_SUBMISSION_SHA256.txt        # 凍結した 54 ファイルの照合
 ```
 
-- 投稿候補原稿の数値・表・図は、保存済みの結果だけから `journal_candidate/tools/` で生成します（[原稿の README](research_extensions/paper1_strengthening/journal_candidate/README.md)）。
-- 事前登録研究の再現は `release/docs/reproduction.md`、Experiment A・B・C は `research/paper1/README.md` を見てください。
-
-## 研究記録と凍結結果
-
-- `provenance/PAPER1_SUBMISSION_SHA256.txt`：凍結原稿、その図、数値の根拠、生のログ、実行時のコード、事前登録の 54 ファイルのハッシュ。
-- 事前登録と、開封の前後の記録：`protocol/`、`release/docs/preregistration/`、`research_extensions/paper1_strengthening/experiments/*_protocol.md` と `results/c_*`・`p3_d_*`・`p36_*`。
-- 失敗した仮説と反例も記録として残しています（test の 0/8、確認集合 E の H4、`theory/counterexamples.md`）。
+- 原稿の数値・表・図は、保存済みの結果だけから `journal_candidate/tools/` で生成します（`make_numbers.py`、`make_figures.py`）。TCNS 版と Extended Version の組み立ては、それぞれの README にあります。
+- Experiment A・B・C は [`research/paper1/README.md`](research/paper1/README.md) を見てください。
+- 事前に固定した計画と開封の記録は `research_extensions/paper1_strengthening/experiments/*_protocol.md` と `results/c_*`・`p3_d_*`・`p36_*` にあります。失敗した仮説と反例も残しています（確認集合 E の H4、`theory/counterexamples.md`）。
 
 ## してはいけないこと
 
-- 凍結ハッシュ表にあるファイル（`manuscript/`、`results/`、`code_as_run/analysis/`、`protocol/`）を編集・移動する。
-- `release/` の中を整理し直す（引用用の成果物で、独自の履歴を持つ）。
-- 開封済みの test、評価済みの確認集合 C・D・E を新しい実験の確認に使う。失敗した確認の後に、新しい確認集合を作り直して成功を探す。
+- `release/` の中身を書き換える（現在の数値がこの評価器と定数に依存している）。
+- 評価済みの確認集合 C・D・E を新しい実験の確認に使う。失敗した確認の後に、新しい確認集合を作り直して成功を探す。
 - 保存済みの結果を上書きする。新しい計算は新しいファイル名に書く。
+- Extended Version を公開する、論文を投稿する、リポジトリを Public にする（いずれも共著者全員の承認の後）。
+
+## Historical Research Archive
+
+2026 年 7〜8 月の事前登録研究（旧題目 *Evaluation-Guided Design of Coordination Mechanisms for Distributed Energy Resources*、6 ページの原稿）は、現在の研究ではありません。その一次記録は、2026-11-09 に main から外し、Git の annotated tag に保存しました。
+
+- **タグ**：`paper1-pre-cleanup-2026-11`（コミット `73c547d`。外す直前の main）
+- **保存した内容**：旧原稿（`manuscript/`、7 ファイル）、結果と生のログ・モデル（`results/`）、実行時のコード（`code_as_run/`）、事前登録と変更記録（`protocol/`、`release/docs/preregistration/`）、凍結の記録と 54 ファイルの SHA-256 ハッシュ表（`provenance/`）、旧研究の実験スクリプトと再現手順（`release/experiments/`、`release/docs/reproduction.md`）
+
+取り出し方：
+
+```bash
+git fetch origin tag paper1-pre-cleanup-2026-11
+git worktree add ../paper1-archive paper1-pre-cleanup-2026-11   # 別のフォルダに、タグ時点の全体を取り出す
+cd ../paper1-archive
+git show paper1-pre-cleanup-2026-11:manuscript/main.tex | head # 1 ファイルだけ見る場合（取り出さずに）
+```
+
+凍結ハッシュ表の照合（取り出したフォルダで）：
+
+```bash
+shasum -a 256 -c provenance/PAPER1_SUBMISSION_SHA256.txt       # 54 個すべて OK
+```
+
+旧研究の再現手順は、取り出したフォルダの `release/docs/reproduction.md` にあります。片付けるときは `git worktree remove ../paper1-archive` を使ってください。
