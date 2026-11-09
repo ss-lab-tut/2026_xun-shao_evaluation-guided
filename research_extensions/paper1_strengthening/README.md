@@ -30,12 +30,12 @@
 | 投稿候補原稿 | 原稿の作成と監査（コミット ee9d027 時点） | `reports/paper1_final_*.md`、`paper1_venue_scope_check.md` |
 | Phase 3.7 | Method 3 第 3 版（前提の判定と、全候補の検証つきの退避）、完全な証明の補遺、文献と投稿規定の再確認 | `experiments/p37_method3_v3.py`、`reports/paper1_bib_venue_check_2026-11-07.md`、最上位の `reports/final_submission_readiness.md` |
 
-**現在の評価** は、リポジトリ最上位の [`reports/final_submission_readiness.md`](../../reports/final_submission_readiness.md) にあります。上の表の報告は、それぞれの時点の記録です。
+**現在の評価** は [`reports/paper1_tcns_submission_audit.md`](reports/paper1_tcns_submission_audit.md)（TCNS 投稿候補の投稿前監査、2026-11-08）にあります。上の表の報告と、リポジトリ最上位の `reports/final_submission_readiness.md` は、それぞれの時点の記録です。
 
 ## テスト
 
 ```sh
-release/.venv/bin/python -m pytest -q research_extensions/paper1_strengthening/tests   # 8 本、約 5 秒
+release/.venv/bin/python -m pytest -q research_extensions/paper1_strengthening/tests   # 11 本、約 5 秒
 ```
 
 ## 守ること

@@ -4,8 +4,8 @@
 
 - **状態**：投稿候補。**未投稿**。著者情報・資金・共著者全員の承認・リポジトリの URL は未確定（`main.tex` の `[ ... ]` の箇所）。
 - **題目**：Enforcement-Constrained Recommendation for Distributed Energy Resources: Exact Evaluation, Structure of the Optimal Split, and Verified Mechanism Construction
-- **想定する投稿先**：IEEE Trans. Energy Markets, Policy and Regulation（第一候補）、IEEE Trans. Control of Network Systems（代替）。判断の根拠は `../../../reports/final_submission_readiness.md`。
-- `manuscript/`（6 ページ）は 2026 年 7 月までの事前登録研究の凍結記録で、この原稿とは別物です。編集しません。
+- **想定する投稿先**：IEEE Trans. Control of Network Systems（第一候補。投稿用の版は `tcns/`）。判断の根拠は `../reports/paper1_submission_reassessment.md` と `../reports/paper1_tcns_submission_audit.md`。2026-11-07 より前の記録（`../../../reports/final_submission_readiness.md`）は T-EMPR を第一候補としていた。
+- 2026 年 7 月までの事前登録研究の 6 ページの原稿（旧 `manuscript/`）は、この原稿とは別物です。Git タグ `paper1-pre-cleanup-2026-11` に保存してあります（ルートの README の Historical Research Archive）。
 
 ## ファイル
 
