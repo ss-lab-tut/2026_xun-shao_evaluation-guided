@@ -1,4 +1,4 @@
-"""Figures of journal_candidate/main.tex from saved results (no experiment is run).
+"""Figures of the manuscript (tcns/body.tex) from saved results (no experiment is run).
   fig_gamma.pdf : a-priori bound Gamma (Corollary 3) against the realised gap of the balanced split,
                   relaxed problem, all environments with B nonempty (development + C + D, and E);
   fig_E.pdf     : confirmation set E, gap to solve_F of Method 2 and Method 3 per environment.
