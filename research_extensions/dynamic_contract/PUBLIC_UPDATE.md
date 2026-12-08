@@ -19,3 +19,17 @@ Bは、届けば放電される場合の割引地域厚生を最大化。どの�
 ## 再現
 
 同じディレクトリで OPENBLAS_NUM_THREADS=1 python public_update.py、続いて python audit_public.py。public_cells.csvが生成され、地域集計public_regions.csvを同梱。switchedは同じ物理状態のまま、正反対の通信証拠で宛先判断が変わる状態数。実測データや同時オンラインRLの収束試験ではない。
+
+## 再現と独立検算
+
+公開更新則の全12地域・各64地区・2通信条件・5方式（7,680行）を再実行し、地域集計CSVはコミット b991c620 のファイルとバイト単位で一致した。別検算では各地域から1地区（seed−96番）を取り、全方式・通信条件の120ケースについて全128状態を評価した。推薦・単価と家庭の学習方策の生成は元コードを使用し、評価側では潜在通信モード、ACK、受諾／拒否を直接列挙して遷移と報酬を再構成した。価値反復で計算した厚生の最大絶対差は9.27e−12円、全戸遵守からの最大逸脱利益の差は6.83e−13円。逸脱可能戸数は全120ケースで一致した。
+
+実行順は以下のとおり。最後の検算はpublic_cells.csvを使う。
+
+```sh
+OPENBLAS_NUM_THREADS=1 python public_update.py
+python audit_public.py
+OPENBLAS_NUM_THREADS=1 python independent_public_check.py
+```
+
+検査範囲は公開更新則の厚生・遵守評価。推薦先と単価の設計自体の独立再導出、旧論文の全定理、他の発展実験の全結果はこの検算の対象外。
