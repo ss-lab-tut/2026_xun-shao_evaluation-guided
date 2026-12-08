@@ -81,7 +81,7 @@ def tariff(m,margin):
         P=chain(m,~ask)
         v=np.linalg.solve(EYE-G*P,private(m,~ask,pay*0,i)+q*ask*margin)
         floor=r0[:,i]-r1[:,i]+G*((refuse-yes)@v)
-        pay[ask]=floor[ask]+margin
+        pay[ask]=(floor+margin)[ask]
     return np.clip(pay,0,55)
 
 

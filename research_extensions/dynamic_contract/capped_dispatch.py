@@ -11,7 +11,7 @@ CAP = 35.
 YES = np.ones(pub.N, bool)
 
 
-def design(model, initial, original_pay, mode, cap):
+def design(model, initial, original_pay, mode, cap, margin=MARGIN):
     pi = initial.copy()
     pay = original_pay.copy()
     blocked = np.zeros_like(model[-1], dtype=bool)
@@ -38,7 +38,7 @@ def design(model, initial, original_pay, mode, cap):
                 pi=new
             else:
                 raise RuntimeError('restricted planning failed')
-        pay=pub.tariff(pub.reduce_model(model,pi),MARGIN)
+        pay=pub.tariff(pub.reduce_model(model,pi),margin)
     raise RuntimeError('repair failed')
 
 

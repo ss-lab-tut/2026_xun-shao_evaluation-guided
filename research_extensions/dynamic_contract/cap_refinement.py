@@ -15,7 +15,9 @@ def prices(model, pi, margin):
     yes,no,_,r0,r1,_,_,q,_=m
     P=pub.chain(m,YES)
     F=np.linalg.inv(pub.EYE-pub.G*P)
-    pay=pub.tariff(m,margin)
+    target=margin[pub.IDX,pi] if isinstance(margin,np.ndarray) and margin.ndim==2 else margin
+    target=np.broadcast_to(target,pi.shape)
+    pay=pub.tariff(m,target)
     mu=np.zeros(pub.N); mu[[15,31]]=.5
     occ=(1-pub.G)*mu@F
     for i in range(4):
@@ -27,14 +29,14 @@ def prices(model, pi, margin):
         offset=r1[states,i]-r0[states,i]+delta@v
         slopes=np.eye(len(states))+(delta@F[:,states])*q[states]
         current=pay[states]
-        if current.max()<=CAP and np.min(offset+slopes@current)>=margin-1e-8:
+        if current.max()<=CAP and np.all(offset+slopes@current>=target[states]-1e-8):
             continue
-        sol=linprog(occ[states]*q[states],A_ub=-slopes,b_ub=offset-margin,
+        sol=linprog(occ[states]*q[states],A_ub=-slopes,b_ub=offset-target[states],
                     bounds=(0,CAP),method='highs')
         if sol.status==2: return None
         if not sol.success: raise RuntimeError(sol.message)
         pay[states]=sol.x
-        assert np.min(offset+slopes@sol.x)>=margin-2e-7
+        assert np.all(offset+slopes@sol.x>=target[states]-2e-7)
     return pay
 
 
@@ -48,7 +50,8 @@ def refine(model,initial,margin):
     while True:
         pay=prices(model,pi,margin)
         if pay is not None: break
-        constructed=pub.tariff(pub.reduce_model(model,pi),margin)
+        target=margin[pub.IDX,pi] if isinstance(margin,np.ndarray) and margin.ndim==2 else margin
+        constructed=pub.tariff(pub.reduce_model(model,pi),target)
         bad=(pi>0)&(constructed>CAP+1e-9)
         if not bad.any(): raise RuntimeError('no exclusion despite infeasibility')
         blocked[pub.IDX[bad],pi[bad]]=True
