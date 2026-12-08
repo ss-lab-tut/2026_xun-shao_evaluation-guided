@@ -1,0 +1,40 @@
+new regions False
+            welfare     kWh      paid  objection  learned_objection  refused  swap_days  idle_days
+mode                                                                                              
+clip       2364.540  30.748   839.177     22.333              9.083  153.417      0.000      0.000
+flat       2361.213  30.567  1069.845     31.250             13.750  193.250      0.000      0.000
+hold       2234.407  24.839   627.245      0.000              0.000    0.000      0.000     13.418
+reference  2375.458  31.408   885.733      0.000              0.000    0.000      0.000      0.000
+reroute    2248.315  25.438   647.704      0.000              0.000    0.000      4.265     11.351
+           max_gain  learned_gain  max_pay
+mode                                      
+clip         5.9437        2.3768  35.0000
+flat         6.4425        2.1563  35.0000
+hold         0.0000        0.0000  34.9969
+reference    0.0000        0.0000  47.1512
+reroute      0.0000        0.0000  34.9962
+hold 13.908 13.232 14.584
+clip -116.225 -123.304 -109.145
+flat -112.898 -119.554 -106.241
+reference -127.143 -134.483 -119.802
+new regions True
+            welfare     kWh      paid  objection  learned_objection  refused  swap_days  idle_days
+mode                                                                                              
+clip       2383.723  30.824   845.898     21.500              8.250  148.917      0.000      0.000
+flat       2379.193  30.581  1070.339     32.667             16.583  203.417      0.000      0.000
+hold       2242.493  24.387   615.105      0.000              0.000    0.000      0.000     14.416
+reference  2394.269  31.463   893.428      0.000              0.000    0.000      0.000      0.000
+reroute    2256.211  24.978   635.289      0.000              0.000    0.000      4.488     12.381
+           max_gain  learned_gain  max_pay
+mode                                      
+clip         6.5003        2.1057  35.0000
+flat         6.7238        2.3039  35.0000
+hold         0.0000        0.0000  34.9926
+reference    0.0000        0.0000  47.3081
+reroute      0.0000        0.0000  34.9979
+hold 13.718 12.855 14.58
+clip -127.513 -136.534 -118.492
+flat -122.982 -131.739 -114.226
+reference -138.059 -147.031 -129.087
+24-cell minimum conditional obedience advantage 3.914273999230682
+$SP/venv9/bin/python audit_cap.py  1.32s user 0.20s system 15% cpu 10.054 total

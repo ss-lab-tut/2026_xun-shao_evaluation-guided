@@ -1,0 +1,1 @@
+$SP/venv9/bin/python check34_lp_reinsert.py  $SP/pr9out/check34_cells.csv 108  6967.46s user 223.03s system 616% cpu 19:25.83 total

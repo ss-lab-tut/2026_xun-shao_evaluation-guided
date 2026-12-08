@@ -1,0 +1,9 @@
+date: 2026-12-08 15:14 JST
+host: macOS 14.4 arm64, 12 logical CPUs, Apple M3 Pro
+python 3.12.12
+numpy 2.5.5 (BLAS/LAPACK: Accelerate)
+scipy 1.18.1 (linprog method=highs)
+pandas 3.1.2
+env: OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+repo: ss-lab-tut/2026_xun-shao_evaluation-guided
+PR #9 base 2fdba00 / head aa7719d (detached worktree, read-only use)
