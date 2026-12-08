@@ -1,0 +1,298 @@
+{
+ "task1": {
+  "rows": 7680,
+  "model_array_max_abs_diff": 1.1102230246251565e-16,
+  "pi_mismatch": 0,
+  "pay_max_abs_diff_offered": 9.237055564881302e-14,
+  "learned_agents_mismatch": 0,
+  "welfare_max_abs_diff": 2.1316282072803006e-14,
+  "kWh_max_abs_diff": 2.220446049250313e-16,
+  "paid_max_abs_diff": 7.105427357601002e-15,
+  "obey_gap_max_abs_diff": 1.1368683772161603e-13,
+  "learned_gap_max_abs_diff": 1.1368683772161603e-13,
+  "count_mismatches": 0,
+  "offered_over_cap": {
+   "clip": 0,
+   "flat": 0,
+   "hold": 0,
+   "reference": 40657,
+   "reroute": 0
+  },
+  "max_offered": {
+   "clip": 35.0,
+   "flat": 35.0,
+   "hold": 34.99689327784441,
+   "reference": 47.30807113928698,
+   "reroute": 34.99792470926557
+  }
+ },
+ "task1_new_regions_mean": {
+  "clip": {
+   "welfare": 2383.7234,
+   "kWh": 30.8244,
+   "paid": 845.8982,
+   "obey_count": 21.5,
+   "learned_count": 8.25
+  },
+  "flat": {
+   "welfare": 2379.1931,
+   "kWh": 30.5811,
+   "paid": 1070.3388,
+   "obey_count": 32.6667,
+   "learned_count": 16.5833
+  },
+  "hold": {
+   "welfare": 2242.4932,
+   "kWh": 24.3875,
+   "paid": 615.105,
+   "obey_count": 0.0,
+   "learned_count": 0.0
+  },
+  "reference": {
+   "welfare": 2394.2694,
+   "kWh": 31.4634,
+   "paid": 893.4282,
+   "obey_count": 0.0,
+   "learned_count": 0.0
+  },
+  "reroute": {
+   "welfare": 2256.2107,
+   "kWh": 24.9783,
+   "paid": 635.2891,
+   "obey_count": 0.0,
+   "learned_count": 0.0
+  }
+ },
+ "task3": {
+  "cells": 768,
+  "binding_cells": 752,
+  "pi0_feasible_op_m6": 4,
+  "pi0_feasible_op_m0": 564,
+  "pi0_feasible_true_m6": 3,
+  "pi0_feasible_true_m0": 566,
+  "known_pi0_feasible_m0": 566,
+  "known_pi0_feasible_m6": 2,
+  "construct_equals_lp_min_payment_cells": 768,
+  "construct_vs_lp_max_abs_diff": 4.165165989888919e-09,
+  "repair_iterations_total": 2416,
+  "repair_iterations_where_lp_was_already_feasible": 9,
+  "cells_with_unnecessary_iteration": 9
+ },
+ "task4_full_scale": {
+  "reference": {
+   "operator_welfare": 2402.212974293096,
+   "true_welfare": 2394.269441973275,
+   "kWh": 31.463431799020963,
+   "paid": 893.428214573552,
+   "obey_homes": 0.0,
+   "learned_homes": 0.0,
+   "max_offer": 47.30807113928696,
+   "max_obey_gap": 0.0,
+   "max_learned_gap": 0.0
+  },
+  "reroute": {
+   "operator_welfare": 2264.5671789061153,
+   "true_welfare": 2256.210731171627,
+   "kWh": 24.978335487676564,
+   "paid": 635.2890528352115,
+   "obey_homes": 0.0,
+   "learned_homes": 0.0,
+   "max_offer": 34.997924709265575,
+   "max_obey_gap": 0.0,
+   "max_learned_gap": 0.0
+  },
+  "reroute_lppay": {
+   "operator_welfare": 2264.5671789061153,
+   "true_welfare": 2256.210731171627,
+   "kWh": 24.978335487676564,
+   "paid": 635.2890528352117,
+   "obey_homes": 0.0,
+   "learned_homes": 0.0,
+   "max_offer": 34.997924709265554,
+   "max_obey_gap": 0.0,
+   "max_learned_gap": 0.0
+  },
+  "hold": {
+   "operator_welfare": 2250.7549541596404,
+   "true_welfare": 2242.49316647482,
+   "kWh": 24.387478295738674,
+   "paid": 615.105025453944,
+   "obey_homes": 0.0,
+   "learned_homes": 0.0,
+   "max_offer": 34.992638352112444,
+   "max_obey_gap": 0.0,
+   "max_learned_gap": 0.0
+  },
+  "reinsert_m6": {
+   "operator_welfare": 2284.1623880404923,
+   "true_welfare": 2275.6438191972534,
+   "kWh": 25.774026956832724,
+   "paid": 664.1769061986092,
+   "obey_homes": 0.0,
+   "learned_homes": 0.0,
+   "max_offer": 35.00000000000181,
+   "max_obey_gap": 0.0,
+   "max_learned_gap": 0.0
+  },
+  "reinsert_kwh_m6": {
+   "operator_welfare": 2257.150175092086,
+   "true_welfare": 2249.99260189856,
+   "kWh": 26.327892527082174,
+   "paid": 715.324893441948,
+   "obey_homes": 0.0,
+   "learned_homes": 0.0,
+   "max_offer": 35.00000000000711,
+   "max_obey_gap": 0.0,
+   "max_learned_gap": 0.0
+  },
+  "reinsert_m0": {
+   "operator_welfare": 2395.09341092729,
+   "true_welfare": 2075.7697549954655,
+   "kWh": 13.89994655009832,
+   "paid": 289.2091411367563,
+   "obey_homes": 185.0,
+   "learned_homes": 113.33333333333333,
+   "max_offer": 35.00000000000013,
+   "max_obey_gap": 8.524574478406947,
+   "max_learned_gap": 5.8121305042230915
+  }
+ },
+ "task4_known_model": {
+  "known_reroute_m6": {
+   "welfare": 2255.971639430053,
+   "kWh": 24.936533310000314
+  },
+  "known_reinsert_m6": {
+   "welfare": 2274.3218641405106,
+   "kWh": 25.68685415749324
+  },
+  "known_reroute_m0": {
+   "welfare": 2388.181246793242,
+   "kWh": 31.018725616353223
+  },
+  "known_reinsert_m0": {
+   "welfare": 2388.273281616069,
+   "kWh": 31.024339185767023
+  },
+  "ub_truth_welfare": {
+   "welfare": 2395.1088777001637,
+   "kWh": 31.481842552487038
+  },
+  "ub_truth_kwh": {
+   "welfare": 2351.8731844045383,
+   "kWh": 31.913528277725415
+  }
+ },
+ "paired_region_differences_mean_lo_hi_min": {
+  "reinsert_m6-reroute:opW": [
+   19.595209134377495,
+   17.704293827194984,
+   21.486124441560005,
+   14.063950697724977
+  ],
+  "reinsert_m6-reroute:welfare": [
+   19.433088025626677,
+   17.561937347996963,
+   21.30423870325639,
+   14.421615964863122
+  ],
+  "reinsert_m6-reroute:kWh": [
+   0.795691469156159,
+   0.718413164792142,
+   0.8729697735201759,
+   0.5657536211401784
+  ],
+  "reinsert_kwh_m6-reroute:opW": [
+   -7.4170038140293855,
+   -11.17575962297479,
+   -3.6582480050839816,
+   -18.846568506905896
+  ],
+  "reinsert_kwh_m6-reroute:welfare": [
+   -6.218129273066173,
+   -9.960814091888762,
+   -2.475444454243583,
+   -17.568643702559257
+  ],
+  "reinsert_kwh_m6-reroute:kWh": [
+   1.3495570394056051,
+   1.242883791557904,
+   1.4562302872533062,
+   0.9874238009073864
+  ],
+  "reroute-hold:opW": [
+   13.812224746474499,
+   13.035419150748336,
+   14.589030342200662,
+   11.899193267230658
+  ],
+  "reroute-hold:welfare": [
+   13.717564696806411,
+   12.854657548200498,
+   14.580471845412324,
+   11.648783174597156
+  ],
+  "reroute-hold:kWh": [
+   0.5908571919378897,
+   0.5581965342702113,
+   0.623517849605568,
+   0.5094371219560507
+  ]
+ },
+ "task4_cells": {
+  "reinsert_m6_improved_cells": 331,
+  "restored_pairs_m6": 2556,
+  "reroute_below_hold_operator_cells": 10,
+  "reroute_below_hold_true_cells": 17,
+  "timeouts": {
+   "reinsert_m6_timeout": 0,
+   "reinsert_m0_timeout": 0,
+   "reinsert_kwh_m6_timeout": 0,
+   "known_reinsert_m0_timeout": 0,
+   "known_reinsert_m6_timeout": 0
+  },
+  "seconds_mean": 16.4098627337565,
+  "seconds_max": 46.869518756866455
+ },
+ "small_exact_mean": {
+  "unconstrained_W": 32.7163387890997,
+  "unconstrained_E": 0.6523080160638673,
+  "pi0_W": 32.7163387890997,
+  "pi0_E": 0.6425963816601755,
+  "binding_states_m6": 4.388888888888889,
+  "exact_W_m6": 29.41284632917656,
+  "exact_W_m6_E": 0.4911208340457317,
+  "exact_W_m6_lps": 223114.47222222222,
+  "exact_E_m6": 0.501470334916243,
+  "exact_E_m6_W": 28.835928360586024,
+  "reroute_W_m6": 28.779636313627098,
+  "reroute_E_m6": 0.47019346394174316,
+  "hold_W_m6": 28.734542505312717,
+  "hold_E_m6": 0.4661622305977891,
+  "reinsert_W_m6": 29.225768270711367,
+  "reinsert_E_m6": 0.48766281240873294,
+  "exact_W_m0": 32.42726355086115,
+  "exact_W_m0_E": 0.6266186696424884,
+  "exact_W_m0_lps": 784.0555555555555,
+  "exact_E_m0": 0.6358956213058853,
+  "exact_E_m0_W": 31.57412482691666,
+  "reroute_W_m0": 32.42726355086114,
+  "reroute_E_m0": 0.6266186696424884,
+  "hold_W_m0": 32.4254214084359,
+  "hold_E_m0": 0.6251606224499544,
+  "reinsert_W_m0": 32.42726355086114,
+  "reinsert_E_m0": 0.6266186696424884
+ },
+ "small_exact_binding": {
+  "n": 35,
+  "n_total": 36,
+  "reroute_equals_exact_m6": 21,
+  "reinsert_equals_exact_m6": 24,
+  "mean_gap_reroute_pct": 2.2780007016834065,
+  "max_gap_reroute_pct": 12.044469070348354,
+  "mean_gap_reinsert_pct": 0.6725840194064099,
+  "max_gap_reinsert_pct": 5.209452950735357,
+  "exact_m0_equals_unconstrained": 23,
+  "seconds_total": 14412.58805155754
+ }
+}

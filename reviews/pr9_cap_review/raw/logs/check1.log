@@ -1,0 +1,1 @@
+$SP/venv9/bin/python check1_reproduce.py  $SP/pr9out/check1_cells.csv  118.80s user 19.36s system 931% cpu 14.837 total

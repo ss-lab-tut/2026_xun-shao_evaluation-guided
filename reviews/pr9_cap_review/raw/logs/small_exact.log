@@ -1,0 +1,1 @@
+$SP/venv9/bin/python small_exact.py $SP/pr9out/small_exact.csv  9308.96s user 99.15s system 559% cpu 28:01.68 total
