@@ -1,0 +1,24 @@
+N = 14, k = 10:  p̄ = 1.1971, W_hand = 7.9791
+  σ_L = 0.462584, σ_H = 0.462584（定理 1：群によらない）, χ_L = -0.0589, χ_H = -0.0605
+  q = p_free(t_b) = 1.2397  →  B は空でない（q > p̄、命題 6）
+  均衡配分   t_b = 5.157:  F = +1.1710%
+  Method 3   t   = 5.157:  F = +1.1710%
+  1 次元探索 t   = 5.188:  F = +1.1710%
+  事前上界 Γ = 4.96e-08（手設計の厚生に対する比）、実際の損失 = 4.96e-08
+  Method 3（第 3 版）: M3・rule、W = +1.1709%、p* = 1.197104（50 桁 1.197104）≤ p̄、ちょうど k 台 = True
+
+N = 20, k = 4:  p̄ = 1.8568, W_hand = 9.5215
+  σ_L = 0.684762, σ_H = 0.684762（定理 1：群によらない）, χ_L = -0.0589, χ_H = -0.0605
+  q = p_free(t_b) = 1.8472  →  B は空（q ≤ p̄、命題 6）
+  均衡配分   t_b = 2.344:  F = +0.3564%
+  Method 3   t   = 2.232:  F = +0.3677%
+  1 次元探索 t   = 2.232:  F = +0.3677%
+  Method 3（第 3 版）: M3・repair、W = +0.3675%、p* = 1.856840（50 桁 1.856840）≤ p̄、ちょうど k 台 = True
+
+$PY docs/tutorials/examples/ex7_method3.py  1.29s user 0.11s system 87% cpu 1.586 total
+pfourLagH 0.46
+pfourDisp 106
+pfourRatio 1.29
+$PY make_numbers.py  0.09s user 0.01s system 93% cpu 0.109 total
+
+[exited with code 0]

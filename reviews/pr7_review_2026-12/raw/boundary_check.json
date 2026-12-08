@@ -1,0 +1,54 @@
+{
+ "0.85": {
+  "seed": 102,
+  "cell": 61,
+  "c_star": 40.45453021173421,
+  "pi_equal": true,
+  "dc=-0.01": {
+   "max_gain_original_best": 0.004691642311996702,
+   "max_gain_reviewer_vi": 0.004691642296734244
+  },
+  "dc=-1e-06": {
+   "max_gain_original_best": 4.691642345733271e-07,
+   "max_gain_reviewer_vi": 4.6914902895878186e-07
+  },
+  "dc=0.0": {
+   "max_gain_original_best": 0.0,
+   "max_gain_reviewer_vi": 0.0
+  },
+  "dc=1e-06": {
+   "max_gain_original_best": 0.0,
+   "max_gain_reviewer_vi": 0.0
+  },
+  "dc=0.01": {
+   "max_gain_original_best": 0.0,
+   "max_gain_reviewer_vi": 0.0
+  }
+ },
+ "0.5": {
+  "seed": 96,
+  "cell": 31,
+  "c_star": 39.682568321425485,
+  "pi_equal": true,
+  "dc=-0.01": {
+   "max_gain_original_best": 0.00937564042388317,
+   "max_gain_reviewer_vi": 0.009375640405806962
+  },
+  "dc=-1e-06": {
+   "max_gain_original_best": 9.37564095693233e-07,
+   "max_gain_reviewer_vi": 9.375458489557786e-07
+  },
+  "dc=0.0": {
+   "max_gain_original_best": 0.0,
+   "max_gain_reviewer_vi": 0.0
+  },
+  "dc=1e-06": {
+   "max_gain_original_best": 0.0,
+   "max_gain_reviewer_vi": 0.0
+  },
+  "dc=0.01": {
+   "max_gain_original_best": 0.0,
+   "max_gain_reviewer_vi": 0.0
+  }
+ }
+}

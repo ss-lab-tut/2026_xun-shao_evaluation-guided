@@ -1,0 +1,36 @@
+high-link probability 0.5
+          welfare      kWh       paid  obedience_count  learned_count  refused  switched
+mode                                                                                    
+fixed   2339.8078  28.2145   775.8914           0.0000         0.0000      0.0       0.0
+flat35  2331.1753  27.6987   969.4546          24.9167         5.5833    115.0       0.0
+flat45  2339.8078  28.2145  1269.6509           0.0000         0.0000      0.0       0.0
+oracle  2340.7695  28.2187   776.5706           0.0000         0.0000      0.0       0.0
+update  2339.8078  28.2145   775.8914           0.0000         0.0000      0.0       0.0
+        obedience_gap  learned_gap    maxpay
+mode                                        
+fixed         0.00000      0.00000  46.45707
+flat35        4.39021      1.77189  35.00000
+flat45        0.00000      0.00000  45.00000
+oracle        0.00000      0.00000  46.13513
+update        0.00000      0.00000  46.45707
+welfare difference 0.0 0.0 0.0
+oracle percentage 99.95891464975499
+high-link probability 0.85
+          welfare      kWh       paid  obedience_count  learned_count  refused   switched
+mode                                                                                     
+fixed   2315.1952  26.9338   739.5068             0.00           0.00     0.00     0.0000
+flat35  2361.2130  30.5670  1069.8453            31.25          13.75   193.25  1104.1667
+flat45  2375.4578  31.4078  1413.3500             0.00           0.00     0.00  1104.1667
+oracle  2376.1814  31.4286   886.6053             0.00           0.00     0.00  1107.8333
+update  2375.4578  31.4078   885.7326             0.00           0.00     0.00  1104.1667
+        obedience_gap  learned_gap    maxpay
+mode                                        
+fixed         0.00000      0.00000  46.45707
+flat35        6.44248      2.15632  35.00000
+flat45        0.00000      0.00000  45.00000
+oracle        0.00000      0.00000  46.74283
+update        0.00000      0.00000  47.15118
+welfare difference 60.262597018053384 58.71695097232234 61.80824306378443
+oracle percentage 99.96954657524067
+cases, max welfare and obedience-gap errors: 120 [9.23705556e-12 5.11590770e-13]
+( OPENBLAS_NUM_THREADS=1 $PY public_update.py && $PY audit_public.py && =1 $P)  4.09s user 0.03s system 19% cpu 20.917 total

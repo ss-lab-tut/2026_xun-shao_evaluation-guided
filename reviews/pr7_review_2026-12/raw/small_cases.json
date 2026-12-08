@@ -1,0 +1,166 @@
+{
+ "reach_hi085": {
+  "fresh": 0.5,
+  "after_ack": 0.7449999999999999,
+  "after_silence": 0.255
+ },
+ "reach_hi050": {
+  "fresh": 0.5,
+  "after_ack": 0.5,
+  "after_silence": 0.5
+ },
+ "cases": [
+  {
+   "seed": 96,
+   "cell": 0,
+   "hi": 0.5,
+   "model_maxdiff": 5.551115123125783e-17,
+   "planner_states_differ": 0,
+   "planner_Q_loss_of_theirs": 0.0,
+   "tariff_maxdiff_unclipped_vs_theirs": 7.815970093361102e-14,
+   "tariff_unclipped_min": 22.417593822685856,
+   "tariff_unclipped_max": 41.194115107049086,
+   "margin_check_min_max": [
+    5.999999999999947,
+    6.000000000000057
+   ],
+   "latent_vs_belief_home0_maxdiff": 2.2737367544323206e-13,
+   "br_value_maxdiff": 1.8474111129762605e-11
+  },
+  {
+   "seed": 96,
+   "cell": 0,
+   "hi": 0.85,
+   "model_maxdiff": 1.1102230246251565e-16,
+   "planner_states_differ": 0,
+   "planner_Q_loss_of_theirs": 0.0,
+   "tariff_maxdiff_unclipped_vs_theirs": 8.526512829121202e-14,
+   "tariff_unclipped_min": 22.49271158374697,
+   "tariff_unclipped_max": 41.9067036774931,
+   "margin_check_min_max": [
+    5.999999999999943,
+    6.000000000000043
+   ],
+   "latent_vs_belief_home0_maxdiff": 2.5579538487363607e-13,
+   "br_value_maxdiff": 1.708144736767281e-11
+  },
+  {
+   "seed": 97,
+   "cell": 1,
+   "hi": 0.5,
+   "model_maxdiff": 5.551115123125783e-17,
+   "planner_states_differ": 0,
+   "planner_Q_loss_of_theirs": 0.0,
+   "tariff_maxdiff_unclipped_vs_theirs": 7.105427357601002e-14,
+   "tariff_unclipped_min": 19.172656707028583,
+   "tariff_unclipped_max": 35.234846654304086,
+   "margin_check_min_max": [
+    5.999999999999957,
+    6.00000000000005
+   ],
+   "latent_vs_belief_home0_maxdiff": 3.410605131648481e-13,
+   "br_value_maxdiff": 1.8133050616597757e-11
+  },
+  {
+   "seed": 97,
+   "cell": 1,
+   "hi": 0.85,
+   "model_maxdiff": 1.1102230246251565e-16,
+   "planner_states_differ": 0,
+   "planner_Q_loss_of_theirs": 0.0,
+   "tariff_maxdiff_unclipped_vs_theirs": 7.105427357601002e-14,
+   "tariff_unclipped_min": 19.133066945028247,
+   "tariff_unclipped_max": 36.47904825518218,
+   "margin_check_min_max": [
+    5.999999999999959,
+    6.00000000000004
+   ],
+   "latent_vs_belief_home0_maxdiff": 2.8421709430404007e-13,
+   "br_value_maxdiff": 1.7763568394002505e-11
+  },
+  {
+   "seed": 101,
+   "cell": 5,
+   "hi": 0.5,
+   "model_maxdiff": 5.551115123125783e-17,
+   "planner_states_differ": 0,
+   "planner_Q_loss_of_theirs": 0.0,
+   "tariff_maxdiff_unclipped_vs_theirs": 5.3290705182007514e-14,
+   "tariff_unclipped_min": 20.405138168777512,
+   "tariff_unclipped_max": 43.387117477461715,
+   "margin_check_min_max": [
+    5.999999999999952,
+    6.000000000000043
+   ],
+   "latent_vs_belief_home0_maxdiff": 3.126388037344441e-13,
+   "br_value_maxdiff": 1.8388846001471393e-11
+  },
+  {
+   "seed": 101,
+   "cell": 5,
+   "hi": 0.85,
+   "model_maxdiff": 1.1102230246251565e-16,
+   "planner_states_differ": 0,
+   "planner_Q_loss_of_theirs": 0.0,
+   "tariff_maxdiff_unclipped_vs_theirs": 5.3290705182007514e-14,
+   "tariff_unclipped_min": 20.278354944286754,
+   "tariff_unclipped_max": 43.97594979390681,
+   "margin_check_min_max": [
+    5.999999999999966,
+    6.000000000000059
+   ],
+   "latent_vs_belief_home0_maxdiff": 1.9895196601282805e-13,
+   "br_value_maxdiff": 1.8104628907167353e-11
+  },
+  {
+   "seed": 107,
+   "cell": 11,
+   "hi": 0.5,
+   "model_maxdiff": 5.551115123125783e-17,
+   "planner_states_differ": 0,
+   "planner_Q_loss_of_theirs": 0.0,
+   "tariff_maxdiff_unclipped_vs_theirs": 4.973799150320701e-14,
+   "tariff_unclipped_min": 20.93762174083761,
+   "tariff_unclipped_max": 42.387353989946874,
+   "margin_check_min_max": [
+    5.999999999999957,
+    6.000000000000053
+   ],
+   "latent_vs_belief_home0_maxdiff": 3.694822225952521e-13,
+   "br_value_maxdiff": 1.84456894203322e-11
+  },
+  {
+   "seed": 107,
+   "cell": 11,
+   "hi": 0.85,
+   "model_maxdiff": 1.1102230246251565e-16,
+   "planner_states_differ": 0,
+   "planner_Q_loss_of_theirs": 0.0,
+   "tariff_maxdiff_unclipped_vs_theirs": 5.684341886080802e-14,
+   "tariff_unclipped_min": 20.887645017607507,
+   "tariff_unclipped_max": 43.17865363659132,
+   "margin_check_min_max": [
+    5.999999999999961,
+    6.000000000000053
+   ],
+   "latent_vs_belief_home0_maxdiff": 3.694822225952521e-13,
+   "br_value_maxdiff": 1.7678303265711293e-11
+  }
+ ],
+ "refuse_vs_miss_example": {
+  "state": 15,
+  "action": 1,
+  "next_comm_after_refuse": [
+   1
+  ],
+  "next_comm_after_miss": [
+   2
+  ],
+  "next_comm_after_accept": [
+   1
+  ],
+  "physical_marginal_refuse_eq_miss": true,
+  "reach_next_day_after_refuse": 0.7449999999999999,
+  "reach_next_day_after_miss": 0.255
+ }
+}

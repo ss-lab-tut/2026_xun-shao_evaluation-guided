@@ -1,0 +1,9 @@
+seedprobe.py (code/), estimated6 region welfare sum / committed regions.csv
+seed  numpy2.5.5     numpy2.1.3     committed
+75    2614.985696    2629.899090    2629.899090
+77    2630.984493    2636.592622    2636.592622
+85    2617.109024    2623.119346    2623.119346
+72    2644.045044    2644.045044    2644.045044
+Full study.py+audit.py under numpy 2.1.3: regions.csv max abs diff vs committed 9.09e-13.
+Under numpy 2.5.5 (Accelerate BLAS): seeds 75, 77, 85 differ (welfare up to 26.7 yen/region, nonobedient homes up to 14).
+public_update.py (one Generator per (seed,cell)) reproduces under numpy 2.5.5 to <=4.5e-13; integer columns identical.
