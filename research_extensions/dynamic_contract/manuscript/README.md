@@ -10,6 +10,9 @@ Use Python 3.12 with the supplied requirements. From this directory, with the ad
     python -m pip install -r requirements.txt
     python experiment.py
     python matched.py
+    python attribution.py
+    python exact_ack.py
+    python verify_exact.py
     python checks.py
     python analysis.py
     pdflatex main.tex
@@ -23,4 +26,8 @@ A owns fixed-policy incentive feasibility and the all-state household audits. B 
 
 ## Author decisions before external submission
 
-Confirm target venue and corresponding author, full author order, contributions, affiliations, funding and competing interests. Review the assisted-generation disclosure and the overlap with Paper 1, including any parallel submissions. Confirm the supplement distribution arrangement for this private repository and author approval of the final proofs, numbers and cover letter. The institutional and authorship declarations require the authors' own information. For a longer journal article, the unresolved comparison is the gap to globally optimal joint dispatch and payments on ACK-informative districts. The exact result in this manuscript is for a fixed dispatch policy only.
+Confirm target venue and corresponding author, full author order, contributions, affiliations, funding and competing interests. Review the assisted-generation disclosure and the overlap with Paper 1, including any parallel submissions. Confirm the supplement distribution arrangement for this private repository and author approval of the final proofs, numbers and cover letter. The institutional and authorship declarations require the authors' own information. The reduced ACK benchmark now gives exact deterministic stationary optima. Full four-home joint optimality is unresolved.
+
+## Exact and attribution panels
+
+The 32 paired small districts use one stress regime and two active homes. exact_ack.csv records both link regimes, the best ACK-blind recipient policy with ACK-aware prices, all-optimal forced state indices, and a witness policy. State number is four times the link memory plus two times the first home's usable reserve plus the second home's reserve. Numbers in attribution.csv count distinct public states within the 1,536 confirmation districts. price_saved imposes both an excessive initial and final constructed price at a retained recipient. saved_old_changed additionally requires a changed initial recipient under permanent exclusion. These counts are unweighted. verify_exact.py cross-checks selected optima using independently formulated binary action and continuous price/value constraints, on shared physical transitions. Neither benchmark is a four-home global optimality certificate.
