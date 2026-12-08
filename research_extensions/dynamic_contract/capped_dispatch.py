@@ -1,4 +1,4 @@
-"""Policy repair with a binding tariff ceiling. Rows are exact discounted cell audits."""
+"""Original permanent-exclusion baseline; use cap_refinement.py for LP-first repair."""
 import csv
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
