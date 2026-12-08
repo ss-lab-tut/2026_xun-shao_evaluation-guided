@@ -1,0 +1,4 @@
+stress zero E17 no_certified_mechanism None None hand_certified False
+cpu 118.99654000000001
+/private/tmp/claude-501/s/092724728660/scratchpad/venv/bin/python   119.14s user 0.27s system 99% cpu 1:59.57 total
+p37_method3_v3.json: 0 differences vs committed (timing fields excluded)
