@@ -1,0 +1,50 @@
+prior failures        welfare   follow  pass95  signal_gain  obey_gap
+mode                                                  
+1     3.523564  0.01044     0.0     0.014475   1.41876
+2     4.117887  0.84697     0.8     0.065800   0.27457
+3     4.220299  0.98951     1.0     0.029590   0.00000
+4     4.220299  0.98951     1.0     0.029590   0.00000
+5     4.220299  0.98951     1.0     0.029590   0.00000
+           min      max
+mode                   
+1     0.009875  0.01085
+2     0.275975  0.99015
+3     0.988675  0.99015
+4     0.988675  0.99015
+5     0.988675  0.99015
+fresh        welfare    follow    pass95  signal_gain  obey_gap
+mode                                                     
+1     4.147284  0.885783  0.890625     0.028907  0.156345
+2     4.150142  0.889832  0.895833     0.028893  0.148825
+3     4.220461  0.989433  1.000000     0.030522  0.000000
+4     4.220461  0.989433  1.000000     0.030522  0.000000
+5     4.220461  0.989433  1.000000     0.030522  0.000000
+           min       max
+mode                    
+1     0.009650  0.990575
+2     0.009950  0.990575
+3     0.988375  0.990575
+4     0.988375  0.990575
+5     0.988375  0.990575
+release minus baseline welfare 0.07317664100430056 [0.04321922 0.10313406]
+release minus baseline follow 0.10365026041666665 [0.06127685 0.14602367]
+release minus baseline obey_gap -0.15634479166666668 [-0.22002163 -0.09266795]
+dominated export test: fraction home 2 rejects negative.csv homes_learn
+1    0.98939
+2    0.98939
+3    0.98939
+dtype: float64
+dominated export test: fraction home 2 rejects release_negative.csv homes_learn
+4    0.98939
+dtype: float64
+initial 10k dominated rejection negative.csv homes_learn
+1    0.947208
+2    0.947206
+3    0.932460
+dtype: float64
+initial 10k dominated rejection release_negative.csv homes_learn
+4    0.93246
+dtype: float64
+initial 10k dominated rejection default_negative.csv homes_learn
+5    0.053302
+dtype: float64
