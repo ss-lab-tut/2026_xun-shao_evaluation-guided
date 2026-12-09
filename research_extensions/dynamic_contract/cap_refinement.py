@@ -9,14 +9,18 @@ import public_update as pub
 from capped_dispatch import CAP, YES, models
 
 
-def prices(model, pi, margin):
+def prices(model, pi, margin, initial_distribution=None):
     """A fixed policy is feasible iff all four independent price systems are feasible."""
     m=pub.reduce_model(model,pi)
     yes,no,_,r0,r1,_,_,q,_=m
     P=pub.chain(m,YES)
     F=np.linalg.inv(pub.EYE-pub.G*P)
-    pay=pub.tariff(m,margin)
-    mu=np.zeros(pub.N); mu[[15,31]]=.5
+    target=margin[pub.IDX,pi] if isinstance(margin,np.ndarray) and margin.ndim==2 else margin
+    target=np.broadcast_to(target,pi.shape)
+    pay=pub.tariff(m,target)
+    mu=initial_distribution
+    if mu is None:
+        mu=np.zeros(pub.N); mu[[15,31]]=.5
     occ=(1-pub.G)*mu@F
     for i in range(4):
         states=np.flatnonzero(pi==i+1)
@@ -27,18 +31,18 @@ def prices(model, pi, margin):
         offset=r1[states,i]-r0[states,i]+delta@v
         slopes=np.eye(len(states))+(delta@F[:,states])*q[states]
         current=pay[states]
-        if current.max()<=CAP and np.min(offset+slopes@current)>=margin-1e-8:
+        if current.max()<=CAP and np.all(offset+slopes@current>=target[states]-1e-8):
             continue
-        sol=linprog(occ[states]*q[states],A_ub=-slopes,b_ub=offset-margin,
+        sol=linprog(occ[states]*q[states],A_ub=-slopes,b_ub=offset-target[states],
                     bounds=(0,CAP),method='highs')
         if sol.status==2: return None
         if not sol.success: raise RuntimeError(sol.message)
         pay[states]=sol.x
-        assert np.min(offset+slopes@sol.x)>=margin-2e-7
+        assert np.all(offset+slopes@sol.x>=target[states]-2e-7)
     return pay
 
 
-def refine(model,initial,margin):
+def refine(model,initial,margin,initial_distribution=None):
     yes,_,miss,_,w,q=model
     T=miss+q[:,:,None]*(yes-miss)
     R=w[:,:1]+q*(w-w[:,:1])
@@ -46,9 +50,10 @@ def refine(model,initial,margin):
     pi=initial.copy()
     blocked=np.zeros_like(valid)
     while True:
-        pay=prices(model,pi,margin)
+        pay=prices(model,pi,margin,initial_distribution)
         if pay is not None: break
-        constructed=pub.tariff(pub.reduce_model(model,pi),margin)
+        target=margin[pub.IDX,pi] if isinstance(margin,np.ndarray) and margin.ndim==2 else margin
+        constructed=pub.tariff(pub.reduce_model(model,pi),target)
         bad=(pi>0)&(constructed>CAP+1e-9)
         if not bad.any(): raise RuntimeError('no exclusion despite infeasibility')
         blocked[pub.IDX[bad],pi[bad]]=True
@@ -72,7 +77,7 @@ def refine(model,initial,margin):
         if not mask.any(): break
         s,a=np.unravel_index(np.where(mask,adv,-np.inf).argmax(),adv.shape)
         trial=pi.copy();trial[s]=a
-        newpay=prices(model,trial,margin)
+        newpay=prices(model,trial,margin,initial_distribution)
         if newpay is None: tried.add((s,a))
         else:
             pi,pay=trial,newpay

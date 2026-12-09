@@ -1,0 +1,10 @@
+Dear Editor,
+
+Please consider “Acknowledgment-Aware Battery Dispatch with Capped Dynamic Compensation” for publication. The paper examines a distributor that must decide which household battery to call when a received request can be refused and an undelivered request can be mistaken for a refusal. The public communication outcome changes both the next recommendation and the private value of retaining energy.
+
+The paper gives an exact linear feasibility test for capped prices under a specified recommendation policy and uses it within a bounded dispatch search. Controlled synthetic experiments distinguish the value of predictive acknowledgments from the smaller improvement due to joint price feasibility and recipient reselection. An exhaustive two-home benchmark identifies states where an optimal solution must change the recipient, and quantifies the remaining welfare gap. We also report where a more aggressive uncertainty-based margin fails to implement universal compliance.
+
+The reproducibility materials include the full specification of the generator, paired region results and scripts for the figures and household incentive checks.
+
+Sincerely,
+[Corresponding author]

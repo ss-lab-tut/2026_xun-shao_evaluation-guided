@@ -1,0 +1,126 @@
+\documentclass[journal]{IEEEtran}
+\usepackage{amsmath,graphicx}
+\title{Acknowledgment-Aware Battery Dispatch with Capped Dynamic Compensation}
+\author{Manuscript for author review}
+\begin{document}
+\maketitle
+\begin{abstract}
+An aggregator can use today's transmission outcome to decide which battery to request tomorrow. This update also changes the household's future opportunities to earn compensation. We couple a public acknowledgment update with a long-horizon household incentive test under a hard unit-price cap. A linear feasibility test determines whether state-dependent prices can support a fixed recommendation policy. A bounded search uses the test to repair dispatch. Across 24 synthetic regions of 256 homes, informative acknowledgments increased delivery from 23.88 to 27.01 kWh per normalized day at a common cap of 35 yen/kWh. The paired welfare gain was 34.17 yen/day and vanished when acknowledgments had no predictive value. A five-yen incentive margin produced no profitable deviation in either of two disjoint 24-region samples. An uncertainty-based margin delivered more energy but failed to preserve the same household result.
+Two-home enumeration finds that bounded re-entry closes 4.46\% of the remaining welfare gap to exact joint dispatch and pricing.
+\end{abstract}
+\begin{IEEEkeywords}Demand response, battery dispatch, dynamic incentives, communication acknowledgments.\end{IEEEkeywords}
+\section{Introduction}
+Consider a distributor that can ask one of four households to deliver one unit of energy today. A failure to deliver has two distinct meanings. A household may receive the request and decline because tomorrow's demand makes its battery valuable. Alternatively, the request may never arrive. A received request provides evidence about the link even when the household refuses. Treating these outcomes alike changes what the operator expects to deliver tomorrow and what a home expects to earn by keeping its battery today.
+
+We study a contract that commits to a public rule for interpreting this evidence. Both parties can compute how today's decision affects future recommendations. A maximum unit price introduces a further constraint. When a dispatch rule appears to require excessive compensation, the operator can redistribute payments across future states or change whom it asks. Removing a recipient as soon as one candidate price exceeds the cap can sacrifice supply even when another payment schedule supports the same dispatch.
+
+Prior work on lossy feedback identifies packet acknowledgment as an information constraint on the controller \cite{link}. Here the controlled endpoint also values its retained energy and can refuse a received instruction. Demand response mechanism design addresses payments, baseline incentives and strategic consumption \cite{muth}. Dynamic mechanisms account for future allocations and payoffs \cite{pivot}. Sequential incentive design uses payments to influence a decision-making agent \cite{savas}. We specialize these ideas to a unit of battery energy and a publicly observed communication outcome. Neely optimizes a function of time-average utilities subject to participation constraints using common randomness and an online Lyapunov rule \cite{neely}. Here the action changes the next reserve and public belief. We evaluate conditional incentives over the resulting discounted trajectory. General correlated equilibria in stochastic games accommodate richer strategic interactions \cite{solan}. Our question concerns each household's best response after any public state, given a committed operator. We distinguish economic feasibility from the ability of a finite-data agent to implement the intended behavior.
+\section{Physical and communication model}
+A region contains 64 independent four-home districts. Each district may request one export per day. A battery has either zero or one usable AC kWh. The public state records four battery indicators, a binary district stress indicator and one of four link-memory states. These 128 states are observable to the operator and homes. Increasing region size replicates coupled allocation problems within districts. There are no interdistrict transfers.
+
+Stress moves to the high state with probability 0.24 after a low day and 0.77 after a high day. For each home and stress row the base demand probability is drawn uniformly from $[0.10,0.35]$. High-stress demand receives an additional 0.22. Recharge probability starts from a uniform draw on $[0.32,0.68]$ and is multiplied by 0.35 in the high state. The avoided purchase price is drawn once per home uniformly from $[28,45]$ yen/kWh. Conditional on stress, local events are independent across homes. Retained energy serves local demand when it occurs. After local use or export an empty battery can recharge. Export costs two yen in wear. Regional service is worth 28 yen on low-stress days and 52 yen on high-stress days. Welfare sums avoided purchases and service value less wear. Payments enter household and operator accounts with opposite signs.
+
+A hidden link class persists for two days and is drawn anew with equal prior probabilities for each block. Two homes belong to each recipient class. Delivery probability is $h$ for the favored class and $1-h$ otherwise. The first day's observed delivery or non-delivery changes the class posterior. At $h=0.85$, the next-day success probabilities for the same class after receipt and non-receipt are $0.85^2+0.15^2=0.745$ and $2(0.85)(0.15)=0.255$. A received refusal has the first posterior and retains the battery. The operator can distinguish these outcomes reliably. With $h=0.5$, the posterior has no operational value.
+\section{Policy and price design}
+Write $\pi(s)$ for the home requested in state $s$, with zero denoting no request. The operator initially solves the estimated discounted welfare problem assuming compliance, using discount factor $\gamma=0.95$. Delivery is stochastic in both reward and transition. For fixed $\pi$ let $P_\pi$ denote the all-comply transition matrix. Let $r_i$ be home $i$'s expected private return before compensation and let $D_i$ insert prices into states where home $i$ is asked, weighting by delivery probability. A home receives its price only after supplying energy. Its discounted compliance value is
+\begin{equation} V_i=(I-\gamma P_\pi)^{-1}(r_i+D_it_i). \end{equation}
+Here $t_i$ lists prices only for states assigned to home $i$. Write $u^1_i,u^0_i$ for immediate private returns excluding payment after acceptance and refusal, and $P_s^1,P_s^0$ for the corresponding next-state distributions conditional on receipt. The conditional advantage of acceptance is
+\begin{equation} g_i(s)=u^1_i(s)-u^0_i(s)+t_i(s)+\gamma(P_s^1-P_s^0)V_i . \end{equation}
+Both transitions retain evidence of delivery. Battery state and subsequent opportunities can differ between responses.
+
+\textit{Proposition.} For a fixed public policy and known finite model, capped prices supporting compliance in every state exist exactly when $0\leq t_i\leq C$ and $g_i(s)\geq0$ are feasible for every requested home and state with positive delivery probability. Replacing zero by $m_i(s)\geq0$ characterizes feasibility of that specified conditional margin.
+
+\textit{Proof.} Discounting makes the inverse in (1) well defined. Substitution into (2) makes every inequality affine in prices. A profitable conditional one-stage refusal contradicts all-state optimality. Conversely, if every conditional comparison favors acceptance, the compliance value satisfies the household's Bellman optimality equation with the other homes fixed. Its discounted contraction has a unique fixed point, so repeated unilateral deviations cannot improve value. Each home's payments enter only its own payoff under fixed dispatch, permitting independent feasibility checks. The margin variant follows by replacing the right-hand sides. This result is conditional on the model used in the test.
+
+The algorithm tries a constructed price schedule first. If its prices or margins fail, it solves the bounded linear system, minimizing expected discounted expenditure where a replacement is needed. If no vector works, it blocks state--recipient pairs identified by the construction and replans. Once feasible, it tries up to five previously blocked pairs with positive welfare advantage, checking all prices after each proposed change. A feasible improvement is retained. Feasibility is exact for fixed dispatch up to numerical tolerance. The search over dispatch policies is heuristic and provides no local or global optimality guarantee.
+For implementation, let $\Delta P_i$ collect their conditional transition differences. With $F=(I-\gamma P_\pi)^{-1}$, the complete matrix of private marginal incentives is
+\begin{equation}
+ H_i=I+\gamma\Delta P_i F D_i .
+\end{equation}
+The off-diagonal entries quantify how a payment made in one future state changes the willingness to supply in another. A scalar threshold checked separately at each requested state therefore misses a design degree of freedom. A feasible replacement solves $H_it_i\geq m_i-b_i$, where $b_i$ contains the immediate private return differences plus $\gamma\Delta P_i F r_i$. For expected payment the weight on each price is its discounted occupancy multiplied by its receipt probability. States of zero occupancy still carry obedience constraints. This distinction matters when auditing deviations from states not visited under the initial distribution.
+
+Consider a candidate re-entry at a single state. Let $V$ be the current welfare value and suppose the new action has positive Bellman advantage when evaluated at $V$. If all other actions are unchanged, $T_{\rm new}V\geq V$ componentwise, where $T_{\rm new}$ is the new policy evaluation operator. Monotonicity and discounting imply $V_{\rm new}\geq V$. Rechecking all household price constraints before accepting this move preserves feasibility in the design model. The argument does not bound the loss from untested moves or offset physical-model estimation error.
+
+\section{Learning and evaluation}
+The operator and household-side models use independent stratified samples of 480 Bernoulli observations per probability, estimated as $(1+n_{\rm success})/482$. The household-side draw supplies one estimated model shared across the four response calculations in a district. Both parties know the link law and observe reserves. Communication learning is a Bayesian update under that law. Each home uses policy iteration on its estimated model to compute a best response to otherwise complying neighbors. We assemble these responses, then audit the profile against repeated unilateral deviations under the generating model. We separately audit the all-comply profile. A profitable deviation means the largest discounted gain over all states exceeds $10^{-7}$ yen.
+
+The main design uses a five-yen conditional margin selected in earlier integer-grid development experiments. A matched control uses the same estimator, cap, margin and repair budget but keeps the link posterior at its prior during planning. Execution and household audit use the actual link law. A flat-price control retains the unconstrained recommendation and pays 35 yen. A welfare upper bound uses the generating model, assumes compliance and relaxes the price constraint.
+
+We also test margins based on estimated uncertainty. For demand probability $d_i(z)$, recharge probability $r_i(z)$, local price $c_i$ and stress matrix $J$, an isolated retained-energy value satisfies
+\begin{align}
+ v_i(z)={}&d_i(z)c_i+\gamma(1-d_i(z))(1-r_i(z))\nonumber\\
+ &{}\times\sum_{z'}J_{zz'}v_i(z').
+\end{align}
+We draw 64 bootstrap parameter vectors from fitted binomial models, solve this two-state system and use five times the estimated standard deviation clipped to $[4,6]$ yen. The proxy omits future dispatch competition and supplies no coverage guarantee. Matched controls use the district mean margin, shuffle home labels within districts, or apply four yen uniformly.
+
+The synthetic generator permits exact all-state counterfactual responses and a controlled change in link information. Seeds 144--167 provide the first informative-link comparison. Seeds 168--191 provide a second comparison with matched uncertainty controls. The no-information check reuses seeds 144--155. Intervals are two-sided 95\% paired Student intervals across regions, descriptive across multiple contrasts. Daily quantities are normalized discounted expected totals with initial batteries full, equally likely initial stress states and no previous outcome.
+\section{Results}
+\begin{figure*}[t]\centering\includegraphics[width=.85\textwidth]{results.pdf}
+\caption{Left, paired welfare gain from acknowledgments at a common five-yen margin. Right, homes whose separately fitted responses admitted a profitable deviation among the 6,144 homes in the confirmation set.}\end{figure*}
+\begin{table}[t]\centering\caption{Informative link, 24 regions. Means per normalized day. Last column counts homes with a profitable deviation from universal compliance across all regions.}
+\begin{tabular}{lrrrr}\hline
+Method & Welfare (yen)& kWh & Paid (yen)& Homes\\\hline
+Fixed posterior, margin 5&2264.46&23.88&587.37&0\\
+Updated posterior, margin 5&2298.62&27.01&672.28&0\\
+Updated, adaptive margin&2318.83&27.88&677.37&0\\
+Flat price 35&2373.26&30.53&1068.68&820\\
+Relaxed welfare oracle&2389.86&31.49&889.81&0\\\hline
+\end{tabular}\end{table}
+Updating the posterior increases welfare by 34.17 yen/day (interval 32.88 to 35.45) and delivery by 3.13 kWh/day (3.08 to 3.18). Payments increase by 84.91 yen/day. The improvement concerns service and welfare under a unit-price cap. An additional daily expenditure budget would change the design problem. With an uninformative link, the two five-yen policies yield identical outcomes in all twelve matched regions.
+
+To separate posterior information from contract repair, two stronger controls receive the same ACK and use the same five-yen margin. The first idles whenever a constructed price exceeds the cap. The second permanently excludes the candidate and reoptimizes the remaining dispatch. Both pass both household audits in all 24 regions. Relative to idling, joint price feasibility and bounded re-entry add 14.41 yen/day (13.83 to 14.98) and 0.64 kWh/day. Relative to permanent exclusion, the gains shrink to 2.63 yen/day (2.34 to 2.92) and 0.113 kWh/day (0.101 to 0.126), at 4.09 yen/day additional payout. The full 3.13 kWh/day information gain cannot be attributed to the price solver.
+
+Paying the full cap delivers more energy and welfare on average. It leaves 820 homes with a profitable deviation from universal compliance. Auditing the fitted household profile still finds 317 homes that could improve. An operator willing to tolerate strategic refusal would face a different design objective.
+\begin{table}[t]\centering\caption{Second informative-link set, 24 regions. All five methods have zero objections to universal compliance under the true model. Last column audits the fitted profile.}
+\begin{tabular}{lrrr}\hline
+Margin rule & Welfare (yen/day)& kWh/day & Objecting homes\\\hline
+Constant 5 &2296.93&27.04&0\\
+Adaptive &2316.71&27.90&1\\
+District mean &2315.34&27.83&5\\
+Shuffled labels &2318.61&27.98&6\\
+Constant 4 &2324.65&28.24&11\\\hline
+\end{tabular}\end{table}
+On the first set the adaptive margin improved welfare by 20.21 yen/day relative to five yen with zero objections. On the second set its gain was 19.78 (18.10 to 21.46), yet one household in seed 172 refused in 18 states. Its largest gain from changing its fitted policy was 2.76 discounted yen. Universal compliance remained a true-model best response. A contract can be economically feasible while finite-data responses fail to implement it.
+
+The adaptive rule beat its district mean by 1.38 yen/day (0.57 to 2.19) but yielded 1.90 less than shuffled labels (0.98 to 2.83 less). Shuffling generated six objecting homes. Four yen gained still more welfare and yielded eleven objecting homes. Lowering conservatism explains part of the improvement. These comparisons do not establish that assigning uncertainty to the corresponding home maximizes welfare. Among the tested confirmation rules, five yen met both zero-objection criteria.
+
+\subsection{Which decisions did the price test change?}
+We replayed all 1,536 confirmation districts (seeds 168--191, 64 districts each) using each operator's estimated dynamics, its initial welfare-maximizing policy, the 35-yen cap and the five-yen advantage requirement. In 89 districts the initial constructed prices passed directly. In seven further districts the construction exceeded the cap, yet solving for prices supported the entire original policy. For example, in region 170, district 63, the constructed price for home 4 in state 17 was 35.0082 yen. A capped schedule paid 35.0000 there and preserved every recommendation. In the remaining 1,440 districts the full fixed-policy price system was infeasible. At least one decision had to change to retain the margin. This alone does not determine which decision or require service in any particular state.
+
+We traced the 29,594 initial state--recipient pairs whose constructed prices exceeded the cap. The revised procedure kept the same recipient in 1,040, switched to another home in 6,961, and idled in 21,593. To isolate a direct pricing effect, we reapplied the original price construction to the \emph{final} policy. In 19 of the 1,040 retained pairs (18 districts), this construction still exceeded the cap, the joint price schedule passed, and permanent exclusion had changed the original recipient. Seven of these pairs belonged to completely preserved policies. In the remaining 1,021 retained cases, changes elsewhere made the final constructed price fit at the state in question. Crediting the price LP with directly rescuing all 1,040 would overstate its role. These are public-state counts, not occupancy-weighted events or unique households.
+
+\subsection{Exact benchmark with informative acknowledgments}
+To obtain a joint reference solution we retained two homes, one per link class, and held stress fixed within each district (16 low- and 16 high-stress draws, seeds 200--231). All models in this comparison know the generated physical probabilities. Reserve use, recharge, conditional refusal, public memory, discounting, cap and five-yen margin follow the district model. The initial state has full batteries and a fresh link block. Two reserve indicators and four memory states give 16 states. With both homes full there are three actions, with exactly one full there are two, and with both empty only idling is possible. Across four memory states there are $(3\cdot2\cdot2\cdot1)^4=20{,}736$ deterministic stationary policies.
+
+We evaluated every policy's all-comply welfare and tested price feasibility in descending welfare order, stopping when welfare fell below a feasible incumbent by more than $10^{-8}$ yen/day. The reference feasibility oracle uses private state values and prices as separate variables in the Bellman equalities and conditional incentive inequalities. It uses a necessary row-wise bound to discard impossible schedules. All candidates tied within tolerance are retained. A separate mixed-integer formulation with binary dispatch and continuous prices and continuation values reproduced the enumeration optimum within two millionths of a yen/day on seeds 200, 201, 205, 213 and 231. Both formulations share the physical transition kernels. This establishes the joint optimum for deterministic stationary dispatch and continuous public-state prices in this reduced model. Randomized or more history-dependent contracts constitute a larger class.
+
+\begin{table}[t]\centering\caption{Known-model two-home districts at $h=0.85$. Values are mean welfare in yen per normalized district-day. Binding means no capped schedule supports the initial policy with the required margin.}
+\begin{tabular}{lrrr}\hline
+Method & All 32 & Binding 14 & ACK-useful 23\\\hline
+Permanent exclusion &17.573&14.502&18.574\\
+Price test and bounded re-entry &17.582&14.524&18.587\\
+Exact joint optimum &17.789&14.995&18.874\\\hline
+\end{tabular}\end{table}
+To measure operational use of the ACK, we also optimized over all policies that prescribe the same second-day recipient for a given reserve vector across all three second-day memory states. We kept the same physical link law and allowed state-dependent prices in both searches. ACK-dependent dispatch strictly improved the attainable welfare in 23 of 32 districts, by 0.437 yen/day on average within those 23. Both heuristics attained the exact optimum in 18 of these 23. In the complete panel they each reached it in 27 of 32, including nine of the 14 binding cases. The proposed procedure closed only 4.46\% of the aggregate welfare gap from permanent exclusion to the exact solution. Its largest remaining gap was 17.00\% of optimum (seed 231).
+
+We also reran the exact comparison with $h=0.5$ on the same physical draws. Five districts still benefited from allowing the second-day dispatch to depend on memory, even though receipt no longer predicted future link quality. Public history expands the set of contingent contracts. Thus the exact restricted-policy comparison measures the value of allowing history-dependent dispatch, which can include more than prediction. In 18 districts the strict gain appeared only at $h=0.85$. This control differs from the earlier comparison between two planners' link estimates.
+
+For each originally requested state we asked if \emph{every} welfare-optimal feasible policy must choose another home there. If any optimizer could keep the original home or idle, we did not count the state. At $h=0.85$ this test found eight states in six districts, including four states in two of the 23 ACK-useful districts. For example, in seed 213 all optimizers exchange recipients in states 3, 7 and 11, the full-reserve states with fresh memory or evidence favoring either class. Their welfare is 13.069 yen/day, against 12.195 for bounded re-entry and 12.152 for permanent exclusion. This establishes the necessity of particular exchanges for optimal welfare in the reduced model. In the four-home confirmation districts we report actual exchanges and policy-level necessity only.
+
+\section{Limitations and conclusion}
+If a return acknowledgment can itself be lost, the operator needs another observation likelihood and the household audit must reflect the resulting asymmetry. A binary reserve represents the opportunity cost of saving one energy increment. It omits inverter dynamics, power flow and continuous degradation. District replication measures regional totals under heterogeneity but excludes region-wide competition. Training samples are stratified and independent and the operator commits throughout evaluation. The results do not establish simultaneous online convergence, universal sufficiency of five yen, or field performance.
+
+Under these assumptions a transmission outcome changes the next allocation sufficiently to improve service while households retain the option to refuse. A fixed-policy incentive test makes that claim auditable over all public states. The experiments favor acknowledgment-aware dispatch with a simple margin when both the contract and fitted household policies must pass the all-state test.
+\section*{Reproducibility}
+The accompanying scripts specify the generator, numerical tolerances, region identifiers, baselines and paired analyses. All numerical results use generated data. The archive includes the regional outputs and executable source.
+\section*{Disclosure}
+OpenAI ChatGPT (Codex) assisted in drafting the manuscript, implementing numerical experiments and preparing the figure.
+\begin{thebibliography}{9}
+\bibitem{neely} M. J. Neely, A Lyapunov optimization approach to repeated stochastic games, in \emph{Proc. Allerton Conf. Communication, Control, and Computing}, 2013.
+\bibitem{link} L. Schenato, B. Sinopoli, M. Franceschetti, K. Poolla, and S. S. Sastry, Foundations of control and estimation over lossy networks, \emph{Proc. IEEE}, vol. 95, no. 1, 2007.
+\bibitem{muth} D. Muthirayan, D. Kalathil, K. Poolla, and P. Varaiya, Mechanism design for demand response programs, \emph{IEEE Trans. Smart Grid}, 2020, doi: 10.1109/TSG.2019.2917396.
+\bibitem{pivot} D. Bergemann and J. V\"alim\"aki, The dynamic pivot mechanism, \emph{Econometrica}, vol. 78, pp. 771--789, 2010.
+\bibitem{savas} Y. Savas, V. Gupta, M. Ornik, L. J. Ratliff, and U. Topcu, Incentive design for temporal logic objectives, in \emph{Proc. IEEE Conf. Decision and Control}, 2019.
+\bibitem{solan} E. Solan and N. Vieille, Correlated equilibrium in stochastic games, \emph{Games and Economic Behavior}, vol. 38, pp. 362--399, 2002.
+\end{thebibliography}
+\end{document}
