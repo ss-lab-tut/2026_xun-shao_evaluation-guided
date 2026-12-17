@@ -1,0 +1,185 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amssymb,booktabs,graphicx,url}
+\newcommand{\approach}{\textsc{Learned}}
+\newcommand{\dd}{\mathrm{d}}
+\makeatletter\let\tableinput\@@input\makeatother
+\begin{document}
+\title{Budgeted Recruitment of Home Batteries over Lossy Links with Paid Standby}
+\author{\IEEEauthorblockN{Anonymous authors}\IEEEauthorblockA{Internal review draft, 17 December 2026}}
+\maketitle
+\begin{abstract}
+A battery aggregator must decide whom to invite, how many replies to wait for and which devices to authorize. A lost reply can leave a household waiting even though the aggregator cannot dispatch it. We study this asymmetry under a daily payment cap and a per-home time limit. A household learns the opportunity cost of discharge, while the aggregator corrects a response-based ranking and sizes two follow-up invitation waves. The dispatcher reserves standby pay for unresolved replies. In two 245-day trace replays with 256 homes and 32 assignments per year, the correction added 11.09 and 6.19 kWh relative to the same policy without it, at the expense of additional sends. In the more difficult year, 19 of 32 assignments met the 10\% miss limit, despite a mean miss rate below 10\%. With equal offline training effort, the correction on the pooled predictor saved 1.53 and 1.18 unused home-hours but delivered 0.91 and 3.81 fewer kWh than the corrected contextual sampler. An offline energy bound locates nearly a third of first-year control sends on days when even perfect cooperation could not fill the target.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Demand response, edge learning, battery aggregation, lossy communication, standby compensation.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Consider a daily request for ten one-kWh discharges. A home can accept a paid reservation and transmit an affirmative reply that never arrives. The aggregator then needs another resource, but it must still pay the first home. An apparently inexpensive extra invitation can therefore consume money needed for the tenth dispatch. A second difficulty is physical. A poor initial response can mean that the aggregator should invite more homes, or that even the entire fleet has too little stored energy.
+
+We investigate a specific engineering question. With a common settlement rule and actuator, how much can a learned ranking change the probability of meeting a period-level service target, and what extra network traffic does it induce? Our design separates three decisions: a local acceptance test, a staged recruitment policy and a final authorization test. The first two can use imperfect estimates. The last uses a bound on the amount owed even if every unresolved invitation was accepted.
+
+We make three contributions. First, we give a payment and time accounting rule for expiring reservations under lost replies and acknowledgments. Second, we put a learned rank correction, contextual sampling and a probability-based final recruiting wave behind the same authorization test. Third, we compute a physical lower bound on missed days and measure the traffic and partial energy on those days. These distinctions matter when interpreting a service target that is crossed by changing just one day.
+
+\section{Prior work and scope}
+Li, Hu and Li~\cite{li} minimize expected squared error between an aggregate response and a demand-response target. Their CUCB-Avg orders customers by upper confidence bounds and sizes a single call by empirical means. A response in our setting first creates a reservation. It must be followed by an affordable command that reaches the device. We therefore report both a check close to their original setting and an explicit adaptation.
+
+Chen, Nie and Li~\cite{chen} use contextual logistic response probabilities, a variational posterior and Thompson sampling for online selection. We compare their sampling and inference component under our staged dispatcher. The constrained subset oracle of their original formulation is outside that comparison. Han et al.~\cite{han} develop a fatigue-aware storage aggregation strategy (DESAC) that uses inferred fatigue and state of charge. Our measured time backlog records actual binding time. It cannot identify latent fatigue. No numerical comparison with DESAC is available. The virtual queue used here follows the long-run constraint accounting principle of Neely~\cite{neely}. We make no stability or equilibrium claim for jointly updating agents.
+
+\section{System and policy}
+\subsection{Timing and information}
+The study considers $N=256$ homes and $L=245$ operating days. A home can deliver one unit of battery output per day. The target is $K=10$ units, each of 1 kWh. A miss is any day with fewer than ten units, including an entirely failed day. The service criterion permits at most $\lfloor 0.10L\rfloor=24$ misses. The daily spending cap is 21 normalized units with a margin of 0.0185, giving $B=20.9815$. The period time limit is 20 hours per home. Prices are experimental parameters. Private premiums and hourly waiting costs are drawn uniformly on $[0.05,0.45]$ and $[0.04,0.26]$, respectively. Thus standby compensation covers all modeled waiting costs by construction. Households can still decline for energy, activation cost or credit reasons.
+
+At seconds 0, 30 and 60 the aggregator can invite disjoint groups. Invitations arrive by assumption. Each home can transmit a binding status up to four times. The controller observes a received status or silence. Commands with the same identifier can be retried at seconds 90, 100, 110 and 120. The first delivered copy schedules a single discharge and later copies may produce additional acknowledgments. A reserved home without a delivered command expires at second 150. A scheduled home remains bound until second 900. These are common deadlines measured from the first wave. Payment runs from the individual invitation time. The model reconciles actual occupancy before the next day.
+
+\subsection{Home decisions}
+Let $b$ be the energy in a 6 kWh battery, initially 3 kWh, with one-way efficiency $\eta=\sqrt{0.9}$. For each half-hour net surplus $x$ in kWh, the self-consumption update is
+\begin{equation}
+ F_x(b)=[b+\eta\max(x,0)+\min(x,0)/\eta]_{0}^{6},
+\end{equation}
+where brackets clip to the specified interval. At 17:00 a dispatched unit additionally removes $1/\eta$ before the remaining updates. This is an energy model. It does not resolve inverter transients, feeder constraints or grid-side additionality.
+
+A local regression estimates discharge cost from an intercept, a shortage proxy using the evening demand seven days earlier and current energy, and season. The home adds $0.98$ times the estimated continuation-value difference between keeping and spending one unit. After each day, the shortage proxy cost with independent Gaussian noise of standard deviation 0.12 updates the regression, including at homes that were never invited. This assumes a local proxy observation is always available. A seven-point value table uses a smoothed, relative value update with step 0.05 and linear interpolation. Private state of charge and the cost estimate stay at the home. The aggregator has historical consumption and generation features, installation capacity, status histories and settlement information.
+
+For household premium $p_i\in[0.05,0.45]$, realized discharge cost is $0.36+p_i+0.48[d_i+1-\eta b_i]_0^3$, where $d_i$ is the nonnegative evening net demand. Thus $\bar c_i=1.80+p_i$ bounds that cost. A home accepts if it has sufficient energy, its estimated total cost fits the offer $f_i$, its waiting cost is covered by the standby rate $r=0.26$ per hour, and its settled credit $g_i$ satisfies $g_i+f_i\geq\bar c_i$. With zero initial credit, the last test and nonnegative net standby pay imply nonnegative cumulative modeled profit by induction. A single activation may incur a loss. This test does not establish that accepting is a strategic best response.
+
+\subsection{Ranking and wave sizing}
+A weekly logistic model uses at most 112 days of past invitations. Its target is a received positive reply. Silence counts as zero. Let $\hat p_i$ denote its probability at the low reference price and $\ell_i$ a smoothed first-attempt status success rate. In units of 900 seconds, let $h_{it}$ be binding time on day $t$. Update the time backlog as
+\begin{equation}
+ Q_{i,t+1}=\max\{0,Q_{it}+h_{it}-80/245\}.
+\end{equation}
+Exclude households with less than 900 seconds of remaining allowance. The score for the others is
+\begin{equation}
+ s_i=\hat p_i\ell_i^2 \exp(-0.06\min(Q_{it},300))
+       \exp([\theta^\top x_i]_{-1.5}^{1.5}).
+\end{equation}
+The 12 features describe installed capacity, lagged load, recent PV, communication quality, acceptance, season interactions, time used, backlog, previous execution and predicted response. Setting $\theta=0$ yields the Math control. We fit the correction on 2010--11 by paired Gaussian perturbations. A rollout rewards each fully served day plus 0.01 per kWh, minus 0.00025 per send and 0.001 per payment unit. Twelve updates with six directions, two signs and two assignments per direction use 288 rollouts. This training objective does not enforce the period miss limit.
+
+From the second operating day, up to 24 previously activated homes with the highest scores move to the front at price 1.40. Other homes receive 2.25. Twelve invitations start the event. If the first wave supplies at least four low-price affirmatives, the remaining offers switch to 2.25. The threshold is a planning allowance for standby. Final authorization always checks the actual exposure. The first scored day uses 1.99 and the initial sizing rule for staged methods. Subsequent discounts depend only on executions during the scored period.
+
+With $a$ affirmatives so far and cumulative predicted replies $u$ at offered prices, compute $\gamma=[(a+2)/(u+2)]_{0.25}^{1.25}$. Stop recruiting if $a\geq11$. Otherwise take the shortest remaining prefix with expected replies at least $0.70(11-a)/\gamma$ in wave two. After updating $a,u$, use $\max\{10-a,2(11-a)/\gamma\}$ in wave three, exhausting the list if necessary. The extra affirmative is a buffer. The cap on dispatch remains ten.
+
+\subsection{Authorization under missing replies}
+Let $P$ contain all received acceptances and all unresolved invitations, $A$ be the households with received acceptances, and $\tau_i$ the invitation second. For a command set $S\subseteq A$ define
+\begin{equation}
+ R(S)=\frac{r}{3600}\sum_{i\in P}(150-\tau_i)
+       +\sum_{i\in S}\left(f_i+\frac{750r}{3600}\right).
+\end{equation}
+\textit{Claim.} If $R(S)\leq B$, realized payment cannot exceed $B$. Given the invitations and replies, ordering $A$ by increasing incremental liability and taking the longest feasible prefix of at most ten maximizes the number of commands certified by this bound.
+
+\textit{Proof.} Every actual reservation is in $P$. The first sum covers its time to expiry even if the reply was lost. Only a commanded device can extend its reservation, by at most 750 seconds, and collect one activation fee. Repeated copies add no liability under the single-execution assumption. This proves the bound. For any fixed cardinality the cheapest prefix minimizes the second sum by exchange. A larger prefix that fails the test rules out every subset of that larger size. The base alone fits even for 256 simultaneous reservations. The claim concerns one decision with a fixed reply set, not optimal long-run energy delivery. \hfill$\square$
+
+The dispatcher initially favors fast replies and resolves ties with price, historical link quality and time debt. If this set is unaffordable, it uses the cheapest feasible prefix. The 900-second admission guard separately enforces the period time limit.
+
+\section{Evaluation design}
+\subsection{Paired trace replay}
+We use half-hourly Ausgrid solar and load series~\cite{aus} for 257 retained households, sampling 256 without replacement per assignment. The main 2012--13 series uses a preprocessed distribution~\cite{processed}. We also test an alternative raw-data conversion. Each year starts on July 2 and includes 119 shared initialization days followed by 245 scored days. Initial dispatch affects subsequent energy. The pilot invites 87 randomly ordered homes per day, including 12 higher offers. The time accounts and the credit test start with the scored period. The pilot does not establish a feasible or cost-free cold start. Communication, payments and binding hours reported here exclude the pilot. We previously inspected both years. New assignments change household parameters, link mapping, pilot ordering and trace windows. They supply no independent weather years. The 257-household input set uses a fixed exclusion list. We retain that historical choice, so the cohort need not be representative.
+
+Each assignment pairs homes with 256 different packet success sequences from the 267-link Grenoble FIT IoT-LAB dataset~\cite{fit}. We give every policy the same randomly located 20-outcome window for each home and day. For scored days the first twelve entries represent three groups of four status attempts. The last eight represent four command and ACK pairs. We reuse outcome order without preserving physical sample spacing. There is no additional regional blackout. Traffic counts application-level invitations, status attempts, commands and ACKs. It excludes telemetry for learning, reconciliation and lower-layer overhead. The radio traces were collected separately from the residential traces.
+
+\subsection{Comparator fidelity}
+We checked a separate implementation of CUCB-Avg close to Sec.~6.1 of~\cite{li}. Over 1,000 replications with 3,000 one-kW customers and 122 Rhode Island daily profiles from June through September 2018~\cite{ri}, the square root of mean expected squared tracking error at a fixed target was 4.17 kW for CUCB-Avg, 14.44 for CUCB and 19.16 for a Beta--Bernoulli sampler. The latter differs from the contextual sampler below. These are our reconstruction values with our initialization and tie handling. They do not measure battery delivery.
+
+Table~\ref{tab:main} covers eight variants on matched battery traces. All share the home controller, cap, deadlines and authorization. Observed histories diverge once policies choose different homes.
+\begin{itemize}
+\item CU10 and CU40 apply a one-shot CUCB-Avg selection rule. For $n_i$ invitations, mean received acceptance $\bar p_i$ and time $t$, order by $\min(1,\bar p_i+\sqrt{2.5\log(t)/(2n_i)})$. Take the shortest eligible prefix whose empirical mean sum strictly exceeds $D-0.5$, or exhaust the list. $D=40$ tests oversubscription. Both dispatch at most ten. These rows change timing as well as selection.
+\item UCB replaces the rank predictor with the upper bound while retaining link, queue and staged sizing. TS draws a per-home logistic score from a Gaussian variational posterior using Eqs.~(9)--(10) of~\cite{chen}, an identity-covariance zero-mean prior and three refinements per observation. Mean uses the posterior mean coefficient. Both use 17 features including offered price, with a common low-price reference for ranking.
+\item Math and Learned use the weekly pooled predictor, respectively without and with the frozen correction. All staged arms use the same price-conditioned sizing model.
+\item PB keeps the learned rank and changes only wave three. Assuming independent replies with probabilities $\min(1,\gamma\hat p_i(f_i))$, it takes the shortest prefix giving at least 90\% probability of collecting the remaining $10-a$ affirmatives, or exhausts the list. A truncated Poisson-binomial recursion implements this engineering control. The budget and command gates still follow.
+\end{itemize}
+
+\begin{table}[t]
+\caption{Matched replay. Pass counts assignments with at most 24 misses. Other columns are means over 32 assignments. Idle is unused standby in home-hours. Pay is in modeled units.}
+\label{tab:main}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Policy & Pass & Miss \% & kWh & Sends & Idle & Pay\\\midrule
+\tableinput{totals.tex}
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering\includegraphics[width=.97\columnwidth]{reliability.pdf}
+\caption{2011--12. The shaded range ends at the contract limit. A higher curve means more assignments satisfy the chosen limit.}
+\label{fig:cdf}
+\end{figure}
+
+\section{Results}
+\subsection{A mean can hide assignment failures}
+For 2011--12 the mean miss fraction for Learned was 9.96\%. Nevertheless, 13 of 32 assignments failed the 10\% requirement (Fig.~\ref{fig:cdf}). No assignment was excluded. We report battery output including partial days alongside compliance. A full-day-only metric would count zero energy on a day delivering nine units.
+
+To quantify sensitivity to the block of assignments, we reran three earlier blocks with the same frozen Learned policy. In 2011--12 they yielded 16, 13 and 16 passes out of 32 each. Combining them with the current primary block gives 64 passes in 128 assignments. The newest block is the most favorable of the four. The earlier blocks informed development and are excluded from the paired tests.
+
+Table~\ref{tab:pair} uses paired differences. Its intervals describe variation across assignments conditional on the traces. The binary test conditions on discordant pairs. Tests are exploratory and unadjusted. The nominal $p=0.039$ against Math in 2011--12 would not survive Bonferroni correction for the eight displayed contrasts.
+
+\begin{table}[t]
+\caption{Learned minus staged controls. G/L counts gained/lost passing assignments. The exact two-sided sign test concerns pass status. Energy intervals are paired 95\% $t$ intervals in kWh.}
+\label{tab:pair}
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}llrrr@{}}\toprule
+Year & Control & G/L & $p$ & Energy difference [interval]\\\midrule
+\tableinput{paired.tex}
+\bottomrule\end{tabular}
+\end{table}
+
+Relative to Math the correction increased output by 11.09 and 6.19 kWh over 245 days, with 394 and 726 additional sends, respectively. Both gains were below 0.5\% of Math's output. Compared with TS, Learned met the limit in seven more assignments in the first year. Its mean energy advantage was 1.72 kWh, with an interval spanning zero. In the second year both passed all assignments and TS supplied 2.09 kWh more. Against PB in 2011--12, Learned gained two net passing assignments while using 1,221 more sends and 2.69 additional unused home-hours. In 2012--13 PB met the target in all assignments with 1,070 fewer sends and 2.58 fewer unused home-hours.
+
+The weak one-shot results illustrate a protocol mismatch. CU10 used about half as many sends as Learned but missed on 44.64\% of first-year days. Increasing the calling target to 40 reduced that fraction to 16.67\% at substantial standby cost. The staged UCB variant encountered an average 22.34 days on which enough affirmatives arrived and the budget admitted fewer than ten. The corresponding count for Learned was 2.91. This ordering depends on the offer and admission rules.
+
+\subsection{Matching offline search effort}
+Only Learned and PB inherited a correction trained offline in the primary comparison. After viewing those results, we trained fresh corrections for the pooled predictor and TS under the current price and wave rules. We matched the 288 training rollouts, perturbations and reward per method, then used a separate block of assignments. Both the training setup and the evaluation assignments changed, so the difference between tables cannot isolate the effect of training.
+
+\begin{table}[t]
+\caption{Exploratory equal-search test. Both scores have separately trained residuals. Raw denotes a second conversion of the same year.}
+\label{tab:equal}
+\centering\footnotesize\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}llrrrrr@{}}\toprule
+Input & Score & Pass & kWh & Sends & Idle & Pay\\\midrule
+\tableinput{equal.tex}
+\bottomrule\end{tabular}
+\end{table}
+
+In Table~\ref{tab:equal} the first year has four gains and three losses in pass status. Learned used 1.53 fewer unused home-hours (95\% interval for the reduction 0.94 to 2.12) and paid 98.75 fewer units, with an energy difference of $-0.91$ kWh [$-2.88,1.07$]. A reduction of 300 sends had an interval crossing zero. In the second year it saved 1.18 unused home-hours and 83.92 payment units but delivered 3.81 fewer kWh. The alternative conversion gives the same direction for all three differences. Only 11 first-year assignments passed under both policies. We keep all 32 pairs in the energy comparison to avoid selecting on the realized outcomes. In both years the pooled score reduced unused standby in 27 pairs. It delivered less energy in 20 and 23 pairs, respectively. A shared spending ceiling does not equalize realized transfers. Lower payment alone says nothing about social welfare.
+
+\subsection{Which misses can recruitment address?}
+Define $b^0_{it}$ by replaying the same self-consumption dynamics with all additional dispatch removed, including in the pilot. The map $F_x$ is nondecreasing. Starting from equal energy and subtracting only nonnegative dispatch gives $b_{it}\leq b^0_{it}$ at every decision by induction. Thus every policy under these dynamics incurs at least
+\begin{equation}
+ \sum_{t=1}^{L}{\bf 1}\left\{\sum_{i=1}^{N}
+ {\bf 1}\{\eta b^0_{it}\geq 1\}< K\right\}
+\end{equation}
+misses. This diagnostic uses future observations only after replay. It would need revision if homes could reserve energy earlier, import for charging or alter their normal use.
+
+\begin{table}[t]
+\caption{Learned. First point at which ten units become unavailable, in mean days. Floor denotes the energy bound. Other includes the remaining invitation, prior dispatch and acceptance effects. Share is the fraction of sends on floor days.}
+\label{tab:floor}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Year & Floor & Other & Reply & Budget & Cmd & Share \%\\\midrule
+\tableinput{stages.tex}
+\bottomrule\end{tabular}
+\end{table}
+
+Table~\ref{tab:floor} shows that the physical floor alone absorbs about three quarters of the permissible first-year misses. On those days Learned used 32.1\% of all control sends but delivered 51.75 kWh per assignment. Canceling those days with hindsight would discard that output. This motivates a prospective stopping policy that values both an extra delivered unit and the probability of reaching ten.
+
+\subsection{Operational interpretation}
+An operator can use the same payment certificate with either ranking model. The ranking decision depends on the service objective. For example, in the second year of the equal-search test both methods always passed, yet choosing the pooled score gave up 3.81 kWh to save 1.18 unused home-hours and about 343 sends per assignment. A conservative assessment should report the three quantities separately until credible operating costs are available. Merely declaring each successful day worth ten units would omit partial service and could reverse preferences.
+
+\newpage
+\section{Limitations and conclusion}
+These results are conditional on two previously inspected years and one residential dataset. Assignments reuse almost every home. Consent, private costs, batteries and settlement are simulated. The available link sequences cannot validate real deadlines. A separate two-endpoint test of earlier reservation logic cannot validate this policy. Our protocol assumes eventual reconciliation and a unique execution per command. We have not tested device restart, market settlement or strategic equilibrium here.
+
+A learned correction improved output over an otherwise identical score. A probabilistic last wave and a contextual sampler exposed costs that a one-shot comparison would miss. Under matched training effort, the consistent benefits relative to the sampling adapter were lower unused standby and payment. Neither first-year compliance nor lower communication cost is assured.
+
+
+\begin{thebibliography}{9}
+\bibitem{li} Y. Li, Q. Hu, and N. Li, \emph{A reliability-aware multi-armed bandit approach to learn and select users in demand response}, Automatica, Art. 109015, 2020. doi: 10.1016/j.automatica.2020.109015.
+\bibitem{chen} X. Chen, Y. Nie, and N. Li, \emph{Online residential demand response via contextual multi-armed bandits}, IEEE Control Systems Letters, vol. 5, no. 2, 2021. doi: 10.1109/LCSYS.2020.3003190.
+\bibitem{han} R. Han et al., \emph{Reliability and economics enhanced dispatch of distributed energy storage: A fatigue-aware online learning based aggregation approach}, Applied Energy, vol. 425, Art. 128512, 2026. doi: 10.1016/j.apenergy.2026.128512.
+\bibitem{neely} M. J. Neely, \emph{Stochastic Network Optimization with Application to Communication and Queueing Systems}. Morgan \& Claypool, 2010.
+\bibitem{aus} Ausgrid, Solar home electricity data, 2010--2013. CSV archive, commit 98a4fc7. \url{https://github.com/mbossert2000/ENE6301}.
+\bibitem{processed} CITCEA-UPC, normalized PV and net-consumption data, commit 07a414f. \url{https://github.com/CITCEA-UPC/cddpm-probpvdis}.
+\bibitem{fit} \texttt{ftheoleyre}, FIT IoT-LAB multichannel dataset, Grenoble, commit 6528f09. \url{https://github.com/ftheoleyre/fitiotlab-multichannel-dataset}.
+\bibitem{ri} Rhode Island, hourly real-time demand, 2018, sheet RI in \texttt{2018\_smd\_hourly.xlsx}. Archive commit 314ef4c. \url{https://github.com/RamsMorales/introDSProject}.
+\end{thebibliography}
+\end{document}

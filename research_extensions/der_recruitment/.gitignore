@@ -1,0 +1,17 @@
+/inputs/
+/runs/
+*.py[cod]
+__pycache__/
+*.so
+*.log
+*.aux
+*.out
+*.fls
+*.fdb_latexmk
+*.npz
+*.pdf
+/src/targets.csv
+/src/native*.csv
+
+.venv/
+/SHA256SUMS

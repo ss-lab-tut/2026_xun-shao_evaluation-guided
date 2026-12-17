@@ -1,0 +1,45 @@
+PYTHON ?= python3
+export OPENBLAS_NUM_THREADS=1
+export OMP_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+export WORKERS ?= 4
+LATEX = pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode
+
+.PHONY: check tables paper audit build data verify smoke train replay equal native history
+check:
+	$(PYTHON) -m unittest discover -s tests -v
+tables:
+	$(PYTHON) src/tables.py
+	$(PYTHON) src/stress.py
+	$(PYTHON) src/plot.py
+paper: check tables
+	cd paper && $(LATEX) main.tex && $(LATEX) main.tex
+audit: check tables
+	$(PYTHON) src/audit_runs.py
+build:
+	cd src && bash build.sh
+	mkdir -p runs
+data:
+	cd src && $(PYTHON) download.py ../inputs && $(PYTHON) prepare.py ../inputs
+	cd src && $(PYTHON) sources.py && $(PYTHON) annual.py 10 11 12
+	$(PYTHON) src/inputs_check.py
+verify:
+	$(PYTHON) src/inputs_check.py
+smoke: build verify
+	$(PYTHON) src/replay.py smoke
+train: build verify
+	$(PYTHON) src/train_rank.py
+	cmp runs/training_rewards.csv results/training_rewards.csv
+replay: build verify
+	$(PYTHON) src/replay.py
+	$(PYTHON) src/collect.py
+	cmp runs/assignments.csv results/assignments.csv
+equal: build verify
+	$(PYTHON) src/equal.py
+	cmp runs/equal_train.csv results/equal_train.csv
+	cmp runs/equal.csv results/equal.csv
+history: build verify
+	$(PYTHON) src/history.py
+native:
+	cd src && $(PYTHON) ri.py 1000 && $(PYTHON) native.py
+	cmp src/native_summary.csv results/native_summary.csv

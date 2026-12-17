@@ -1,0 +1,4 @@
+dataset,both_pass,lower_idle,lower_energy,lower_tx,lower_payment
+hard,11,27,20,18,31
+second,32,27,23,19,32
+raw,32,24,24,19,32
