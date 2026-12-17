@@ -1,0 +1,10 @@
+cache/
+runs/
+pilot/
+inputs/
+__pycache__/
+*.pyc
+*.pdf
+*.log
+*.zip
+SHA256SUMS*
