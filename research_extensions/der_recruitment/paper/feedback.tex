@@ -1,0 +1,221 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amssymb,booktabs,graphicx,url}
+\makeatletter\let\tableinput\@@input\makeatother
+\newcommand{\yes}{\mathcal A}
+\newcommand{\unknown}{\mathcal U}
+\begin{document}
+\title{When Must a Home Battery Report a Refusal?\\Decision-Preserving Feedback for Paid Standby}
+\author{\IEEEauthorblockN{Anonymous authors}\IEEEauthorblockA{Working draft for internal review}}
+\maketitle
+\begin{abstract}
+An aggregator that pays for standby owes a household even if its acceptance is lost. Requiring every invited home to report refusals requires many transmissions, while treating every silent home as potentially reserved can block dispatch. We give a test for when all outstanding refusals can be omitted without changing the ordered set of battery commands. A predictor can separately choose which waves should report refusals immediately. Under matched potential feedback and a common history update, the test preserves decisions for any such predictor. In two 245-day replays with 256 homes, deferring all refusals until needed reduced control sends by 14.5--20.6\% across three recruitment rankings. With the pooled ranking, learned timing roughly halved the number of days requiring a follow-up round, at an additional 0.9--1.2\% in sends relative to full deferral. When late requests and replies experienced different losses, the payment cap still held but some dispatches changed. Feedback savings alone do not resolve supply shortfalls.
+\end{abstract}
+\begin{IEEEkeywords}
+Demand response, distributed monitoring, feedback suppression, edge control, battery aggregation.
+\end{IEEEkeywords}
+
+\section{Introduction}
+A home battery may agree to stand by while the aggregator waits for other homes. If that agreement is lost in transit, the reservation still costs money. The aggregator can safely leave a silent home out of its command set, but cannot safely spend the money set aside for that home. A refusal therefore carries information even though the sender supplies no energy.
+
+Consider a fleet that needs ten units. When only three homes agree and the budget comfortably covers all three, a further refusal may have no operational value. Near the budget limit, the same refusal could permit the tenth command. This distinction suggests a communication rule that depends on which actions remain possible as uncertainty is resolved.
+
+We ask how much feedback is required to reproduce a particular dispatch rule. Changing the ranker, discarding difficult events or lowering the daily target could otherwise confound the comparison. Our contributions are (i) a test for when silence is harmless, including when the number of commands is unchanged but their recipients differ, (ii) a separation between learned feedback timing and deterministic budget enforcement, and (iii) matched replays that quantify the additional round, message bursts and sensitivity to late losses. We explicitly distinguish preserving a controller's actions from ensuring that the controller meets a service contract.
+
+\section{Related work}
+Probabilistic direct control can coordinate deferrable loads with one-way group messages~\cite{neglia}. Here an accepted reservation creates an individual payment obligation. Li, Hu and Li~\cite{li} use bandit estimates to select households for an aggregate response target. Chen, Nie and Li~\cite{chen} learn contextual response probabilities. Li, Liu and Ji~\cite{sleep} combine bandit learning with fairness queues, while Han et al.~\cite{han} account for battery state and participation fatigue. These approaches motivate our choice of ranking controls. Our protocol operates after each invitation decision and could wrap other ranking functions that satisfy its information requirements.
+
+Distributed threshold monitoring~\cite{monitor} and evaluation of Boolean functions via costly observations~\cite{boolean} already establish the general value of skipping unnecessary messages. The issue here is that an unresolved reservation consumes a divisible budget, the action is an ordered list, and the selected device identities change future states. A delayed observation may itself fail. We study these effects together. We make no claim of optimal communication among all protocols.
+
+\section{Reservations and control}
+\subsection{Timing and accounting}
+A controller invites disjoint groups of homes at seconds 0, 30 and 60. Invitations are assumed delivered. Each home can accept or decline. Acceptance binds the home at the invitation time $\tau_i$ even if the aggregator never receives the response. At most four attempts carry each status. A nonactivated reservation expires at second 150. The first successful copy of a command schedules one discharge at second 900. Copies share a command identifier. The controller retries at seconds 90, 100, 110 and 120 until an acknowledgment arrives. These are modeled deadlines, not measurements of end-to-end latency.
+
+An activated device supplies one kWh. Let $f_i$ denote its fee, $r$ the standby rate per home-hour, $B$ the spending ceiling, and $K$ the command limit. Define
+\begin{equation}
+ w_i=r(150-\tau_i)/3600,\qquad c_i=f_i+750r/3600.
+\end{equation}
+The set $\yes$ consists of received acceptances. The unresolved set $\unknown$ excludes received refusals and acceptances. A refusal received later removes $w_i$ from the reservation bound. For a set $S\subseteq\yes$ the current upper liability is
+\begin{equation}
+ b^+ + \sum_{i\in S}c_i,\quad
+ b^-=\sum_{i\in\yes}w_i,\quad b^+=b^-+\sum_{i\in\unknown}w_i .
+\end{equation}
+Known irreducible liabilities can be added to both endpoints. In particular, if an immediately reporting home failed to reply, its liability is held at both endpoints when it cannot be polled again. Only deferred silent homes are then in $\unknown$.
+
+\textit{Budget invariant.} All actual accepting homes are covered by the upper base, since a home that accepts never sends a refusal. At most the commanded homes can extend their reservation and earn $f_i$. Thus admitting only sets with upper liability at most $B$ bounds the payment regardless of status and command loss. This requires authenticated, truthful, noncontradictory replies, single execution, and a feasible reservation base. In our experiments $256r(150/3600)<B$. Any rollout with a smaller ceiling would need an invitation gate as well.
+
+\subsection{The reference action}
+Given received acceptances, form a fixed preferred list $P$ of the first $\min(K,|\yes|)$ homes by response speed with deterministic price, link and time tie breaks. Let $C_j$ denote the ordered prefix of length $j$ in a second list sorted by increasing $c_i$, with fixed tie breaks. For a base $b$ the reference action is
+\begin{equation}
+ D(b)=\begin{cases}
+ P,&b+c(P)\le B,\\
+ C_{j^*},&\text{otherwise},
+ \end{cases}
+\end{equation}
+where $j^*=\max\{j\le |P|: b+c(C_j)\le B\}$, $c(S)=\sum_{i\in S}c_i$ and $C_0$ is empty. The fallback maximizes feasible cardinality because any other list of that length has at least its cost. That property applies to one decision with fixed replies.
+
+For example, ten homes invited at time zero, three at 1.40 and seven at 2.25, cost 20.60 including standby through second 900. With a cap of 20.9815, each unresolved final-wave invitation adds 0.0065. Assume no other obligations. With 58 such invitations the ten commands fit. With 59 they do not. A single verified refusal can restore feasibility.
+
+\begin{figure}[t]
+\centering\includegraphics[width=.98\columnwidth]{scheme.pdf}
+\caption{One event. Every received acceptance is available before the decision test. A later poll can release a reservation liability but cannot add a new acceptance.}
+\label{fig:rule}
+\end{figure}
+\section{When to ask for refusals}
+\subsection{A decision certificate}
+\textbf{Proposition 1.} Suppose the two lists and their ordering are fixed given information outside $\unknown$. No further observations are required to reproduce the ordered action for all completions if and only if
+\begin{equation}
+                    D(b^-)=D(b^+). \label{eq:test}
+\end{equation}
+Necessity assumes both extreme completions are possible.
+
+\textit{Proof.} The preferred list is feasible on an initial interval of $b$. Outside that interval the length of the affordable fallback prefix can only decrease. If the preferred list is returned at both endpoints it is returned throughout, including the case where the same list is obtained by fallback. If both endpoints use fallback, equal lengths give identical prefixes throughout. If a preferred list and a fallback prefix agree, the latter must have full length and also agree at every intermediate fallback point. Conversely, with different endpoint actions, a controller without additional observations cannot distinguish two possible completions requiring different actions. \hfill$\square$
+
+Comparing counts alone would fail. With $K=2$ and costs $(1,1,1.2)$, suppose the first and third homes are preferred. As the available money falls from 2.25 to 2.15 the two commands change from $(1,3)$ to $(1,2)$. Selecting different batteries can change tomorrow's energy and household credits.
+
+\textbf{Proposition 2.} With one simultaneous query round and unrestricted binary completions, a deferred home $i$ must be queried precisely when there exists a subset $T\subseteq\unknown\setminus\{i\}$ such that
+\begin{equation}
+ D(b^-+w(T))\ne D(b^-+w(T)+w_i),
+\end{equation}
+where $w(T)$ is the sum of the weights in $T$. Querying all such homes suffices.
+
+\textit{Proof.} The two completions differ only at $i$, so omitting a pivotal $i$ leaves identical observations for two distinct actions. For sufficiency, take any two completions consistent with all pivotal observations. Flip each differing nonpivotal bit in turn. None of the flips changes the action. \hfill$\square$
+
+A query reveals whether the corresponding potential refusal would arrive. With integer binding seconds the possible subset sums can be represented by a bitset. Homes with identical weights share a pivotal test. We verify this characterization by enumeration on small inputs. Our operational implementation uses the simpler endpoint test and polls the whole unresolved group on disagreement. We do not attribute savings from the optional pivotal filter to this implementation.
+
+\subsection{Decision preservation over time}
+The full protocol requests immediate positive and negative replies. In the deferred protocol a home always reports acceptance immediately. A declining home remains silent unless tagged for immediate reporting or asked in the follow-up round. On disagreement in~\eqref{eq:test}, the aggregator sends one unicast request per unresolved home. Only decliners reply, at most four times. A silent acceptance remains reserved. Polls must complete between the final batch replies and command issuance.
+
+\textbf{Proposition 3.} Couple immediate and delayed refusal attempts to the same potential delivery marks. Suppose the extra request reaches its destination, the round fits before command issuance, and the controller's next state depends only on information common to the protocols. Then any causal tagging policy preserves the full protocol's commands, supply, binding time and payments over the entire horizon.
+
+\textit{Proof.} Invitations and positive deliveries coincide from equal initial states. The endpoint test either certifies the same action without querying, or polling reveals exactly the same refusal outcomes as immediate reporting. Command outcomes then coincide under shared marks. Actual occupancy and settled credits match. The common update produces the same state for the next decision, which completes induction. \hfill$\square$
+
+We update first-attempt quality after initialization only on received affirmatives, using the same estimator in the two arms. It estimates first-attempt success conditional on eventual affirmative receipt, not the unconditional radio success rate. Our weekly response model uses all invitations, treating silence as no received affirmative. Negative delivery timing, unspent reservation bounds and control traffic never update the ranker. A controller using all negative observations for link learning would violate this assumption.
+
+\subsection{Learning when to reply immediately}
+Let $N$ be the full protocol's negative sends, $N_e$ the eager subset's sends, $M$ the number of unresolved deferred homes and $I$ the disagreement indicator. For coupled attempts, the additional sends relative to full reporting are
+\begin{equation}
+ \Delta=IM-(1-I)(N-N_e). \label{eq:cost}
+\end{equation}
+On an ambiguous day the extra cost is $M$. On other days the savings are all suppressed negative attempts. Deferring is beneficial in expectation exactly when $\mathbb{E}[(1-I)(N-N_e)]>\mathbb{E}[IM]$. A predictor of the frequency of ambiguity alone ignores the size of the affected batch.
+
+We always defer first-wave refusals. Before each subsequent wave $j\in\{2,3\}$, a bit $a_j$ in the invitation selects prompt reporting for all decliners in that batch when set. Full training traces permit retrospective evaluation of all four $(a_2,a_3)$ pairs by Proposition 3. The training loss is the number of sends, including polls. The predictor never sees the current wave's replies. Inputs include batch size, counts of earlier invitations and affirmatives, low-price counts, response forecasts, recent generation, season, accumulated usage and historical reliability.
+
+We first regress the reduction in sends from setting $a_3=1$ for each $a_2$. We choose prompt reporting for positive predicted savings. We estimate the value of $a_2$ using the resulting continuation policies, with four folds grouped by 28-day calendar blocks across assignments. Each regression uses 64 extremely randomized trees and a minimum leaf size of 30. Final third-wave models use all training days. This is offline learning from simulated counterfactual costs. No assumption that the learned policy is optimal enters the certificate.
+
+\section{Evaluation design}
+\subsection{Energy and consent}
+We select 256 of 257 retained Ausgrid homes per assignment. Training uses 2010--11. Evaluation reuses the previously inspected 2011--12 and 2012--13 records~\cite{aus,processed}. Each replay starts on July 2 with 119 initialization days and 245 scored days. During initialization, 87 randomly ordered homes receive daily offers, 12 at 1.40 and the rest at 1.00. This period uses a separate acceptance rule and affects energy. Scored time and credit accounts start at zero. We do not price deployment from a cold start.
+
+A simulated 6 kWh battery starts at 3 kWh. For one-way efficiency $\eta=\sqrt{0.9}$ a half-hour surplus $x$ adds $\eta x$ if positive and $x/\eta$ otherwise, clipped to battery limits. At 17:00 a dispatched household additionally spends $1/\eta$ kWh. Output counts battery energy including partial days. A pass requires no more than 24 of 245 days below $K=10$ kWh. No day is dropped. We do not model grid-side additionality or feeder feasibility.
+
+We set $B=21-0.0185$, $r=0.26$ and a 20-hour per-home time cap. A home accepts if it can supply one unit, its estimated cost fits the offer and settled cumulative profit plus the fee covers its upper activation cost. The cost is $0.36+p_i+0.48[d_i+1-\eta b_i]_0^3$ for private premium $p_i$ uniform on $[0.05,0.45]$, evening net demand $d_i\ge0$ and current energy $b_i$. Brackets denote clipping. The upper cost is $1.80+p_i$. Hourly waiting costs are uniform on $[0.04,0.26]$, covered by design. A fixed home controller uses regression on lagged demand, energy and season and a seven-level continuation value table. We make no claim of a household learning advantage or strategic equilibrium.
+
+\subsection{Host controllers}
+A pooled logistic predictor updates weekly from up to 112 days of invitations. The pooled rank is
+\begin{equation}
+ \hat p_i\,\ell_i^2 e^{-0.06\min(Q_i,300)}
+ \exp\big([\theta^\top x_i]_{-1.5}^{1.5}\big).
+\end{equation}
+Here $\hat p_i$ is the probability of a received affirmative at a reference fee and $\ell_i$ is the smoothed link estimate. The time queue $Q_i$ adds binding time in 900-second units, subtracts $80/245$ and clips below at zero~\cite{neely}. An admission guard separately checks for 900 seconds of remaining time. The 12-feature correction uses historical load, generation, capacity, acceptance, link, season and dispatch information. Its coefficients were frozen after 288 training rollouts in an earlier configuration with different wave sizing and response features.
+
+Root replaces $\hat p_i$ by $\sqrt{\hat p_i}$ and removes the correction. It still uses a fitted model. TS uses a contextual Thompson draw from per-home variational logistic posteriors~\cite{chen} and omits the correction. We retain common recruitment logic and replace the original subset optimizer. These are three hosts for testing feedback. We did not reproduce the full DESAC optimizer~\cite{han}.
+
+The first scored day uses a fee of 1.99 and expectation-based sizing. Subsequently, the first wave invites 12 homes if available. Up to 24 high-ranked repeat suppliers move first at 1.40. Others receive 2.25. Four low-fee affirmatives in wave one switch all remaining offers to the high fee. With $a$ affirmative replies and $u$ accumulated forecast replies at offered prices, let $\gamma=[(a+2)/(u+2)]_{0.25}^{1.25}$. Stop at $a\ge11$. Otherwise, waves two and three take the shortest available prefixes with expected replies at least $0.7(11-a)/\gamma$ and $\max(10-a,2(11-a)/\gamma)$, respectively, or exhaust the list.
+
+\subsection{Radio and comparisons}
+We assign 256 distinct Grenoble FIT IoT-LAB sequences~\cite{fit} to homes at random. Each home-day uses a random 20-outcome window. Twelve outcomes cover four status attempts per wave and eight cover four command/acknowledgment pairs. This preserves outcome order, not the original physical spacing. We count invitations including their tags, status attempts, unicast polls, commands and acknowledgments. We exclude telemetry, settlement traffic, packet lengths and lower layers.
+
+The coupled replay assumes successful polls and the original delivery marks for deferred refusals. A loss stress test samples a separate five-outcome window from the same link for the poll and up to four refusal attempts. A lost poll elicits no reply. Unresolved reservations always consume budget. These are simulated alignments of separate electricity and radio datasets.
+
+We train timing on 32 assignments. Development and test have separate blocks of 32 assignments per year, matching household parameters and radio streams between policies. Assignments share almost every home and all dates. Intervals describe simulation variation conditional on these traces. Additional price, loss and capacity checks are exploratory.
+
+\begin{table}[t]
+\caption{Full versus deferred refusals. Pass counts out of 32, battery kWh and unused standby home-hours are identical in each matched pair. The last columns give mean sends per assignment.}
+\centering\footnotesize\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}llrrrrr@{}}\toprule
+Year & Rank & Pass & kWh & Idle & Full & Late\\\midrule
+\tableinput{matched.tex}
+\bottomrule\end{tabular}
+\label{tab:matched}
+\end{table}
+
+\section{Results}
+\subsection{Why silence alone fails}
+In development, limiting quality updates to received affirmatives while retaining full reporting changed harder-year mean misses from 24.41 to 24.63. With that same update, suppressing all refusals without polling raised misses to 32.09 and reduced passes from 19 to zero. Days with enough affirmative replies but fewer than ten affordable commands increased from 2.34 to 10.59. A lost acceptance can cost little in actual payments even when unresolved reservations change dispatch.
+
+\subsection{Matched service, different traffic}
+Table~\ref{tab:matched} compares immediate reporting (Full) and deferral with the endpoint test (Late). All 192 test pairs matched exactly on supply, missed days, unused standby and household ledgers. Every pair saved sends. With the pooled rank, the mean reductions were 5,746 [5,462, 6,030] and 3,984 [3,722, 4,246] sends, using paired 95\% $t$ intervals. A simpler rule that polls whenever the preferred list is unaffordable at the upper endpoint used 26,035 and 23,861 sends. Most savings thus arise from conditional polling itself. The two-endpoint test saves another 239 and 289 sends.
+
+Across pooled assignments there were 41 and 48 days when ignoring refusals would change the ordered list at fixed cardinality. The harder-year pooled controller passes only 15 times. The original estimator using all immediate reports gave 15 and 32 passes versus 15 and 30 under the matched affirmative-only update. The decision certificate applies to the matched comparison.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.98\textwidth]{trade.pdf}
+\caption{Pooled controller. Lower and further left is better. Prompt 2 and Prompt 3 require immediate refusals only in the indicated later wave. All policies apply the endpoint test to remaining silent homes.}
+\label{fig:trade}
+\end{figure*}
+\begin{table}[t]
+\caption{Mean sends by schedule. Cut uses one trained batch threshold. Two uses a separate one-feature split per wave. Best chooses among four schedules after observing the day.}
+\label{tab:routing}
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}llrrrrr@{}}\toprule
+Year & Rank & Late & Cut & Two & Timed & Best\\\midrule
+\tableinput{routing.tex}
+\bottomrule\end{tabular}
+\end{table}
+
+\subsection{What learning contributes}
+A batch-size threshold optimized on 2010--11 requests prompt refusals for later waves of at least 244 homes. We also train one split per wave by alternating minimization, trying both orders and all constant starting choices. The selected splits use recent generation and counts of low-price affirmative replies. Table~\ref{tab:routing} evaluates schedules from potential outcomes under Proposition 3. For Pooled, we also ran learned timing in closed loop. The resulting sends matched the retrospective evaluation.
+
+Timed uses 304 and 221 more sends than Late at the pooled rank. It cuts follow-up days from 11.59 to 5.91 and 10.53 to 5.47. Individual polls fall from 2,400 to 1,021 and from 2,188 to 901. Avoiding one additional round therefore costs about 53 and 44 sends at these averages. Figure~\ref{fig:trade} illustrates the trade-off. With equal cost per send and no delay penalty, Late was cheaper in five of six year--rank cells. We did not achieve the exploratory goal of 25\% savings across both years.
+
+The communication architecture matters. Let $w$ be the cost of a late unicast request in ordinary send units. If Timed adds $x$ total sends but avoids $y>0$ polls, its cost difference is $x-(w-1)y$. The break-even values of $w$ are 1.22 and 1.17 for Pooled. Conversely, if one perfectly delivered group poll replaces all unicast requests that day without changing replies, Late needs just 23,408 and 21,395 sends versus 25,085 and 22,898 for Timed. This sensitivity calculation holds contention and delivery fixed. We have no measurements of $w$.
+
+For a post-hoc comparison, we give a benchmark the test averages of all $257^2$ pairs of later-wave size thresholds and the fitted two-split rule. A linear program selects mixture weights to minimize mean sends with no more follow-up days on average than Timed. For Pooled, this benchmark needed 27,144 and 24,319 sends. Timed used 1,044 and 525 fewer. The constraint was chosen after inspection. This comparison covers mixtures of the specified rules only. In the first-year TS case the advantage was just 36 sends.
+
+\subsection{Bursts, changed delivery marks and prices}
+The protocol trades average traffic for bursts. The harder-year peak rose from 596 sends per day under Full to 840 under Late. Timed reduced days with more than 100 polls from 325 to 129 of 7,840 and from 291 to 110 in the second year. The maximum remained 247 requests in one round.
+
+To impose a hard cap $H$, require prompt refusals from a whole wave whenever deferring it would raise the cumulative number of deferred invitations above $H$. Provided the first wave fits, induction bounds final polls by $H$ even with no initial replies. With $H=128$, guarded Late saved 7.85\% and 7.82\% of sends. Guarded Timed saved 7.52\% and 7.60\%. This limits request count but cannot guarantee timely replies.
+
+\begin{table}[t]
+\caption{Pooled controller. Miss is mean missed days. Diff counts days when commands differ from immediate reporting in the same current state. Loss relocates the late exchange.}
+\label{tab:loss}
+\centering\footnotesize\setlength{\tabcolsep}{2.1pt}
+\begin{tabular}{@{}llrrrrr@{}}\toprule
+Year & Feedback & Pass & Miss & kWh & Sends & Diff\\\midrule
+\tableinput{loss.tex}
+\bottomrule\end{tabular}
+\end{table}
+
+Table~\ref{tab:loss} includes a control sending each refusal only once. Under relocated marks Timed changed 11 ordered decisions over 15,680 days versus 21 for Late. Diff compares actions on the policy's own visited states. Later battery states may diverge, so Diff excludes downstream differences. The certificate cannot ensure equality when the poll or reply encounters a new loss. The upper liability rule continued to bound payments. Dropped requests can also reduce traffic by suppressing replies.
+
+\begin{table}[t]
+\caption{High-fee sensitivity at the pooled rank, first 16 test assignments per year. Pass and mean missed days apply to both protocols.}
+\label{tab:prices}
+\centering\footnotesize\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Year & Fee & Pass & Miss & Full & Late & Saved \%\\\midrule
+\tableinput{prices.tex}
+\bottomrule\end{tabular}
+\end{table}
+Changing the high price by 0.15 preserves traffic savings in Table~\ref{tab:prices} but removes all first-year passes. Price affects both acceptance and affordability. These parameters are illustrative, not an identified market tariff.
+
+\section{Limitations and conclusion}
+We can omit negative feedback while preserving an existing allocation under explicit information and timing conditions. Learning reduces reliance on the late round, with benefits that depend on which resource is scarce. Neither component improves supply by construction in the coupled comparison.
+
+Validation requires contention, realistic response deadlines and measured packet sizes. An earlier two-endpoint reservation experiment used different deadlines and did not exercise this protocol. Batteries, consent and settlement remain simulated. We do not infer field reliability, optimal pricing or superiority to external scheduling algorithms. Supply and price feasibility remain separate operational challenges.
+
+\begin{thebibliography}{12}
+\bibitem{neglia} G. Neglia, G. Di Bella, L. Giarr\'e, and I. Tinnirello, \emph{Unidirectional probabilistic direct control for deferrable loads}, 2014. \url{https://www-sop.inria.fr/members/Giovanni.Neglia/publications/neglia14ccses.pdf}
+\bibitem{li} Y. Li, Q. Hu, and N. Li, \emph{A reliability-aware multi-armed bandit approach to learn and select users in demand response}, Automatica, Art. 109015, 2020. doi: 10.1016/j.automatica.2020.109015.
+\bibitem{chen} X. Chen, Y. Nie, and N. Li, \emph{Online residential demand response via contextual multi-armed bandits}, IEEE Control Systems Letters, vol. 5, no. 2, 2021. doi: 10.1109/LCSYS.2020.3003190.
+\bibitem{sleep} F. Li, J. Liu, and B. Ji, \emph{Combinatorial sleeping bandits with fairness constraints}, IEEE INFOCOM, 2019. doi: 10.1109/INFOCOM.2019.8737461.
+\bibitem{han} R. Han et al., \emph{Reliability and economics enhanced dispatch of distributed energy storage: A fatigue-aware online learning based aggregation approach}, Applied Energy, vol. 425, Art. 128512, 2026. doi: 10.1016/j.apenergy.2026.128512.
+\bibitem{monitor} I. Sharfman, A. Schuster, and D. Keren, \emph{A geometric approach to monitoring threshold functions over distributed data streams}, ACM SIGMOD, 2006. doi: 10.1145/1142473.1142508.
+\bibitem{boolean} L. Hellerstein, D. Kletenik, N. Liu, and R. T. Witter, \emph{Adaptivity gaps for the stochastic Boolean function evaluation problem}, arXiv:2208.03810, 2022.
+\bibitem{aus} Ausgrid, Solar home electricity data, 2010--2013. CSV archive, commit 98a4fc7. \url{https://github.com/mbossert2000/ENE6301}.
+\bibitem{neely} M. J. Neely, \emph{Stochastic Network Optimization with Application to Communication and Queueing Systems}. Morgan \& Claypool, 2010.
+\bibitem{fit} \texttt{ftheoleyre}, FIT IoT-LAB multichannel dataset, Grenoble, commit 6528f09. \url{https://github.com/ftheoleyre/fitiotlab-multichannel-dataset}.
+\bibitem{processed} CITCEA-UPC, normalized PV and net-consumption data, commit 07a414f. \url{https://github.com/CITCEA-UPC/cddpm-probpvdis}.
+\end{thebibliography}
+\end{document}

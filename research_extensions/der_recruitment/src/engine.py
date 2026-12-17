@@ -1,4 +1,7 @@
 from sizing import block
+from packed import route
+from feedback import authorize, decide, score_routes
+FEEDBACK=None
 from baselines import Posterior, cucb_avg, chance_prefix
 """Paired replay of DER standby procurement. One unit = 1 kWh per accepted and dispatched device."""
 from pathlib import Path
@@ -211,6 +214,7 @@ def simulate(task,rule="trained",agent=0,allhomes=False):
     backup=reserve
     recovery=np.random.default_rng(seed+8723)
     early_start=np.random.default_rng(seed+9837).random(365)<.5
+    probe_rng=np.random.default_rng(seed+610901)
     rng=np.random.default_rng(seed)
     ids=rng.permutation(len(DB['id']))[:n]
     assert len(set(DB['id'][ids]))==n
@@ -226,6 +230,7 @@ def simulate(task,rule="trained",agent=0,allhomes=False):
     def after(s,fired):return np.clip(s-fired/eta,0,6)
     trng=np.random.default_rng(seed+9981)
     links=trng.permutation(len(DB['lens']))[:n]
+    trng_probe_links=links
     count=np.zeros(n);hits=np.zeros(n)
     methods={'cucb','cucb25','ucbguard','ucb3'}
     use_ucb=False
@@ -329,6 +334,7 @@ def simulate(task,rule="trained",agent=0,allhomes=False):
                     (pred-.5)*2])
                 residual=np.clip(feats@theta,-1.5,1.5)
             score=pred*(wt**2 if linkrank else 1)
+            if ARM=="Root":score=np.sqrt(pred)*wt**2
             if ARM=="UCB":
                 from baselines import ucb as ucb_rank
                 score=ucb_rank(raw_yes,raw_trials,day+1)*wt**2
@@ -511,6 +517,8 @@ def simulate(task,rule="trained",agent=0,allhomes=False):
             eligible&=received
             draws[0]=draws[1].copy()
         per=.5
+        if FEEDBACK=='adaptive_loss' and not pilot:
+            probe_window=DB['traces'][links[:,None],probe_rng.integers(0,DB['lens'][links]-4)[:,None]+np.arange(5)]
         if changing:
             assert not certificate and not hybrid and tag=='main'
             if net=='timeblack' and not pilot and hazard[day]<.03:r[12:20]=False
@@ -657,6 +665,77 @@ def simulate(task,rule="trained",agent=0,allhomes=False):
                 prior=good[np.lexsort(((good+day)%n,-quality[good],Q[good],-tier[good],fee[good],status_count[good]))][:target]
             if method in ('both','select','basket'):
                 prior=good[np.lexsort(((good+day)%n,-quality[good],fee[good],Q[good],status_count[good]))][:target]
+            if FEEDBACK is not None:
+                pool0=good[np.lexsort(((good+day)%n,-(okHist/totHist)[good],status_count[good],fee[good]))]
+                need,lowbase,highbase,opt,pess=decide(ready,starts,prior,pool0,liability,capday,target,standby_rate)
+                fullbase=basefee
+                full=authorize(fullbase,prior,pool0,liability,capday,target)
+                assert lowbase-1e-9<=fullbase<=highbase+1e-9
+                if not need: assert np.array_equal(full,pess)
+                # In a replay, eager and deferred refusals share potential delivery marks.
+                # An accepted device whose YES was lost ignores the refusal-only poll.
+                missing=~ready
+                neg=~accepted
+                no_tries=int(status_count[sel[neg]].sum())
+                poll=int(missing.sum()) if need else 0
+                extra=poll if need else -no_tries
+                if DOROUTES:
+                    ROUTES.append(score_routes(starts,ready,neg,status[sel],status_count[sel],prior,pool0,
+                         liability,capday,target,standby_rate,fee[sel],predicted[sel],phase,yesterday.mean(),
+                         week.mean(),hours.mean(),fr[sel],wt[sel]))
+                # Additional causal baselines. A higher priority set could be infeasible
+                # even if the cheapest set of the same length remains feasible.
+                naive=highbase+liability[prior].sum()>capday+1e-10
+                naive_extra=int(missing.sum()) if naive else -no_tries
+                if FEEDBACK=='silent':
+                    basefee=highbase
+                elif FEEDBACK=='once':
+                    mass=(150-starts)*standby_rate/3600.
+                    basefee=mass[~(neg & (status_count[sel]==1) & status[sel])].sum()
+                    extra=int(neg.sum())-no_tries
+                elif FEEDBACK=='defer':
+                    basefee=fullbase if need else highbase
+                elif FEEDBACK in ('adaptive','adaptive_loss'):
+                    # The prediction uses only x2, x3, each built from past replies
+                    # and the current invitation batch. No cost labels are inputs.
+                    x2,x3=ROUTES[-1][12:28],ROUTES[-1][28:]
+                    k=route(MODEL,x2,x3)
+                    eager=(((starts==30)&bool(k&2))|((starts==60)&bool(k&1)))
+                    ask=~eager & missing
+                    mass=standby_rate*(150-starts)/3600.
+                    upper=mass[~(eager & neg & status[sel])].sum()
+                    lower=upper-mass[ask].sum()
+                    need=not np.array_equal(authorize(lower,prior,pool0,liability,capday,target),
+                                            authorize(upper,prior,pool0,liability,capday,target))
+                    poll=int(ask.sum()) if need else 0
+                    extra=int(status_count[sel[eager&neg]].sum())-no_tries
+                    basefee=upper
+                    if need:
+                        extra+=poll
+                        if FEEDBACK=='adaptive':
+                            extra+=int(status_count[sel[~eager&neg]].sum())
+                            basefee=fullbase
+                        else:
+                            wnd=probe_window[sel]
+                            ok=wnd[:,0]&neg&ask
+                            got,tries=trials(wnd[:,1:].T,.5,4)
+                            basefee-=mass[ok & got].sum()
+                            extra+=int(tries[ok].sum())
+                    if FEEDBACK=='adaptive':
+                        assert extra+no_tries==ROUTES[-1][3*k]
+                elif FEEDBACK=='shift':
+                    # A separate random location of the same link for challenge and refusal.
+                    basefee=highbase
+                    extra=-no_tries
+                    ids2=trng_probe_links
+                    window=DB['traces'][ids2[:,None],probe_rng.integers(0,DB['lens'][ids2]-4)[:,None]+np.arange(5)]
+                    if need:
+                        ok=window[sel,0]&neg
+                        got,tries=trials(window[sel,1:].T,.5,4)
+                        basefee=standby_rate*np.sum((150-starts)*~(ok & got))/3600
+                        extra+=poll+int(tries[ok].sum())
+                elif FEEDBACK!='dense':raise ValueError(FEEDBACK)
+                if FEEDBACK=='dense':extra=0
             affected=basefee+liability[prior].sum()>capday+1e-10
             if affected:
                 # Maximum affordable number, lower prices first; break ties by the normal rule.
@@ -666,13 +745,23 @@ def simulate(task,rule="trained",agent=0,allhomes=False):
                 chosen=pool[:min(target,np.count_nonzero(basefee+np.cumsum(liability[pool])<=capday+1e-10))]
             else:chosen=prior
             if certificate:assert list(chosen)==list(fullcheck),(seed,day,steps,chosen,fullcheck)
+            if FEEDBACK is not None:
+                assert np.array_equal(chosen,authorize(basefee,prior,pool0,liability,capday,target))
+                if FEEDBACK in ('dense','defer','adaptive'): assert np.array_equal(full,chosen)
+                extra_tx=extra
+                FBLOG.append([int(need),poll,no_tries,int(neg.sum()),extra,naive_extra,int(naive),int(not np.array_equal(full,pess)),int(not np.array_equal(full,chosen)),float(fullbase),float(highbase),int(missing.sum()),int(len(full)==len(pess) and not np.array_equal(full,pess))])
             bound=basefee+liability[chosen].sum()
             assert bound<=capday+1e-9
             perday.append([capday,bound,int(affected),int(len(prior)>len(chosen)),int(affected and len(prior)==len(chosen)),len(np.unique(starts)),sum(~status[sel]),sum(fee[chosen]<=lo if price else fee[chosen]<1.41),sum(fee[chosen]>lo if price else fee[chosen]>1.41)])
             if certificate:perday[-1].extend(steps)
         raw_yes[sel]+=ready;raw_trials[sel]+=1
-        okHist[sel]+=status[sel] & (status_count[sel]==1)
-        totHist[sel]+=1
+        obs=sel
+        if not pilot and FEEDBACK is not None:
+            if LINK=='yes':obs=sel[ready]
+            elif LINK=='freeze':obs=sel[:0]
+            else:assert LINK=='legacy' and FEEDBACK=='dense'
+        okHist[obs]+=status[obs] & (status_count[obs]==1)
+        totHist[obs]+=1
         # An ACK may be lost even after a successful discharge. Retry the same ID.
         commands=draws[3,:attempts][:,chosen]>=per
         replies=commands & (draws[4,:attempts][:,chosen]>=per)
@@ -718,7 +807,7 @@ def simulate(task,rule="trained",agent=0,allhomes=False):
             hours=np.rint((hours+inc)*900.)/900.
             Q=np.maximum(Q+inc-limit/245.,0.)
             if method in ('hcap','bank','adaptive','fair','reserve','flat','token','stop'):assert hours.max()<=limit+1e-8
-            log.append([day,int(fired.sum()),len(sel)+int(status_count[sel].sum()+live.sum()+(live&commands).sum()),bound,fee[sent].sum()+.26*short.sum()/3600,short.sum()/3600,short[idle].sum()/3600,int(affected),len(chosen),hours.max()/4,Q.max(),credit.min(),len(sel),len(np.unique(starts)),int(variable and day>119 and np.count_nonzero(hits0&(fee[provisional]==lo))>=cutoff_eff),np.count_nonzero(ready),np.count_nonzero(eligible[sel]),np.count_nonzero(early[sel]),int(np.sum(fee[sent]<1.5))])
+            log.append([day,int(fired.sum()),len(sel)+int(status_count[sel].sum()+live.sum()+(live&commands).sum())+(extra_tx if FEEDBACK is not None else 0),bound,fee[sent].sum()+.26*short.sum()/3600,short.sum()/3600,short[idle].sum()/3600,int(affected),len(chosen),hours.max()/4,Q.max(),credit.min(),len(sel),len(np.unique(starts)),int(variable and day>119 and np.count_nonzero(hits0&(fee[provisional]==lo))>=cutoff_eff),np.count_nonzero(ready),np.count_nonzero(eligible[sel]),np.count_nonzero(early[sel]),int(np.sum(fee[sent]<1.5))])
             if not pilot and featureset&4:assert min(credit)>-1e-8
             userlog[sel]+=np.column_stack([np.ones(len(sel)),accepted,fired[sel],short/3600,
                  trueprofit, (trueprofit< -1.e-6), (trueprofit<-.05), fee[sel]*fired[sel]+standby_rate*short/3600,idle])

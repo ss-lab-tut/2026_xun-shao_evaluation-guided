@@ -43,3 +43,19 @@ history: build verify
 native:
 	cd src && $(PYTHON) ri.py 1000 && $(PYTHON) native.py
 	cmp src/native_summary.csv results/native_summary.csv
+
+.PHONY: check-feedback feedback replay-feedback
+check-feedback: check
+	$(PYTHON) src/audit_feedback.py
+	$(PYTHON) src/train_timing.py
+	$(PYTHON) src/frontier.py
+	$(PYTHON) src/poll_cost.py
+	$(PYTHON) src/capacity.py
+	$(PYTHON) src/report_feedback.py
+feedback:
+	$(PYTHON) src/report_feedback.py
+	$(PYTHON) src/fig_feedback.py
+	cd paper && $(LATEX) feedback.tex && $(LATEX) feedback.tex
+replay-feedback: build verify
+	set -e; for phase in fit pilot test adaptive price; do $(PYTHON) src/feedback_trial.py $$phase; done
+	$(MAKE) check-feedback
