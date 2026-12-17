@@ -1,3 +1,4 @@
+from lease import assign,exchange,confirm,adaptive as lease_adaptive
 from sizing import block
 from packed import route
 from feedback import authorize, decide, score_routes
@@ -215,6 +216,7 @@ def simulate(task,rule="trained",agent=0,allhomes=False):
     recovery=np.random.default_rng(seed+8723)
     early_start=np.random.default_rng(seed+9837).random(365)<.5
     probe_rng=np.random.default_rng(seed+610901)
+    receipt_rng=np.random.default_rng(seed+610902)
     rng=np.random.default_rng(seed)
     ids=rng.permutation(len(DB['id']))[:n]
     assert len(set(DB['id'][ids]))==n
@@ -517,6 +519,13 @@ def simulate(task,rule="trained",agent=0,allhomes=False):
             eligible&=received
             draws[0]=draws[1].copy()
         per=.5
+        leased=not pilot and bool(FEEDBACK) and FEEDBACK.startswith('L_')
+        if leased:
+            _,kind,radio=FEEDBACK.split('_')
+            offset=probe_rng.integers(0,DB['lens'][links]-4)
+            ack_marks=DB['traces'][links[None,:],offset+np.arange(4)[:,None]]>=.5
+            if radio=='perfect':ack_marks[:]=True
+            if radio=='burst':ack_marks[:,np.arange(n)%10==day%10]=False
         if FEEDBACK=='adaptive_loss' and not pilot:
             probe_window=DB['traces'][links[:,None],probe_rng.integers(0,DB['lens'][links]-4)[:,None]+np.arange(5)]
         if changing:
@@ -687,8 +696,57 @@ def simulate(task,rule="trained",agent=0,allhomes=False):
                 # even if the cheapest set of the same length remains feasible.
                 naive=highbase+liability[prior].sum()>capday+1e-10
                 naive_extra=int(missing.sum()) if naive else -no_tries
-                if FEEDBACK=='silent':
+                if leased:
+                    repair=kind in ('check','guard','fixed10','fixed20','live','prefix32','prefix48')
+                    tau=10 if kind=='fixed10' else (20 if kind=='fixed20' else 5)
+                    typ=('protected' if kind=='guard' else 'short') if repair else kind
+                    ttl3=assign(starts,typ,capday,hi,tau=tau)
+                    if kind=='live':ttl3=lease_adaptive(starts,ready,capday,hi)
+                    if kind.startswith('prefix'):
+                        nfull=int(kind[6:])
+                        ttl3[:nfull]=150-starts[:nfull]
+                    renew,attempt3,ack3=exchange(accepted,draws[0][:,sel]>=.5,ack_marks[:,sel])
+                    assert np.array_equal(ready,accepted & (draws[0][:,sel]>=.5).any(0))
+                    short3=ttl3<150-starts
+                    if repair:
+                        pos=receipt_rng.integers(0,DB['lens'][links]-6)
+                        checks=DB['traces'][links[None,:],pos+np.arange(6)[:,None]]>=.5
+                        if radio=='burst':checks[1::2,np.arange(n)%10==day%10]=False
+                        renew,req,rep=confirm(accepted,ready,short3,renew,checks[:,sel])
+                        attempt3+=req
+                        ack3+=rep
+                    expired=np.zeros(n,bool)
+                    expired[sel]=short3 & accepted & ~renew
+                    with_status=kind=='reply'
+                    responding=accepted | with_status
+                    extra=int((attempt3+ack3)[responding].sum()-status_count[sel].sum())
+                    if kind=='uninsured':basefee=lowbase
+                    elif with_status:basefee=fullbase
+                    else:basefee=lowbase+standby_rate*ttl3[~ready].sum()/3600
+                    if kind in ('late','ruleC'):
+                        # Best case for V2. All follow-up requests arrive and refusals share original marks.
+                        past=ready & (starts<60)
+                        now=(kind=='ruleC' and (starts==60).sum()>=60 and past.sum()>=7
+                             and 3<=np.count_nonzero(past & (fee[sel]<1.5))<=5)
+                        eager=(starts==60)&now
+                        pending=missing & ~eager
+                        mass=standby_rate*(150-starts)/3600.
+                        upper=highbase-mass[eager & neg & status[sel]].sum()
+                        lower=upper-mass[pending].sum()
+                        check=lambda b:authorize(b,prior,pool0,liability,capday,target)
+                        need=not np.array_equal(check(lower),check(upper))
+                        poll=int(pending.sum()) if need else 0
+                        responding=accepted | eager | need
+                        extra=int((attempt3+ack3)[responding].sum()+poll-status_count[sel].sum())
+                        basefee=fullbase if need else upper
+                        assert np.array_equal(check(basefee),full)
+                    else:poll=0;need=False
+                elif FEEDBACK=='silent':
+                    extra=-no_tries;poll=0;need=False
                     basefee=highbase
+                elif FEEDBACK.startswith('pad'):
+                    basefee=lowbase+int(FEEDBACK[3:])*150*standby_rate/3600.
+                    extra=-no_tries;poll=0;need=False
                 elif FEEDBACK=='once':
                     mass=(150-starts)*standby_rate/3600.
                     basefee=mass[~(neg & (status_count[sel]==1) & status[sel])].sum()
@@ -764,6 +822,7 @@ def simulate(task,rule="trained",agent=0,allhomes=False):
         totHist[obs]+=1
         # An ACK may be lost even after a successful discharge. Retry the same ID.
         commands=draws[3,:attempts][:,chosen]>=per
+        if leased:commands=commands & ~expired[chosen][None,:]
         replies=commands & (draws[4,:attempts][:,chosen]>=per)
         live=np.vstack([np.ones(len(chosen),bool),np.cumprod(~replies[:-1],axis=0).astype(bool)])
         delivered=(commands&live).any(axis=0)
@@ -786,9 +845,13 @@ def simulate(task,rule="trained",agent=0,allhomes=False):
         # expiry measured from first wave, trigger schedule sent at 90,100,110,120
         # on-time arrivals; losers never get an activation. Fixed behaviour/no duration effect.
         short=np.where(accepted,np.where(fired[sel],900,150)-starts,0)
+        if leased:
+            short=np.where(expired[sel],ttl3,short)
+            assert not np.any(fired & expired)
         # immediate cancellation, even for invitations whose responses are missing
         quick=np.where(accepted,np.where(fired[sel],900-starts,np.where(commanded[sel]|~release[sel],1800,90-starts)),0)
         ideal=np.where(accepted,np.where(fired[sel],900,90)-starts,0)
+        if leased:ideal=np.where(expired[sel],ttl3,ideal)
         assert np.all((ideal<=short)&(short<=seconds))
         extra=[short.sum()/3600,short[idle].sum()/3600,quick.sum()/3600,quick[idle].sum()/3600,ideal.sum()/3600,
               release_count[sel[~commanded[sel]]].sum(),(~commanded[sel]).sum(),np.sum(idle & ~immediate),live.sum(),np.sum(live & commands),
@@ -796,6 +859,14 @@ def simulate(task,rule="trained",agent=0,allhomes=False):
         real_cost=.36+premium+.48*np.clip(evening[day]+1-soc*eta,0,3)
         exprofit=(fee[sel]-real_cost[sel])*fired[sel]+(.2-wait[sel])*short/3600
         if not pilot:
+            if FEEDBACK is not None and globals().get("V3",False):
+                lostpay=standby_rate*np.sum((150-starts)*(accepted&~ready))/3600
+                if leased:
+                    lostpay=standby_rate*short[accepted & ~ready].sum()/3600
+                    LEASELOG.append([short3.sum(),expired[sel].sum(),expired[chosen].sum(),ack3[responding].sum(),
+                                    attempt3[responding].sum(),int((expired[sel]&ready).sum()),int(renew[accepted].sum()),
+                                    int(ttl3.sum()),int(commanded[sel].sum()),int(live.sum()+(live&commands).sum())])
+                VLOG.append([int(len(set(full)^set(chosen))>0),lostpay,int((accepted&~ready).sum()),int((150-starts).sum()),int(np.count_nonzero(starts==60)),int(len(sel)),int(status_count[sel[accepted]].sum()),int(fullbase>lowbase+1e-9),int(len(full)!=len(chosen)),int(np.sum(accepted)),int(day)])
             trueprofit=(fee[sel]-real_cost[sel])*fired[sel]+(standby_rate-wait[sel])*short/3600
             prev_credit=credit[aid]
             credit[sel]+=trueprofit
@@ -817,7 +888,9 @@ def simulate(task,rule="trained",agent=0,allhomes=False):
             assert len(sel)==len(set(sel.tolist()))
             assert len(sent)<=target and (short.sum()/3600*standby_rate+fee[sent].sum())<=100.8
             assert (soc[sent]*eta>=1).all()
-            assert short.sum()/3600*standby_rate+fee[sent].sum()<=bound+1e-9
+            # Uninsured controls must cover actual costs only after adding hidden exposure.
+            gap=lostpay if FEEDBACK and (FEEDBACK.startswith("pad") or FEEDBACK.startswith("L_uninsured")) else 0.
+            assert short.sum()/3600*standby_rate+fee[sent].sum()<=bound+gap+1e-9
         assert len(sent)<=target and payment<=reserved/10+1e-8
         assert (seconds[idle]>0).all()
         miss=int(len(sent)<target)

@@ -59,3 +59,16 @@ feedback:
 replay-feedback: build verify
 	set -e; for phase in fit pilot test adaptive price; do $(PYTHON) src/feedback_trial.py $$phase; done
 	$(MAKE) check-feedback
+
+.PHONY: lease audit-lease replay-lease
+lease:
+	$(PYTHON) src/lease_fig.py
+	$(PYTHON) src/results3.py
+	cd paper && $(LATEX) lease.tex && $(LATEX) lease.tex
+audit-lease: check
+	$(PYTHON) src/results3.py --audit
+	$(PYTHON) src/slots3.py
+	$(PYTHON) src/fix_pilot.py
+replay-lease: build verify
+	set -e; for phase in pilot base grant repair stress holdout front legacy3; do $(PYTHON) src/trial3.py $$phase; done
+	$(MAKE) audit-lease

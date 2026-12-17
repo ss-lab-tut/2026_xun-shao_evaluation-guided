@@ -1,0 +1,157 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amssymb,booktabs,graphicx,url}
+\makeatletter\let\tableinput\@@input\makeatother
+\begin{document}
+\title{Paid Standby for Home Batteries over Lossy Links\\How Much Reservation Time Can Silence Cost?}
+\author{\IEEEauthorblockN{Anonymous authors}\IEEEauthorblockA{Research draft for adversarial review}}
+\maketitle
+\begin{abstract}
+An aggregator may owe a household for waiting even when its acceptance is lost. We ask if an aggregator can bound that obligation without collecting refusals. We first establish a strong empirical baseline. Ignoring hidden acceptances caused no daily budget violations in 47,040 simulated days, although payments exceeded the amount authorized on 754 days. We propose two reservation durations. A short reservation extends only on a returned acknowledgment. Earlier homes may receive a longer unconditional reservation, sized from payment headroom. Every second of actual standby is paid. A deterministic bound on charges holds even when both directions lose messages. In a second assignment block the proposed rule stayed within 0.3\% of the zero-reserve baseline in control sends with a mean loss of about 1.5 kWh per 245 days. Yet the number of assignments satisfying a 10\% miss limit fell from 18 to 12 of 32 in the harder year. The engineering decision depends on whether authorization must cover every possible payment and on the reliability of the return path.
+\end{abstract}
+\begin{IEEEkeywords}
+Demand response, edge control, acknowledgments, reservation protocols, distributed energy resources.
+\end{IEEEkeywords}
+
+\section{The engineering decision}
+Consider a battery invited to stand by for an evening discharge. After the owner accepts, the battery stops using that energy at home. A missed reply can leave the owner waiting without a dispatch. If all waiting time is billable, the operator may owe money to a home that never appeared in the control log. Paying only on receipt would shift that risk to households.
+
+We distinguish two requirements. The first is to keep realized payments below a daily ceiling. The second is to authorize enough money before issuing commands to cover every admissible execution. The latter is stronger when the authorization can be smaller than the ceiling. It could be useful for a controller with a preallocated escrow account. We do not assume that an electricity market requires it. We test whether the stronger requirement has a measurable cost.
+
+We separate the protocol from the selection policy. The same ranking, eligibility and daily spending cap govern all primary comparisons. We change the duration the household promises to wait when acknowledgment is absent. This changes both paid time and subsequent eligibility. We explicitly simulate the resulting trajectories.
+
+\section{Position relative to prior work}
+Presumed abort and presumed commit in distributed transaction processing~\cite{rstar} exploit what a participant can infer from missing information. Leases~\cite{gray} limit the duration of a commitment under communication failures. Feedback suppression in reliable multicast~\cite{nack} reduces bursts of negative reports. Stochastic threshold evaluation~\cite{threshold} studies the cost of learning enough inputs to determine a function. These ideas precede our work. A refusal can help resolve a payment threshold, but its value depends on the accounting convention.
+
+Packetized energy management~\cite{packet} already uses requests and approvals for finite energy intervals. Household ranking can use response bandits~\cite{li,chen} and richer models of fatigue and battery state~\cite{han}. Our design concerns the obligation created \emph{before} dispatch and the use of a budget to protect early invitees against lost acknowledgments. Our experiments do not reproduce DESAC or establish a new ranking result. We also test fixed prefixes to check whether the extra calculation changes service.
+
+\section{Model and controls}
+\subsection{One event}
+The controller invites disjoint batches at $\tau_i=0,30,60$ seconds. The invitation is assumed delivered and states the fee, initial expiry and event identifier. A home that agrees is paid from $\tau_i$ until release. Under ordinary operation it waits through second 150 unless a command arrives. A delivered command schedules a single 1 kWh discharge at second 900. Attempts at 90, 100, 110 and 120 seconds reuse the identifier and stop after acknowledgment. Nonactivated homes receive all accrued standby fees. Only executed commands earn the activation fee.
+
+We use the illustrative rate $r=0.26$ per home-hour, daily ceiling $B=20.9815$ and fees $f_i$ of 1.40 or 2.25 after the first day. Set $a=r/3600$, $T_i=150-\tau_i$ and $K=10$. A normal acceptance costs $a T_i$ before the extra liability $c_i=f_i+750a$ of a possible dispatch. A preferred list orders decoded acceptances by response speed, price and reliability with queue and deterministic tie breaks. If the preferred list of at most $K$ is unaffordable, the controller takes the longest affordable prefix of the least-cost list up to $K$. The same fallback is used throughout.
+
+\subsection{Why the simplest control matters}
+Let $Y$ be the set of decoded acceptances. Zero authorizes just $a\sum_{i\in Y}T_i$ plus selected command liabilities. It admits no home outside $Y$ and pays every actual acceptance. It does not request refusals. Full requests both response types and reserves for all homes except those with a decoded refusal. Silent reserves for all invitees without collecting refusals.
+
+An earlier protocol, Late, evaluates the dispatch at the lowest and highest possible reservation costs. If the choices differ it polls unresolved homes, and otherwise it skips all polls. For a fixed preferred list and a fixed fallback order, the preferred list survives up to a threshold and feasible fallback prefixes then shrink. Agreement at the extremes therefore certifies a common action. This comparison assumes that late polls arrive on time and deferred replies encounter the original delivery marks. Rule C requests immediate refusals in wave three if it contains at least 60 invitations and previous waves produced at least seven decoded acceptances including three to five at the low fee. It applies Late to the remaining silent homes. Both receive favorable delivery assumptions in our comparisons.
+
+\subsection{A replication and a correction}
+With the previous accounting convention, status attempts stop at first reception and their return acknowledgments are omitted from send counts. Over two years, three rankings, 32 assignments and 245 days, Zero exceeded its authorization on 754 of 47,040 days by at most 0.03467. The daily ceiling was never exceeded. In the same current state its commanded set differed from Full on two days. Assignments reuse dates and households. The day count is not a sample of independent trials.
+
+At the pooled ranking, reserving an extra $150a$ or $300a$ reduced the number of authorization overruns from 267 to 11 or 2 across 15,680 days. If at most $m$ accepted replies are missing, $150am$ covers them. No such deterministic limit on missing replies is built into the channel. In an accounting example independent of recruitment, ten ordinary reservations beginning at zero, three at the low fee, require 20.60. A further 58 unseen acceptances beginning at 60 seconds fit, whereas 59 bring payment to 20.9835. This is a counterexample to a universal guarantee, not a claim about its probability.
+
+In the earlier development block we erroneously charged Silent for polls and negative replies it never sent. The corrected means are 20,487 and 18,888 sends, down from 25,762 and 24,016. In a separate test block Rule C used 25,468 and 23,120 sends against 26,100 and 23,794 for a learned timing rule. We retire the claim that learning is needed for refusal timing. Limiting the link update to decoded positives also changed the earlier full-response pass counts from 15 and 32 to 15 and 30. We retain the same positive-only update in every new arm.
+
+\section{Two reservation durations}
+\subsection{State transitions at the household}
+Each invitation indicates either an ordinary hold $T_i$ or a provisional hold $t_i=h$ with $h=5$ seconds. An ordinary hold also has $t_i=T_i$. Decliners send nothing. Accepting homes send up to four copies of YES. The operator acknowledges every decoded copy. A provisional hold becomes ordinary only if an acknowledgment reaches the home before expiry. An unconfirmed home may send up to three receipt checks before expiry. The operator answers a check only when it already has a matching YES. Checks cannot create an acceptance. If confirmation still fails, the home releases at expiry, receives $ah$, and ignores later commands. An acknowledged home receives ordinary waiting pay. Late duplicates cannot revive an expired hold.
+
+The operator may have decoded a YES whose acknowledgment never arrived. Its list then includes an expired household. A command sent to this household is stale and cannot cause a discharge. We count the unsuccessful command attempts. This reverse-path failure is a service cost of using short holds.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{lease_states.pdf}
+\caption{An accepting home in the last wave without a delivered command. A five-second provisional hold begins at second 60. The middle case explains why a stale command can waste a dispatch opportunity without breaking the payment bound.}
+\end{figure}
+\subsection{A payment bound}
+Let $I$ contain all invitees and $S\subseteq Y$ the commanded set. The operator authorizes
+\begin{equation}
+ U(S)=a\left(\sum_{i\in Y}T_i+\sum_{i\in I\setminus Y}t_i\right)
+      +\sum_{i\in S}c_i .
+\end{equation}
+\textbf{Proposition 1.} With authenticated event identifiers, enforced expiries, at most one execution per command and the specified payments, realized charges do not exceed $U(S)$ for any pattern of losses. The controller dispatches only if $U(S)\le B$.
+
+\textit{Proof.} For $i\notin Y$ a valid acknowledgment cannot be generated. Binding time is at most $t_i$. For $i\in Y$ the reservation is covered up to $T_i$. Only a dispatched home can add the last 750 seconds and activation fee. Summing gives the bound. The empty set is affordable here since $256(150)a<B$. With a smaller budget, invitation admission must ensure feasibility before any binding offer. \hfill$\square$
+
+The certificate is tight for the following information set. Suppose silence is compatible with all silent homes having accepted, every received acceptance can have received an ACK, and all selected commands can succeed jointly. Complete the unknown outcomes in precisely that way. Each silent acceptance earns $at_i$, each decoded home earns at least $aT_i$, and each executed command adds $c_i$. This attains $U(S)$. Any strictly smaller authorization based only on those observations would fail on that completion. If additional information excludes it, the bound can be conservative.
+
+The bound does not require independent losses or a prediction of the number of acceptances. It assumes that expiry is implemented within the billed time bound. A system with clock uncertainty must add a timing margin or enforce an earlier release.
+
+\subsection{Protecting a prefix}
+The first homes in a ranked batch are plausible suppliers. Keeping them available even if their acknowledgments disappear may justify spending part of the standby budget. Let $F$ be the highest sum of $K$ fees on the two-price grid satisfying $F+900Ka\le B$. Here $F=19.95$. Let $N=256$ and choose $m=20$ as an engineering allowance for decoded positives. Define
+\begin{equation}
+ R=(B-F)/a-750K-150m-Nh .
+\end{equation}
+Prefix+ gives ordinary holds to the longest initial segment $P$ satisfying $\sum_{i\in P}(T_i-h)\le R$. All later offers use provisional holds with receipt checks. A running sum suffices. The controller never needs the replies from the current wave to determine the prefix.
+
+\textbf{Proposition 2.} For $R\ge0$ and at most $m$ decoded positives, every set of $K$ eligible decoded acceptances with fee sum at most $F$ fits the authorization. The prefix is maximal under this sufficient inequality.
+
+\textit{Proof.} The initial duration sum is bounded by $Nh+\sum_{i\in P}(T_i-h)$. Extending decoded acceptances adds at most $150m$ seconds. Adding $750K$ seconds and $F$ proves feasibility. All prefix increments are positive, so failure at the next home rules out every longer prefix under this inequality. \hfill$\square$
+
+This bound can double count some time. It does not imply a globally optimal prefix, enough acceptances or actual execution. If $|Y|>m$, the final check in Proposition 1 still applies. The single-price opening day also uses the final check.
+
+Adaptive replaces this conservative sum by a wave-specific calculation. It charges past decoded acceptances their entire duration and past unresolved homes their tagged duration. For each candidate prefix in the current batch, it budgets $h$ for each possible later invitation and allocates remaining extensions to the longest short reservations first, using the earliest possible next start for future invites. It takes the longest prefix that meets the same fee target, falling back to short holds if none fits. We evaluate this refinement alongside fixed prefixes.
+
+\section{Replay design}
+\subsection{Energy and consent}
+We select 256 of 257 retained Ausgrid homes per assignment. Training uses 2010--11. Evaluation reuses the previously inspected 2011--12 and 2012--13 records~\cite{aus,processed}. Each replay starts on July 2 with 119 initialization days and 245 scored days. During initialization, 87 randomly ordered homes receive daily offers, 12 at 1.40 and the rest at 1.00. This period uses a separate acceptance rule and affects energy. Scored time and credit accounts start at zero. We do not price deployment from a cold start.
+
+A simulated 6 kWh battery starts at 3 kWh. For one-way efficiency $\eta=\sqrt{0.9}$ a half-hour surplus $x$ adds $\eta x$ if positive and $x/\eta$ otherwise, clipped to battery limits. At 17:00 a dispatched household additionally spends $1/\eta$ kWh. Output counts battery energy including partial days. A pass requires no more than 24 of 245 days below $K=10$ kWh. No day is dropped. We do not model grid-side additionality or feeder feasibility.
+
+We set $B=21-0.0185$, $r=0.26$ and a 20-hour per-home time cap. A home accepts if it can supply one unit, its estimated cost fits the offer and settled cumulative profit plus the fee covers its upper activation cost. The cost is $0.36+p_i+0.48[d_i+1-\eta b_i]_0^3$ for private premium $p_i$ uniform on $[0.05,0.45]$, evening net demand $d_i\ge0$ and current energy $b_i$. Brackets denote clipping. The upper cost is $1.80+p_i$. Hourly waiting costs are uniform on $[0.04,0.26]$, covered by design. A fixed home controller uses regression on lagged demand, energy and season and a seven-level continuation value table. We make no claim of a household learning advantage or strategic equilibrium.
+
+\subsection{Host controllers}
+A pooled logistic predictor updates weekly from up to 112 days of invitations. The pooled rank is
+\begin{equation}
+ \hat p_i\,\ell_i^2 e^{-0.06\min(Q_i,300)}
+ \exp\big([\theta^\top x_i]_{-1.5}^{1.5}\big).
+\end{equation}
+Here $\hat p_i$ is the probability of a received affirmative at a reference fee and $\ell_i$ is the smoothed link estimate. The time queue $Q_i$ adds binding time in 900-second units, subtracts $80/245$ and clips below at zero~\cite{neely}. An admission guard separately checks for 900 seconds of remaining time. The 12-feature correction uses historical load, generation, capacity, acceptance, link, season and dispatch information. Its coefficients were frozen after 288 training rollouts in an earlier configuration with different wave sizing and response features.
+
+Root replaces $\hat p_i$ by $\sqrt{\hat p_i}$ and removes the correction. It still uses a fitted model. TS uses a contextual Thompson draw from per-home variational logistic posteriors~\cite{chen} and omits the correction. We retain common recruitment logic and replace the original subset optimizer. These are three hosts for testing feedback. We did not reproduce the full DESAC optimizer~\cite{han}.
+
+The first scored day uses a fee of 1.99 and expectation-based sizing. Subsequently, the first wave invites 12 homes if available. Up to 24 high-ranked repeat suppliers move first at 1.40. Others receive 2.25. Four low-fee affirmatives in wave one switch all remaining offers to the high fee. With $a$ affirmative replies and $u$ accumulated forecast replies at offered prices, let $\gamma=[(a+2)/(u+2)]_{0.25}^{1.25}$. Stop at $a\ge11$. Otherwise, waves two and three take the shortest available prefixes with expected replies at least $0.7(11-a)/\gamma$ and $\max(10-a,2(11-a)/\gamma)$, respectively, or exhaust the list.
+
+\subsection{Accounting for both directions}
+The main study uses Pooled. Each assignment draws distinct Grenoble FIT IoT-LAB sequences~\cite{fit}. Per home-day we take twelve binary outcomes for up to four status attempts in each of the three waves and eight outcomes for four command/ACK pairs. The same physical sequence contributes separately sampled windows of four return marks and six receipt-check marks. Thus link identity persists, but alignment across directions, packets and energy traces is synthetic. The operator sees the first decoded status. Each response sender stops upon receiving an ACK or after four attempts. Only a decoded acceptance can trigger a valid renewal. Receipt checks use three further request/reply opportunities if needed.
+
+We count each invitation, status attempt, status ACK, receipt check, response, poll, command and command ACK as one send. A stale command gets no ACK. Payment reconciliation, synchronization and other telemetry are outside the count. Full and the two polling controls now pay for refusal ACKs and response retransmissions after ACK loss. The old and new totals are not directly comparable. Full, Late and Rule C use normal holds even when a status ACK is lost.
+
+Seeds 36001--36032 are the development block. We reuse the same two calendar years with new assignments 37001--37032 for the second block. We inspected the earlier results when designing controls, including the fixed prefixes. This is exploratory validation. All 245 days are retained per assignment. Confidence intervals use paired assignment differences within each year, conditional on those same dates. The assignment count is not the number of independent regions or years.
+
+\begin{table*}[t]
+\caption{Second block. Means per 245 days, except Pass (assignments with at most 24 missed days out of 32) and Over (days above authorization across all 32 assignments). No daily ceiling was exceeded. A stale command targets a home whose provisional hold expired. All rows count status acknowledgments.}
+\centering\small
+\begin{tabular}{@{}llrrrrrr@{}}\toprule
+Year & Protocol & Sends & kWh & Missed days & Pass & Stale commands & Over\\\midrule
+\tableinput{validation3.tex}
+\bottomrule\end{tabular}
+\label{tab:study}
+\end{table*}
+
+\section{Results}
+\subsection{Which resource is scarce?}
+Table~\ref{tab:study} uses 11 and 12 for 2011--12 and 2012--13. Short+ makes every hold provisional and uses receipt checks. First 32 and First 48 use the indicated number of ordinary holds and then switch to Short+. Prefix+ sets that number using Proposition 2. All positive-only rows use the same charge check except Zero, which omits the cost of silent homes.
+
+Zero was difficult to improve on. Its payments exceeded the authorization on 156 and 138 days. They never exceeded the daily ceiling. Prefix+ removed these discrepancies for 70 and 19 additional sends per 245 days. Its energy differences relative to Zero were $-1.47$ kWh (95\% interval $[-2.06,-0.88]$) and $-1.53$ kWh ($[-1.90,-1.17]$). Small energy losses mattered. In the harder year, six fewer assignments met the miss limit. In the other year all passed.
+
+When every payment must be covered in advance, Rule C and Late provide more informative references. Compared with Rule C, Prefix+ saved 8,292 sends (95\% interval [7,770, 8,813]) and 7,879 [7,404, 8,353]. It reduced idle reservations by 0.38 and 0.33 home-hours. Rule C matched Full in delivery and ledger outcomes under coupled feedback. It used slightly more sends than Late under the new ACK convention. No equality of demand response service is claimed for Prefix+.
+
+\subsection{What does the prefix contribute?}
+Relative to Short+, Prefix+ improved delivery by 1.47 and 0.25 kWh and reduced stale commands from 2.28 and 2.47 to 1.34 and 1.53. Against First 32, its energy differences were only $+0.22$ and $+0.56$ kWh with intervals $[-0.35,0.79]$ and $[-0.03,1.16]$. The adaptive refinement did not produce a consistent benefit. The default prefix gives the first 12 ordinary homes 150 seconds each. If wave two is large enough, a further six ordinary homes fit at 120 seconds each. The formula gives a sufficient condition at a specified fee grid and allowance. A well-chosen constant can give similar empirical service.
+
+\subsection{Failure modes}
+In the development block, provisional holds for all homes with no receipt checks led to 7.06 and 6.06 stale commands on average. Checks reduced those figures to 1.91 and 2.41. With all invitations using ordinary holds, reserving for every silent household increased missed days to 32.34 and 24.66. This isolates two opposing costs of a longer reservation.
+
+We also suppressed every status ACK and receipt-check reply for one rotating residue class of home indices modulo ten each day. This artificial return-path outage leaves command channels unchanged. In the first 16 development assignments, Prefix+ then missed 45.56 and 35.50 days on average. None met the service criterion. Short+ missed 164.44 and 163.62 days. This stress test illustrates why a reservation guarantee alone cannot establish service reliability.
+
+\subsection{Can the messages fit?}
+We screen a dedicated collision-free channel with 96-byte frames and 0.25 ms guard time per slot. At $C$ bit/s, each slot occupies $768/C+0.00025$ seconds. Giving each of 256 homes one invitation slot, four status/ACK pairs and three check/reply pairs needs at most 3.91 seconds at 1 Mbit/s. This permits a five-second hold with a scheduled common start, prearranged slots and negligible extra processing. At 250 kbit/s the same envelope requires 12.76 seconds. In a conservative daily screen pooling all waves, Prefix+ exceeded its five-second slot allowance on 1,058 and 846 of 7,840 days at that rate. These are uncertified days, not measured deadline misses. For the older Late model without status ACKs, ten slots per home for invitations, early statuses, polling and delayed statuses require 8.50 seconds at 250 kbit/s or 20.30 seconds at 100 kbit/s, within a 30-second window under these assumptions. We have not tested contention or this protocol on hardware.
+
+\section{Conclusion}
+A short paid hold limits the financial exposure from a lost acceptance. Protecting a prefix of households against lost acknowledgments reduces the service cost of short holds. The most important comparison is against simply absorbing hidden charges. If the operator only needs the observed daily payments to fit, the experiment gives little reason to replace that simple policy. If preauthorization must cover every execution, the protocol provides a deterministic bound at a measurable cost in missed service. We have not shown a universal advantage over fixed prefixes, resilience to prolonged return-path failures, strategic equilibrium, or field readiness.
+
+\begin{thebibliography}{12}
+\bibitem{rstar} C. Mohan, B. Lindsay, and R. Obermarck, \emph{Transaction management in the R* distributed database management system}, ACM Trans. Database Syst., 1986.
+\bibitem{gray} C. Gray and D. Cheriton, \emph{Leases: An efficient fault-tolerant mechanism for distributed file cache consistency}, Proc. SOSP, 1989.
+\bibitem{nack} B. Adamson et al., \emph{Multicast Negative-Acknowledgment (NACK) Building Blocks}, RFC 5401, 2008.
+\bibitem{threshold} A. Deshpande, L. Hellerstein, and D. Kletenik, \emph{Approximation algorithms for stochastic Boolean function evaluation and stochastic submodular set cover}, Proc. SODA, 2014.
+\bibitem{packet} M. Almassalkhi, J. Frolik, and P. Hines, \emph{Packetized energy management: Asynchronous and anonymous coordination of thermostatically controlled loads}, Proc. ACC, 2017.
+\bibitem{li} Y. Li, Q. Hu, and N. Li, \emph{A reliability-aware multi-armed bandit approach to learn and select users in demand response}, Automatica, Art. 109015, 2020. doi: 10.1016/j.automatica.2020.109015.
+\bibitem{chen} X. Chen, Y. Nie, and N. Li, \emph{Online residential demand response via contextual multi-armed bandits}, IEEE Control Systems Letters, vol. 5, no. 2, 2021. doi: 10.1109/LCSYS.2020.3003190.
+\bibitem{han} R. Han et al., \emph{Reliability and economics enhanced dispatch of distributed energy storage: A fatigue-aware online learning based aggregation approach}, Applied Energy, vol. 425, Art. 128512, 2026. doi: 10.1016/j.apenergy.2026.128512.
+\bibitem{aus} Ausgrid, Solar home electricity data, 2010--2013. CSV archive, commit 98a4fc7. \url{https://github.com/mbossert2000/ENE6301}.
+\bibitem{neely} M. J. Neely, \emph{Stochastic Network Optimization with Application to Communication and Queueing Systems}. Morgan \& Claypool, 2010.
+\bibitem{fit} \texttt{ftheoleyre}, FIT IoT-LAB multichannel dataset, Grenoble, commit 6528f09. \url{https://github.com/ftheoleyre/fitiotlab-multichannel-dataset}.
+\bibitem{processed} CITCEA-UPC, normalized PV and net-consumption data, commit 07a414f. \url{https://github.com/CITCEA-UPC/cddpm-probpvdis}.
+\end{thebibliography}
+\end{document}
