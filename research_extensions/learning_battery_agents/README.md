@@ -1,5 +1,7 @@
 # Communication-Aware Coordination of Learning Battery Agents for Reliable Demand Response
 
+**追補**　[集約者と家庭の学習を切り分けた CCE・CE 監査](equilibrium/README.md)
+
 **研究室内の再検証版**　[検証条件](docs/design.md) ｜ [手法](docs/method.md) ｜ [原記録の列定義](docs/records.md) ｜ [再査読の依頼](docs/REVIEW.md) ｜ [新しい割当の比較](outputs/holdout.csv)
 
 今回の問いは、夕方の給電量をほぼ維持し、集合住宅・地域の蓄電池に送る依頼と応答の総数を減らせるか。前稿の有償待機を伴わない即時応答サービスとして設計し直した。前稿・学生の既存教材はそのまま残した。別契約間で優劣を比較していない。
